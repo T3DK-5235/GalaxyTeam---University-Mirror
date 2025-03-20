@@ -205,7 +205,7 @@ Transform:
   m_GameObject: {fileID: 52462818}
   serializedVersion: 2
   m_LocalRotation: {x: 0.33065823, y: -0, z: -0, w: 0.94375056}
-  m_LocalPosition: {x: 0.023, y: 6.98, z: -7.52}
+  m_LocalPosition: {x: 0.023, y: 7.31, z: -7.94}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -379,6 +379,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: HollowPlanet
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7a51dcf988e201042a45a8e5656abc62,
+        type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
