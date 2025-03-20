@@ -15,7 +15,6 @@ public class FootstepBehaviourTest : MonoBehaviour
     [SerializeField] private AudioClip dirtClip;
     [SerializeField] private AudioClip stoneClip;
     [SerializeField] private AudioClip woodClip;
-    [SerializeField] private AudioClip metalClip;
 
     private CharacterController playerController;
     private float footstepTimer;
@@ -54,7 +53,7 @@ public class FootstepBehaviourTest : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(transform.position, Vector3.down, out hit, 2f, groundLayer))
         {
-            if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Ground"))
+            if (hit.collider.gameObject.layer == LayerMask.NameToLayer("GroundSurface"))
             {
                 switch (hit.collider.tag)
                 {
@@ -69,9 +68,6 @@ public class FootstepBehaviourTest : MonoBehaviour
                         break;
                     case "WoodGround":
                         footstepAudioSource.clip = woodClip;
-                        break;
-                    case "MetalGround":
-                        footstepAudioSource.clip = metalClip;
                         break;
                     default:
                         return; 
