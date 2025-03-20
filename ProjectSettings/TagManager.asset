@@ -7,7 +7,6 @@ TagManager:
   - GrassGround
   - DirtGround
   - WoodGround
-  - MetalGround
   - StoneGround
   layers:
   - Default
