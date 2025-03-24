@@ -9,6 +9,10 @@ Shader "Custom/MajorShader"
         _ShiftCenter ("Timeshift Center", Vector) = (0,0,0,0)
         _ShiftRadius ("Timeshift Radius", Float) = 0
         _ShiftFalloff ("Timeshift Falloff", Float) = 1.0
+
+        _ShiftEdgeColor ("Edge Glow Color", Color) = (1, 0, 0, 1)
+        _ShiftEdgeGlowIntensity ("Glow Intensity", float) = 0
+        _ShiftEdgeWidth ("Edge Width", float) = 0
     }
     SubShader
     {
@@ -30,6 +34,10 @@ Shader "Custom/MajorShader"
         float _ShiftRadius;
         float _ShiftFalloff;
 
+        fixed4 _ShiftEdgeColor;
+        float _ShiftEdgeGlowIntensity;
+        float _ShiftEdgeWidth;
+
 
         /* ---=== Input ===--- */
         struct Input
@@ -49,15 +57,23 @@ Shader "Custom/MajorShader"
             float blend = saturate((dist - _ShiftRadius + _ShiftFalloff) / _ShiftFalloff);
 
             // Sampling both textures
-            fixed4 currTexCol = tex2D(_CurrentTex, IN.uv_PastTex);
-            fixed4 pastTexCol = tex2D(_PastTex, IN.uv_PastTex);
+            float2 uv = IN.worldPos.xz;
+            fixed4 currTexCol = tex2D(_CurrentTex, uv);
+            fixed4 pastTexCol = tex2D(_PastTex, uv);
 
             // Blended textures based on shift Radius
             fixed4 finalTexCol = lerp(pastTexCol, currTexCol, blend) * _Color;
 
+            // Edge glow calculations
+            float inner = smoothstep(_ShiftRadius - _ShiftEdgeWidth, _ShiftRadius, dist);
+            float outer = smoothstep(_ShiftRadius, _ShiftRadius + _ShiftEdgeWidth, dist);
+            float ring = inner - outer;
+            fixed3 glow = _ShiftEdgeColor.rgb * ring * _ShiftEdgeGlowIntensity;
+
             // Output
             o.Albedo = finalTexCol.rgb;
             o.Alpha = finalTexCol.a;
+            o.Emission = glow;
         }
         ENDCG
     }
