@@ -8,7 +8,7 @@ Shader "Custom/MajorShader"
 
         _ShiftCenter ("Timeshift Center", Vector) = (0,0,0,0)
         _ShiftRadius ("Timeshift Radius", Float) = 0
-        _ShiftFalloff ("Timeshift Falloff", Float) = 1.0
+        _ShiftFalloff ("Timeshift Falloff", Float) = 0.0
 
         _ShiftEdgeColor ("Edge Glow Color", Color) = (1, 0, 0, 1)
         _ShiftEdgeGlowIntensity ("Glow Intensity", float) = 0

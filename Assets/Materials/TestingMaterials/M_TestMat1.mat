@@ -80,8 +80,10 @@ Material:
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _ShiftFalloff: 1
-    - _ShiftRadius: 3.4493988
+    - _ShiftEdgeGlowIntensity: 1
+    - _ShiftEdgeWidth: -0.15
+    - _ShiftFalloff: 0
+    - _ShiftRadius: 4.79
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -91,5 +93,6 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _ShiftCenter: {r: 0, g: 0, b: 0, a: 0}
+    - _ShiftEdgeColor: {r: 0.34509805, g: 0.9254902, b: 0.8509804, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
