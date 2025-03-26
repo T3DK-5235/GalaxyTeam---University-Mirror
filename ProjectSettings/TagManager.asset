@@ -8,6 +8,7 @@ TagManager:
   - DirtGround
   - WoodGround
   - StoneGround
+  - Ground
   layers:
   - Default
   - TransparentFX
