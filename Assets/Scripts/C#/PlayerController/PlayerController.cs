@@ -6,6 +6,8 @@ public class PlayerController : MonoBehaviour
     // --==Variables==--
     [SerializeField] Rigidbody rb;
     [SerializeField] PlayerInputActions playerControls;
+    private GravityBody gravityBody;
+    [SerializeField] private LayerMask groundMask;
 
     // --== Move Variables ==--
     private InputAction moveAction;
@@ -15,13 +17,14 @@ public class PlayerController : MonoBehaviour
     // --== Jump Variables ==--
     private InputAction jumpAction;
     [SerializeField] float jumpForce;
-    [SerializeField] int numOfJumps = 2;
-    private bool canJump = true;
+    [SerializeField] int numOfJumps;
 
     // Required functions for new input system
    private void Awake()
     {
         playerControls = new PlayerInputActions();
+        gravityBody = transform.GetComponent<GravityBody>();
+        numOfJumps = 2;
     }
 
     private void OnEnable()
@@ -39,50 +42,40 @@ public class PlayerController : MonoBehaviour
         jumpAction.Disable();
     }
 
-    // Called when script is loaded
-    private void Start()
-    {
-        
-    }
-
     // Update is called once per frame
     void Update()
     {
-        // Get move input value into move direction
-        moveDirection = moveAction.ReadValue<Vector3>();
-        moveDirection.Normalize();
-        
         // Jump
-        if (jumpAction.WasPressedThisFrame() && canJump)
+        if (jumpAction.WasPressedThisFrame() && numOfJumps > 0)
         {
             Jump();
             numOfJumps--;
-            if (numOfJumps == 0)
-            {
-                canJump = false;
-            }
         }
- 
-        
     }
 
     private void FixedUpdate()
     {
+        // Get move input value into move direction
+        moveDirection = moveAction.ReadValue<Vector3>();
+        moveDirection.Normalize();
+
         rb.transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
     }
 
-
     private void Jump()
     {
-        rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
-        rb.AddForce(Vector3.up * jumpForce);
+        //rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        rb.AddForce(-gravityBody.GravityDirection * jumpForce, ForceMode.Impulse);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.collider.tag == "Ground")
+        Debug.Log("collided planet");
+        Debug.Log(collision.gameObject.layer.ToString() + "..." + groundMask.value.ToString());
+            //groundMask.value
+        if (collision.gameObject.layer == 6)
         {
-            canJump = true;
+            Debug.Log("Collide");
             numOfJumps = 2;
         }
     }
