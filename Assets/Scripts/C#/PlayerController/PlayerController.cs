@@ -3,17 +3,19 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    // Variables
+    // --==Variables==--
     [SerializeField] Rigidbody rb;
-    [SerializeField] float moveSpeed;
     [SerializeField] PlayerInputActions playerControls;
 
-
+    // --== Move Variables ==--
     private InputAction moveAction;
+    [SerializeField] float moveSpeed;
     private Vector3 moveDirection;
 
+    // --== Jump Variables ==--
     private InputAction jumpAction;
     [SerializeField] float jumpForce;
+    [SerializeField] int numOfJumps = 2;
     private bool canJump = true;
 
     // Required functions for new input system
@@ -37,19 +39,28 @@ public class PlayerController : MonoBehaviour
         jumpAction.Disable();
     }
 
+    // Called when script is loaded
+    private void Start()
+    {
+        
+    }
+
     // Update is called once per frame
     void Update()
     {
-        // Get move input value
+        // Get move input value into move direction
         moveDirection = moveAction.ReadValue<Vector3>();
         moveDirection.Normalize();
         
         // Jump
-      
         if (jumpAction.WasPressedThisFrame() && canJump)
         {
             Jump();
-            canJump = false;
+            numOfJumps--;
+            if (numOfJumps == 0)
+            {
+                canJump = false;
+            }
         }
  
         
@@ -60,8 +71,10 @@ public class PlayerController : MonoBehaviour
         rb.transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
     }
 
+
     private void Jump()
     {
+        rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
         rb.AddForce(Vector3.up * jumpForce);
     }
 
@@ -69,8 +82,8 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.collider.tag == "Ground")
         {
-            Debug.Log(canJump);
             canJump = true;
+            numOfJumps = 2;
         }
     }
 }
