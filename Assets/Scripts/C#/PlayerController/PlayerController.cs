@@ -11,7 +11,8 @@ public class PlayerController : MonoBehaviour
 
     // --== Move Variables ==--
     private InputAction moveAction;
-    [SerializeField] float moveSpeed;
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float maxSpeed;
     private Vector3 moveDirection;
 
     // --== Jump Variables ==--
@@ -55,17 +56,29 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // Get move input value into move direction
-        moveDirection = moveAction.ReadValue<Vector3>();
-        moveDirection.Normalize();
-
-        rb.transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
+        move();
     }
 
     private void Jump()
     {
-        //rb.velocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        rb.velocity = new Vector3(-gravityBody.GravityDirection.x, 0, -gravityBody.GravityDirection.z);
         rb.AddForce(-gravityBody.GravityDirection * jumpForce, ForceMode.Impulse);
+
+        
+    }
+
+    private void move()
+    {
+        // Get move input value into move direction
+        moveDirection = moveAction.ReadValue<Vector3>();
+        moveDirection.Normalize();
+   
+        rb.AddForce(moveDirection * moveSpeed, ForceMode.Impulse);
+
+        if (rb.velocity.magnitude > maxSpeed)
+        {
+            rb.velocity = rb.velocity.normalized * maxSpeed;
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
