@@ -274,7 +274,7 @@ MonoBehaviour:
   footstepInterval: 0
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   footstepAudioSource: {fileID: 182135893}
   grassClip: {fileID: 8300000, guid: d9e03d28e6e57ad4aa46969337f2d2a5, type: 3}
   dirtClip: {fileID: 8300000, guid: d46e8b5393294564db10b2a2188c8bfb, type: 3}
@@ -295,7 +295,7 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 0.742
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -5931,7 +5931,7 @@ GameObject:
   - component: {fileID: 2074725876}
   - component: {fileID: 2074725875}
   - component: {fileID: 2074725874}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
