@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_TestMat1
+  m_Name: M_Test1
   m_Shader: {fileID: 4800000, guid: 9937a2c13132ca44eb1c5bd2a891ce36, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -28,7 +28,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _CurrentTex:
-        m_Texture: {fileID: 10309, guid: 0000000000000000f000000000000000, type: 0}
+        m_Texture: {fileID: 2800000, guid: ed0c2c8a99e92e14ba740ac8aa428288, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -80,10 +80,11 @@ Material:
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _ShiftEdgeGlowIntensity: 1
-    - _ShiftEdgeWidth: -0.15
+    - _ShiftEdgeGlowIntensity: 4
+    - _ShiftEdgeWidth: 0.07
     - _ShiftFalloff: 0
-    - _ShiftRadius: 4.79
+    - _ShiftRadius: 0
+    - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -93,6 +94,6 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _ShiftCenter: {r: 0, g: 0, b: 0, a: 0}
-    - _ShiftEdgeColor: {r: 0.34509805, g: 0.9254902, b: 0.8509804, a: 1}
+    - _ShiftEdgeColor: {r: 0.41585082, g: 0.58103865, b: 0.990566, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

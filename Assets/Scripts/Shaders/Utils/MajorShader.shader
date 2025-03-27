@@ -10,9 +10,9 @@ Shader "Custom/MajorShader"
         _ShiftRadius ("Timeshift Radius", Float) = 0
         _ShiftFalloff ("Timeshift Falloff", Float) = 0.0
 
-        _ShiftEdgeColor ("Edge Glow Color", Color) = (1, 0, 0, 1)
         _ShiftEdgeGlowIntensity ("Glow Intensity", float) = 0
         _ShiftEdgeWidth ("Edge Width", float) = 0
+        _ShiftingToPast ("Shifting To Past", int) = 1
     }
     SubShader
     {
@@ -37,6 +37,7 @@ Shader "Custom/MajorShader"
         fixed4 _ShiftEdgeColor;
         float _ShiftEdgeGlowIntensity;
         float _ShiftEdgeWidth;
+        int _ShiftingToPast;
 
 
         /* ---=== Input ===--- */
@@ -64,13 +65,27 @@ Shader "Custom/MajorShader"
             // Blended textures based on shift Radius
             fixed4 finalTexCol = lerp(pastTexCol, currTexCol, blend) * _Color;
 
-            // Edge glow calculations
+            /* --== Edge ==-- */
+            // Glow calculations
             float inner = smoothstep(_ShiftRadius - _ShiftEdgeWidth, _ShiftRadius, dist);
             float outer = smoothstep(_ShiftRadius, _ShiftRadius + _ShiftEdgeWidth, dist);
             float ring = inner - outer;
-            fixed3 glow = _ShiftEdgeColor.rgb * ring * _ShiftEdgeGlowIntensity;
+            float diff = length(pastTexCol.rgb - currTexCol.rgb); // Difference in texture to increase effect
+            float boost = saturate(pow(diff * 6.0, 1.5)); // Tweak multiplier for increased effect
 
-            // Output
+            // Edge colour
+            fixed3 shiftEdgeColour;
+            if (_ShiftingToPast == 1)
+                shiftEdgeColour = pastTexCol.rgb;
+            else
+                shiftEdgeColour = currTexCol.rgb;
+
+            fixed3 glow = shiftEdgeColour * ring * _ShiftEdgeGlowIntensity * boost;
+
+            // Pulse to outside edge
+            glow *= 0.8 + (0.25 * sin(_Time.y * 3.0));
+
+            /* --== Output ==-- */
             o.Albedo = finalTexCol.rgb;
             o.Alpha = finalTexCol.a;
             o.Emission = glow;
