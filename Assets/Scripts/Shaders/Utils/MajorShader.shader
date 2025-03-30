@@ -8,7 +8,6 @@ Shader "Custom/MajorShader"
 
         _ShiftCenter ("Timeshift Center", Vector) = (0,0,0,0)
         _ShiftRadius ("Timeshift Radius", Float) = 0
-        _ShiftFalloff ("Timeshift Falloff", Float) = 0.0
 
         _ShiftEdgeGlowIntensity ("Glow Intensity", float) = 0
         _ShiftEdgeWidth ("Edge Width", float) = 0
@@ -32,7 +31,6 @@ Shader "Custom/MajorShader"
         // Timeshift
         float4 _ShiftCenter;
         float _ShiftRadius;
-        float _ShiftFalloff;
 
         fixed4 _ShiftEdgeColor;
         float _ShiftEdgeGlowIntensity;
@@ -54,36 +52,37 @@ Shader "Custom/MajorShader"
             // Distance from shift center to current fragment
             float dist = distance(IN.worldPos, _ShiftCenter.xyz);
 
-            // Smooth blend value based on radius and Falloff
-            float blend = saturate((dist - _ShiftRadius + _ShiftFalloff) / _ShiftFalloff);
-
             // Sampling both textures
             float2 uv = IN.worldPos.xz;
             fixed4 currTexCol = tex2D(_CurrentTex, uv);
             fixed4 pastTexCol = tex2D(_PastTex, uv);
 
-            // Blended textures based on shift Radius
-            fixed4 finalTexCol = lerp(pastTexCol, currTexCol, blend) * _Color;
-
-            /* --== Edge ==-- */
-            // Glow calculations
+            // Edge calculations
             float inner = smoothstep(_ShiftRadius - _ShiftEdgeWidth, _ShiftRadius, dist);
             float outer = smoothstep(_ShiftRadius, _ShiftRadius + _ShiftEdgeWidth, dist);
             float ring = inner - outer;
-            float diff = length(pastTexCol.rgb - currTexCol.rgb); // Difference in texture to increase effect
-            float boost = saturate(pow(diff * 6.0, 1.5)); // Tweak multiplier for increased effect
+
+            // Change textures based on shift Radius
+            fixed4 finalTexCol;
+            if (ring > 0.1)
+                finalTexCol = _Color;
+            else if (dist < _ShiftRadius)
+                finalTexCol = pastTexCol * _Color;
+            else
+                finalTexCol = currTexCol * _Color;
+
+            // Glow calculations
 
             // Edge colour
+            //fixed3 shiftEdgeColour = (_ShiftingToPast == 1) ? pastTexCol.rgb : currTexCol.rgb;
+            //shiftEdgeColour = lerp(pastTexCol.rgb, currTexCol.rgb, 0.5); // more visually interesting
             fixed3 shiftEdgeColour;
             if (_ShiftingToPast == 1)
-                shiftEdgeColour = pastTexCol.rgb;
+                shiftEdgeColour = _Color;
             else
-                shiftEdgeColour = currTexCol.rgb;
+                shiftEdgeColour = _Color;
 
-            fixed3 glow = shiftEdgeColour * ring * _ShiftEdgeGlowIntensity * boost;
-
-            // Pulse to outside edge
-            glow *= 0.8 + (0.25 * sin(_Time.y * 3.0));
+            fixed3 glow = shiftEdgeColour * ring * _ShiftEdgeGlowIntensity;
 
             /* --== Output ==-- */
             o.Albedo = finalTexCol.rgb;

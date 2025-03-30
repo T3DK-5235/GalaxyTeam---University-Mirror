@@ -13,7 +13,6 @@ public class TimeShiftController : MonoBehaviour
     [SerializeField] float maxExpansionSize = 10000.0f;
     [SerializeField] float expansionSpeed = 1.0f;
     [SerializeField] float glowIntensity = 0.0f;
-    [SerializeField] float falloff = 1.0f;
     [SerializeField] float startRadius = 0.0f;
     [SerializeField] float edgeWidth = 0.0f;
 
@@ -76,7 +75,6 @@ public class TimeShiftController : MonoBehaviour
         UpdateMaterials(material =>
         {
             material.SetFloat("_ShiftRadius", currentRadius);
-            material.SetFloat("_ShiftFalloff", falloff);
             material.SetFloat("_ShiftEdgeGlowIntensity", glowIntensity);
             material.SetVector("_ShiftCenter", centerPoint.position);
             material.SetInt("_ShiftingToPast", shiftingToPast ? 1 : 0);
@@ -90,5 +88,4 @@ public class TimeShiftController : MonoBehaviour
         UpdateMaterials(material => material.SetFloat("_ShiftRadius", currentRadius));
     }
     void OnDisable() { ResetEffect(); }
-    void OnApplicationQuit() { ResetEffect(); }
 }
