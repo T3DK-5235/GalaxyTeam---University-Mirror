@@ -83,6 +83,7 @@ Material:
     - _ShiftEdgeGlowIntensity: 4
     - _ShiftEdgeWidth: 0.07
     - _ShiftFalloff: 0
+    - _ShiftObjectVisibility: 1
     - _ShiftRadius: 0
     - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0

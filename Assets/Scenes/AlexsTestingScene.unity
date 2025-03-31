@@ -7075,7 +7075,6 @@ MonoBehaviour:
   maxExpansionSize: 15
   expansionSpeed: 1.5
   glowIntensity: 5
-  falloff: 0
   startRadius: 0
   edgeWidth: 0.07
   active: 0
