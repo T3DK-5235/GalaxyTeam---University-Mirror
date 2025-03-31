@@ -630,7 +630,7 @@ MonoBehaviour:
   footstepInterval: 0
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   footstepAudioSource: {fileID: 182135893}
   grassClip: {fileID: 8300000, guid: d9e03d28e6e57ad4aa46969337f2d2a5, type: 3}
   dirtClip: {fileID: 8300000, guid: d46e8b5393294564db10b2a2188c8bfb, type: 3}
@@ -5878,7 +5878,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &700401610
 MonoBehaviour:
   m_ObjectHideFlags: 0
