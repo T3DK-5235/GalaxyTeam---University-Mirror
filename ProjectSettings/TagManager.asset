@@ -9,6 +9,7 @@ TagManager:
   - WoodGround
   - StoneGround
   - Ground
+  - PlayerProxy
   layers:
   - Default
   - TransparentFX
