@@ -490,6 +490,7 @@ GameObject:
   - component: {fileID: 182135886}
   - component: {fileID: 182135892}
   - component: {fileID: 182135893}
+  - component: {fileID: 182135895}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Player
@@ -630,7 +631,7 @@ MonoBehaviour:
   footstepInterval: 0
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   footstepAudioSource: {fileID: 182135893}
   grassClip: {fileID: 8300000, guid: d9e03d28e6e57ad4aa46969337f2d2a5, type: 3}
   dirtClip: {fileID: 8300000, guid: d46e8b5393294564db10b2a2188c8bfb, type: 3}
@@ -733,6 +734,14 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!81 &182135895
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 182135885}
+  m_Enabled: 1
 --- !u!1 &430589669
 GameObject:
   m_ObjectHideFlags: 0
@@ -6231,7 +6240,6 @@ GameObject:
   - component: {fileID: 937950077}
   - component: {fileID: 937950076}
   - component: {fileID: 937950075}
-  - component: {fileID: 937950079}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -6322,19 +6330,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &937950079
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 937950074}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5af8c7cfa4243824a9a795a599abc38b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  volumeSlider: {fileID: 1095787189}
 --- !u!1 &984132061
 GameObject:
   m_ObjectHideFlags: 0
@@ -6561,6 +6556,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1095787188}
   - component: {fileID: 1095787189}
+  - component: {fileID: 1095787190}
   m_Layer: 5
   m_Name: VolumeSlider
   m_TagString: Untagged
@@ -6640,7 +6636,32 @@ MonoBehaviour:
   m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1095787190}
+        m_TargetAssemblyTypeName: AudioSlider, Assembly-CSharp
+        m_MethodName: ChangeVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1095787190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095787187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af8c7cfa4243824a9a795a599abc38b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volumeSlider: {fileID: 1095787189}
 --- !u!1 &1112313764
 GameObject:
   m_ObjectHideFlags: 0
@@ -6831,7 +6852,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1161884299}
   - component: {fileID: 1161884298}
-  - component: {fileID: 1161884297}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -6839,14 +6859,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1161884297
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1161884296}
-  m_Enabled: 1
 --- !u!20 &1161884298
 Camera:
   m_ObjectHideFlags: 0
