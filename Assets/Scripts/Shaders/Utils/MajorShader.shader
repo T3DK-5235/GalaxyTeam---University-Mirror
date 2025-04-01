@@ -18,10 +18,13 @@ Shader "Custom/MajorShader"
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderType"="Transparent" }
-        Blend SrcAlpha OneMinusSrcAlpha
-        ZWrite On
-        
-        LOD 200
+
+        pass
+        {
+            Name "DepthOnly"
+            ZWrite On
+            ColorMask 0
+        }           
 
         CGPROGRAM
         #pragma surface surf Standard fullforwardshadows alpha:fade
@@ -58,7 +61,7 @@ Shader "Custom/MajorShader"
         void surf (Input IN, inout SurfaceOutputStandard o)
         {
             // if object visibility == 0 don't run math calculations
-            if (_ShiftObjectVisibility >= 1)
+            if (_ShiftObjectVisibility > 0)
             {
                 // Distance from shift center to current fragment
                 float dist = distance(IN.worldPos, _ShiftCenter.xyz);
@@ -103,7 +106,7 @@ Shader "Custom/MajorShader"
             else
             {
                 o.Albedo = (1,1,1);
-                o.Alpha = _ShiftObjectVisibility;
+                o.Alpha = 0;
             }
         }
         ENDCG

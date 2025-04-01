@@ -2074,9 +2074,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 688131110}
-  - component: {fileID: 688131109}
   - component: {fileID: 688131108}
   - component: {fileID: 688131107}
+  - component: {fileID: 688131111}
   m_Layer: 0
   m_Name: Tree (1)
   m_TagString: Untagged
@@ -2136,16 +2136,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 688131106}
   m_Mesh: {fileID: -3447648732565996168, guid: 3e6a12102e882eb46a45821d042c904b, type: 3}
---- !u!193 &688131109
-Tree:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688131106}
-  m_SpeedTreeWindAsset: {fileID: 0}
-  m_TreeData: {fileID: 5725050343392453039, guid: 3e6a12102e882eb46a45821d042c904b,
-    type: 3}
 --- !u!4 &688131110
 Transform:
   m_ObjectHideFlags: 0
@@ -2161,6 +2151,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 893071795}
   m_LocalEulerAnglesHint: {x: 0, y: 138.849, z: 0}
+--- !u!114 &688131111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688131106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: a5209905044e4af43b3e6ba78c9309b1, type: 2}
+  effectSpeed: 1
+  currentProgress: 0
 --- !u!1 &744857323
 GameObject:
   m_ObjectHideFlags: 0
@@ -5440,9 +5445,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1672276493}
-  - component: {fileID: 1672276492}
   - component: {fileID: 1672276491}
   - component: {fileID: 1672276490}
+  - component: {fileID: 1672276494}
   m_Layer: 0
   m_Name: Tree (2)
   m_TagString: Untagged
@@ -5502,16 +5507,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1672276489}
   m_Mesh: {fileID: -3447648732565996168, guid: 3e6a12102e882eb46a45821d042c904b, type: 3}
---- !u!193 &1672276492
-Tree:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1672276489}
-  m_SpeedTreeWindAsset: {fileID: 0}
-  m_TreeData: {fileID: 5725050343392453039, guid: 3e6a12102e882eb46a45821d042c904b,
-    type: 3}
 --- !u!4 &1672276493
 Transform:
   m_ObjectHideFlags: 0
@@ -5527,6 +5522,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 893071795}
   m_LocalEulerAnglesHint: {x: 0, y: 42.147, z: 0}
+--- !u!114 &1672276494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672276489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: a5209905044e4af43b3e6ba78c9309b1, type: 2}
+  effectSpeed: 1
+  currentProgress: 0
 --- !u!1 &1678023250
 GameObject:
   m_ObjectHideFlags: 0
@@ -7388,9 +7398,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6142749284833058894}
-  - component: {fileID: 6576963080665760389}
   - component: {fileID: 2140455012861524114}
   - component: {fileID: 6363238894716393389}
+  - component: {fileID: 6576963080665760390}
   m_Layer: 0
   m_Name: Tree
   m_TagString: Untagged
@@ -7457,16 +7467,21 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!193 &6576963080665760389
-Tree:
+--- !u!114 &6576963080665760390
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6067947897960548912}
-  m_SpeedTreeWindAsset: {fileID: 0}
-  m_TreeData: {fileID: 5725050343392453039, guid: 3e6a12102e882eb46a45821d042c904b,
-    type: 3}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: a5209905044e4af43b3e6ba78c9309b1, type: 2}
+  effectSpeed: 1
+  currentProgress: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
