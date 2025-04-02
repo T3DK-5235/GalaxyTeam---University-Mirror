@@ -120,9 +120,9 @@ public class PlayerController : MonoBehaviour
         nextRotation = Quaternion.Lerp(followTransform.transform.rotation, nextRotation, Time.deltaTime * rotationLerp);
 
         // Set the player rotation based on the look transform
-        transform.rotation = Quaternion.Euler(0, followTransform.transform.rotation.eulerAngles.y, 0);
+        //transform.rotation = Quaternion.Euler(0, followTransform.transform.rotation.eulerAngles.y, 0);
         // Reset the y rotation of the look transform
-        followTransform.transform.localEulerAngles = new Vector3(angles.x, 0, 0);
+        //followTransform.transform.localEulerAngles = new Vector3(angles.x, 0, 0);
     }
 
     private void OnCollisionEnter(Collision collision)
