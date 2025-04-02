@@ -16,7 +16,7 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3100
   stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
@@ -83,7 +83,7 @@ Material:
     - _ShiftEdgeGlowIntensity: 5
     - _ShiftEdgeWidth: 0.07
     - _ShiftFalloff: 0
-    - _ShiftObjectVisibility: 1
+    - _ShiftObjectVisibility: 0
     - _ShiftRadius: 0
     - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0
@@ -94,7 +94,7 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 0.08962262, b: 0.46237928, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShiftCenter: {r: 0, g: 0, b: 0, a: 0}
+    - _ShiftCenter: {r: 0.72, g: 0.45, b: -0.71, a: 0}
     - _ShiftEdgeColor: {r: 0.41585082, g: 0.58103865, b: 0.990566, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

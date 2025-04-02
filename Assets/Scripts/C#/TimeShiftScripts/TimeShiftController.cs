@@ -31,6 +31,8 @@ public class TimeShiftController : MonoBehaviour
     {
         InputCheck();
 
+        UpdateMaterials(material => material.SetVector("_ShiftCenter", centerPoint.position));
+
         if (!active || centerPoint == null || materials == null)
             return;
 
