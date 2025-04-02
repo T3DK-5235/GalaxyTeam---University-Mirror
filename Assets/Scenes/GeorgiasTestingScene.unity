@@ -6372,7 +6372,7 @@ GameObject:
   - component: {fileID: 806799035}
   m_Layer: 0
   m_Name: SavePoint3
-  m_TagString: Untagged
+  m_TagString: SavePoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -7321,7 +7321,7 @@ GameObject:
   - component: {fileID: 1313756535}
   m_Layer: 0
   m_Name: SavePoint1
-  m_TagString: Untagged
+  m_TagString: SavePoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -8674,7 +8674,7 @@ GameObject:
   - component: {fileID: 2115806598}
   m_Layer: 0
   m_Name: SavePoint2
-  m_TagString: Untagged
+  m_TagString: SavePoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
