@@ -1,13 +1,17 @@
 using UnityEngine;
 using System.IO;
+using TMPro;
 
 public class SavePoint : MonoBehaviour
 {
+
+    [SerializeField] private TextMeshProUGUI savingText;
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("SavePoint")) // If player collides with a save point
         {
             SavePlayerData(transform);
+            savingText.enabled = true;
         }
     }
     public void SavePlayerData(Transform playerTransform)
