@@ -46,6 +46,13 @@ public class FootstepBehaviourTest : MonoBehaviour
         PlayFootstepSound();
         footstepTimer = 0f;
     }
+    else if (Mathf.Abs(moveX) <= 0.1f && Mathf.Abs(moveZ) <= 0.1f) // Player stopped moving
+    {
+        if (footstepAudioSource.isPlaying)
+        {
+            footstepAudioSource.Stop();  // Stop the footstep sound when not moving
+        }
+    }
 }
 
     private void PlayFootstepSound()

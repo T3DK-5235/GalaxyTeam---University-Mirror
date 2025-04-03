@@ -9,6 +9,7 @@ TagManager:
   - WoodGround
   - StoneGround
   - Ground
+  - SavePoint
   layers:
   - Default
   - TransparentFX
