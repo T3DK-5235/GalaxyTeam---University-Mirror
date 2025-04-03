@@ -16,25 +16,25 @@ public class GravityAreaSpline : GravityArea
 
     public override Vector3 GetGravityDirection(GravityBody gravityBody)
     {
-
-        //return (center - gravityBody.transform.position).normalized;
-        //return (gravityBody.transform.position - gravityAreaCenter.position).normalized;
         return (pointAtNearest * -1);
     }
 
+    // Unlike other gravity areas, uses a collision detection based on a spline extrusion rather than a primitive shape collider
     private void OnTriggerStay(Collider other)
     {
+
         float4 nearest = new float4(0, 0, 0, float.PositiveInfinity);
 
-        //Nearest spline point
-        using var native = new NativeSpline(gravityAreaSpline.Spline, gravityAreaSpline.transform.localToWorldMatrix);
-        float nearestSplinePoint = SplineUtility.GetNearestPoint(native, other.transform.position, out float3 p, out float t);
+        // Getting the nearest spline point to the provided collider.
+        using NativeSpline native = new NativeSpline(gravityAreaSpline.Spline, gravityAreaSpline.transform.localToWorldMatrix);
+        float nearestSplinePoint = SplineUtility.GetNearestPoint(native, other.transform.position, out float3 point, out float time);
 
         if (nearestSplinePoint < nearest.w)
-            nearest = new float4(p, nearestSplinePoint);
+        {
+            nearest = new float4(point, nearestSplinePoint);
+        }
 
         nearestPointOnSpline.position = nearest.xyz;
-
         pointAtNearest = (other.transform.position - nearestPointOnSpline.position).normalized;
     }
 }
