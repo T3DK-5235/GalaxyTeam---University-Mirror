@@ -6008,7 +6008,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 483732880}
   serializedVersion: 8
-  lengthInSec: 5
+  lengthInSec: 3
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -6083,7 +6083,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 7
+      scalar: 5
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -6254,7 +6254,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.6
+      scalar: 0.8
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -6837,7 +6837,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 25
+      scalar: 30
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -6954,7 +6954,7 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0.008655548
-          value: 0.15297699
+          value: 0.18022817
           inSlope: 2
           outSlope: 2
           tangentMode: 0
@@ -6962,44 +6962,35 @@ ParticleSystem:
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
-          time: 0.15253973
-          value: 0.3502818
-          inSlope: 0.88991046
-          outSlope: 0.88991046
+          time: 0.18839411
+          value: 0.3581939
+          inSlope: 0.69932014
+          outSlope: 0.69932014
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.49833167
-          value: 0.42288837
-          inSlope: 0.01902986
-          outSlope: 0.01902986
+          time: 0.48776838
+          value: 0.42939922
+          inSlope: 0.06061353
+          outSlope: 0.06061353
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.6732106
-          value: 0.40881243
-          inSlope: -0.2480976
-          outSlope: -0.2480976
+          time: 0.7665251
+          value: 0.38300818
+          inSlope: -0.40329254
+          outSlope: -0.40329254
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.8346858
-          value: 0.37098366
-          inSlope: -0.6134396
-          outSlope: -0.6134396
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
-        - serializedVersion: 3
-          time: 0.99139404
-          value: 0.15271568
+          time: 0.98101807
+          value: 0.19125837
           inSlope: -2.3260202
           outSlope: -2.3260202
           tangentMode: 0
