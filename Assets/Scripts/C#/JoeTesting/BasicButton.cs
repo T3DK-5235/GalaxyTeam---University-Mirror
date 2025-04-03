@@ -37,7 +37,6 @@ public class BasicButton : MonoBehaviour
         {
             linkedObj.GetComponent<I_Activatable>().Activate();
         }
-
         
     }
 
