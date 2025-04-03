@@ -97,32 +97,32 @@ public class PlayerController : MonoBehaviour
     // Camera Rotation based on Follow Target object
     private void rotateCamera()
     {
-        rotateDirection = rotateAction.ReadValue<Vector2>();
-        followTransform.transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * rotationSpeed * Time.deltaTime, Vector3.up);
-        followTransform.transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * rotationSpeed * Time.deltaTime, Vector3.right);
-        var angles = followTransform.transform.localEulerAngles;
-        angles.z = 0;
+        //rotateDirection = rotateAction.ReadValue<Vector2>();
+        //followTransform.transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * rotationSpeed * Time.deltaTime, Vector3.up);
+        //followTransform.transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * rotationSpeed * Time.deltaTime, Vector3.right);
+        //var angles = followTransform.transform.localEulerAngles;
+        //angles.z = 0;
 
-        var angle = followTransform.transform.localEulerAngles.x;
+        //var angle = followTransform.transform.localEulerAngles.x;
 
-        // Clamp the Up/Down rotation
-        if (angle > 180 && angle < 340)
-        {
-            angles.x = 340;
-        }
-        else if (angle < 180 && angle > 40)
-        {
-            angles.x = 40;
-        }
+        //// Clamp the Up/Down rotation
+        //if (angle > 180 && angle < 340)
+        //{
+        //    angles.x = 340;
+        //}
+        //else if (angle < 180 && angle > 40)
+        //{
+        //    angles.x = 40;
+        //}
 
-        followTransform.transform.localEulerAngles = angles;
+        //followTransform.transform.localEulerAngles = angles;
 
-        nextRotation = Quaternion.Lerp(followTransform.transform.rotation, nextRotation, Time.deltaTime * rotationLerp);
+        //nextRotation = Quaternion.Lerp(followTransform.transform.rotation, nextRotation, Time.deltaTime * rotationLerp);
 
-        // Set the player rotation based on the look transform
-        //transform.rotation = Quaternion.Euler(0, followTransform.transform.rotation.eulerAngles.y, 0);
-        // Reset the y rotation of the look transform
-        //followTransform.transform.localEulerAngles = new Vector3(angles.x, 0, 0);
+        //// Set the player rotation based on the look transform
+        ////transform.rotation = Quaternion.Euler(0, followTransform.transform.rotation.eulerAngles.y, 0);
+        //// Reset the y rotation of the look transform
+        ////followTransform.transform.localEulerAngles = new Vector3(angles.x, 0, 0);
     }
 
     private void OnCollisionEnter(Collision collision)
