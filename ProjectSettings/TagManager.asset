@@ -10,6 +10,7 @@ TagManager:
   - StoneGround
   - Ground
   - SavePoint
+  - Flower
   layers:
   - Default
   - TransparentFX
