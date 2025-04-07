@@ -24,27 +24,27 @@ public class PlantsMovement : MonoBehaviour // Script for plant/flower movement,
 
        int randomAxis = Random.Range(0, 3);
 
-        float elapsedTime = 0f;
+       float elapsedTime = 0f;
 
         while (elapsedTime < shakeDuration)
         {
            float shakeOffsetX = 0f;
            float shakeOffsetZ = 0f;
 
-        if (randomAxis == 0 || randomAxis == 2) 
-        {
-            shakeOffsetX = Mathf.Sin(elapsedTime * shakeSpeed) * shakeAmount;
-        }
-        if (randomAxis == 1 || randomAxis == 2) 
-        {
-            shakeOffsetZ = Mathf.Sin(elapsedTime * shakeSpeed) * shakeAmount;
-        }
+            if (randomAxis == 0 || randomAxis == 2) 
+            {
+                shakeOffsetX = Mathf.Sin(elapsedTime * shakeSpeed) * shakeAmount;
+            }
+            if (randomAxis == 1 || randomAxis == 2) 
+            {
+                shakeOffsetZ = Mathf.Sin(elapsedTime * shakeSpeed) * shakeAmount;
+            }
 
-        flowerTransform.localPosition = new Vector3(
-            originalPosition.x + shakeOffsetX,
-            originalPosition.y,
-            originalPosition.z + shakeOffsetZ
-        );
+            flowerTransform.localPosition = new Vector3(
+                originalPosition.x + shakeOffsetX,
+                originalPosition.y,
+                originalPosition.z + shakeOffsetZ
+            );
 
             elapsedTime += Time.deltaTime;
             yield return null;
