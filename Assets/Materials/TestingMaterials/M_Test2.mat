@@ -94,7 +94,7 @@ Material:
     m_Colors:
     - _Color: {r: 0.8584906, g: 0.7269045, b: 0.25511748, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShiftCenter: {r: 0.72, g: 0.45, b: -0.71, a: 0}
+    - _ShiftCenter: {r: 0.85, g: 1, b: 0.73, a: 0}
     - _ShiftEdgeColor: {r: 0.41585082, g: 0.58103865, b: 0.990566, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
