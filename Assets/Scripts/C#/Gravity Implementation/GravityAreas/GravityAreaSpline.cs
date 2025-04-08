@@ -8,8 +8,8 @@ public class GravityAreaSpline : GravityArea
 {
     //[SerializeField] private Vector3 center;
     [SerializeField] SplineContainer gravityAreaSpline;
-
     [SerializeField] Transform nearestPointOnSpline;
+    [SerializeField] private bool isInverse = false;
     //private SplineContainer centralSpline;
 
     Vector3 pointAtNearest;
@@ -35,6 +35,19 @@ public class GravityAreaSpline : GravityArea
         }
 
         nearestPointOnSpline.position = nearest.xyz;
-        pointAtNearest = (other.transform.position - nearestPointOnSpline.position).normalized;
+        //pointAtNearest = (other.transform.position - nearestPointOnSpline.position).normalized;
+
+        // If the gravity should pull inwards or outwards
+        if (isInverse == false)
+        {
+            pointAtNearest = (other.transform.position - nearestPointOnSpline.position).normalized;
+        }
+        else
+        {
+            pointAtNearest = (nearestPointOnSpline.position - other.transform.position).normalized;
+        }
+
+        // Debug.Log("Inverted: " + pointAtNearest);
+        // Debug.Log("Inverse: " + (nearestPointOnSpline.position - other.transform.position).normalized);
     }
 }

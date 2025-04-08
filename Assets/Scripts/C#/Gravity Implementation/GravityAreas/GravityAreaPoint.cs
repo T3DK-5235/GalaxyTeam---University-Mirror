@@ -5,11 +5,19 @@ using UnityEngine;
 public class GravityAreaPoint : GravityArea
 {
     //[SerializeField] private Vector3 center;
-    [SerializeField] Transform gravityAreaCenter;
+    [SerializeField] private Transform gravityAreaCenter;
+    [SerializeField] private bool isInverse = false;
 
     public override Vector3 GetGravityDirection(GravityBody gravityBody)
     {
-        //return (center - gravityBody.transform.position).normalized;
-        return (gravityAreaCenter.position - gravityBody.transform.position).normalized;
+        // If the gravity should pull inwards or outwards
+        if (isInverse == false)
+        {
+            return (gravityAreaCenter.position - gravityBody.transform.position).normalized;
+        }
+        else
+        {
+            return (gravityBody.transform.position - gravityAreaCenter.position).normalized;
+        }
     }
 }
