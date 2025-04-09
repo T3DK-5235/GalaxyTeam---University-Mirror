@@ -13,8 +13,9 @@ public class GravityBody : MonoBehaviour
         get
         {
             if (gravityAreas.Count == 0) 
+            {
                 return Vector3.zero;
-
+            }
             gravityAreas.Sort((area1, area2) => area1.Priority.CompareTo(area2.Priority));
             return gravityAreas.Last().GetGravityDirection(this).normalized;
         }
