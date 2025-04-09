@@ -92,6 +92,9 @@ public class PlayerController : MonoBehaviour
         moveDirection.Normalize();
    
         transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
+
+        // Rotate Player
+        followTransform.transform.rotation 
     }
 
     // Camera Rotation based on Follow Target object
