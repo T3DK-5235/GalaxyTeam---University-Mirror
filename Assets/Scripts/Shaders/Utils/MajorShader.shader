@@ -6,14 +6,15 @@ Shader "Custom/MajorShader"
         _PastTex ("Past Texture", 2D) = "white" {}
         _Color ("Color", Color) = (1,1,1,1)
 
-        _ShiftCenter ("Timeshift Center", Vector) = (0,0,0,0)
-        _ShiftRadius ("Timeshift Radius", Float) = 0
+        [HideInInspector] _ShiftCenter ("Timeshift Center", Vector) = (0,0,0,0)
+        [HideInInspector] _ShiftRadius ("Timeshift Radius", Float) = 0
 
-        _ShiftEdgeGlowIntensity ("Glow Intensity", float) = 0
-        _ShiftEdgeWidth ("Edge Width", float) = 0
-        _ShiftingToPast ("Shifting To Past", int) = 1
+        [HideInInspector] _ShiftEdgeGlowIntensity ("Glow Intensity", float) = 0
+        [HideInInspector] _ShiftEdgeWidth ("Edge Width", float) = 0
+        [HideInInspector] _ShiftingToPast ("Shifting To Past", int) = 1
 
-        _ShiftObjectVisibility ("% Of Object Visible in world", Range(0, 1)) = 1
+        [HideInInspector] _ObjectVisibileInCurrent ("Object Visibile in current", int) = 1
+        [HideInInspector] _ObjectVisibileInPast ("Object Visibile in past", int) = 1
     }
     SubShader
     {
@@ -46,7 +47,8 @@ Shader "Custom/MajorShader"
         int _ShiftingToPast;
 
         // Object state / spawning
-        float _ShiftObjectVisibility;
+        float _ObjectVisibileInCurrent;
+        float _ObjectVisibileInPast;
 
 
         /* ---=== Input ===--- */
@@ -56,6 +58,23 @@ Shader "Custom/MajorShader"
             float3 worldPos;
         };
 
+        bool determineAlpha(bool _withinRadius)
+        {
+            if (_withinRadius)
+            {
+                if(_ObjectVisibileInPast)
+                    return true;
+                else
+                    return false;
+            }
+            else
+            {
+                if(_ObjectVisibileInCurrent)
+                    return true;
+                else
+                    return false;
+            }
+        }
 
         /* ---=== Surface Shader ===--- */
         void surf (Input IN, inout SurfaceOutputStandard o)
@@ -78,21 +97,20 @@ Shader "Custom/MajorShader"
             if (ring > 0.1)
             {
                 finalTexCol = _Color;
-                o.Alpha = finalTexCol.a;
+                o.Alpha = determineAlpha(true) ? finalTexCol.a : 0;
             }
             else if (dist < _ShiftRadius)
             {
                 finalTexCol = pastTexCol * _Color;
-                o.Alpha = finalTexCol.a;
+                o.Alpha = determineAlpha(true) ? finalTexCol.a : 0;
             }
             else
             {
                 finalTexCol = currTexCol * _Color;
-                o.Alpha = _ShiftObjectVisibility;
+                o.Alpha = determineAlpha(false) ? finalTexCol.a : 0;
             }
 
             //Glow calculations
-
             //Edge colour
             //fixed3 shiftEdgeColour = (_ShiftingToPast == 1) ? pastTexCol.rgb : currTexCol.rgb;
             //shiftEdgeColour = lerp(pastTexCol.rgb, currTexCol.rgb, 0.5); //more visually interesting

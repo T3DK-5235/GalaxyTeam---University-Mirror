@@ -20,7 +20,7 @@ public class TimeShiftController : MonoBehaviour
     [Header("Shader Effect Stats")]
     [SerializeField] bool active = false;
     [SerializeField] bool shiftingToPast = true;
-    private float currentRadius = 0.0f;
+    [HideInInspector] public float currentRadius = 0.0f;
 
     private void Awake()
     {
