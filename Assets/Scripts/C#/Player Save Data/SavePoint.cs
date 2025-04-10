@@ -1,14 +1,43 @@
 using UnityEngine;
 using System.IO;
+using UnityEngine.UI;
 
 public class SavePoint : MonoBehaviour
 {
+    // Saving UI text 
+    [SerializeField] private GameObject savingText;
+    [SerializeField] private float fadedAlpha;
+    [SerializeField] private float currentAlpha;
+    [SerializeField] private CanvasGroup canvasGroup;
+
+
+    void Start()
+    {
+        CanvasGroup canvasGroup = savingText.GetComponent<CanvasGroup>();
+        fadedAlpha = 0;
+        currentAlpha = 1;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("SavePoint")) // If player collides with a save point
         {
             SavePlayerData(transform);
+            savingText.SetActive(true);
+
+            TextFade();
         }
+    }
+
+    private void TextFade()
+    {
+      //  while (canvasGroup.alpha > fadedAlpha) { 
+      //  canvasGroup.alpha = Mathf.MoveTowards(currentAlpha, fadedAlpha, 10f * Time.deltaTime);
+      //  }
+    }
+
+    void Update()
+    {
+       // canvasGroup.alpha = Mathf.MoveTowards(currentAlpha, fadedAlpha, 10f * Time.deltaTime);
     }
     public void SavePlayerData(Transform playerTransform)
     {
