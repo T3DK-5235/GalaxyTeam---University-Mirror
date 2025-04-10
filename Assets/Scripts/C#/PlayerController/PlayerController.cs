@@ -9,25 +9,21 @@ public class PlayerController : MonoBehaviour
     [SerializeField] PlayerInputActions playerControls;
     private GravityBody gravityBody;
     [SerializeField] private LayerMask groundMask;
-    
+    [SerializeField] private Rigidbody rigidBody;
+
 
     // --== Move Variables ==--
     private InputAction moveAction;
     [SerializeField] private float moveSpeed;
     private Vector3 moveDirection;
+    [SerializeField] private float turnSmoothTime;
+    [SerializeField] private float turnSpeed;
 
     // --== Jump Variables ==--
     private InputAction jumpAction;
     [SerializeField] float jumpForce;
     [SerializeField] int numOfJumps;
 
-    // --== Camera Rotation Variables ==--
-    [SerializeField] private float rotationSpeed;
-    [SerializeField] private GameObject followTransform;
-    private InputAction rotateAction;
-    private Vector2 rotateDirection;
-    private Quaternion nextRotation;
-    [SerializeField] private float rotationLerp;
 
     // Required functions for new input system
     private void Awake()
@@ -48,16 +44,12 @@ public class PlayerController : MonoBehaviour
 
         jumpAction = playerControls.Player.Jump;
         jumpAction.Enable();
-
-        rotateAction = playerControls.Camera.Rotate;
-        rotateAction.Enable();
     }
 
     private void OnDisable()
     {
         moveAction.Disable();
         jumpAction.Disable();
-        rotateAction.Disable();
     }
 
     // Update is called once per frame
@@ -69,9 +61,6 @@ public class PlayerController : MonoBehaviour
             Jump();
             numOfJumps--;
         }
-
-        // Camera Rotation based on Follow Target object
-        rotateCamera();
     }
 
     private void FixedUpdate()
@@ -90,49 +79,22 @@ public class PlayerController : MonoBehaviour
         // Get move input value into move direction
         moveDirection = moveAction.ReadValue<Vector3>();
         moveDirection.Normalize();
-   
-        transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
+        Vector3 direction = new Vector3(moveDirection.x, 0.0f, moveDirection.z).normalized;
 
-        // Rotate Player
-        followTransform.transform.rotation 
+
+        //Rotate Player
+        float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+        float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSpeed, turnSmoothTime);
+
+        transform.rotation = Quaternion.Euler(-gravityBody.GravityDirection.x, angle, -gravityBody.GravityDirection.z);
+
+        transform.Translate(moveDirection * moveSpeed * Time.deltaTime);    
+        
     }
 
-    // Camera Rotation based on Follow Target object
-    private void rotateCamera()
-    {
-        //rotateDirection = rotateAction.ReadValue<Vector2>();
-        //followTransform.transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * rotationSpeed * Time.deltaTime, Vector3.up);
-        //followTransform.transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * rotationSpeed * Time.deltaTime, Vector3.right);
-        //var angles = followTransform.transform.localEulerAngles;
-        //angles.z = 0;
-
-        //var angle = followTransform.transform.localEulerAngles.x;
-
-        //// Clamp the Up/Down rotation
-        //if (angle > 180 && angle < 340)
-        //{
-        //    angles.x = 340;
-        //}
-        //else if (angle < 180 && angle > 40)
-        //{
-        //    angles.x = 40;
-        //}
-
-        //followTransform.transform.localEulerAngles = angles;
-
-        //nextRotation = Quaternion.Lerp(followTransform.transform.rotation, nextRotation, Time.deltaTime * rotationLerp);
-
-        //// Set the player rotation based on the look transform
-        ////transform.rotation = Quaternion.Euler(0, followTransform.transform.rotation.eulerAngles.y, 0);
-        //// Reset the y rotation of the look transform
-        ////followTransform.transform.localEulerAngles = new Vector3(angles.x, 0, 0);
-    }
 
     private void OnCollisionEnter(Collision collision)
-    {
-        Debug.Log("collided planet");
-        Debug.Log(collision.gameObject.layer.ToString() + "..." + groundMask.value.ToString());
-            //groundMask.value
+    {  
         if (collision.gameObject.layer == 6)
         {
             Debug.Log("Collide");
