@@ -7,6 +7,7 @@ using UnityEngine;
 public class GravityBody : MonoBehaviour
 {
     private static float GRAVITY_FORCE = 800;
+    [SerializeField] private bool gravityIsActive = true;
     
     public Vector3 GravityDirection
     {
@@ -32,7 +33,10 @@ public class GravityBody : MonoBehaviour
     
     void FixedUpdate()
     {
-        rigidbody.AddForce(GravityDirection * (GRAVITY_FORCE * Time.fixedDeltaTime), ForceMode.Acceleration);
+        if (gravityIsActive)
+        {
+            rigidbody.AddForce(GravityDirection * (GRAVITY_FORCE * Time.fixedDeltaTime), ForceMode.Acceleration);
+        }
 
         Quaternion upRotation = Quaternion.FromToRotation(transform.up, -GravityDirection);
         Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * rigidbody.rotation, Time.fixedDeltaTime * 3f);;
@@ -47,5 +51,11 @@ public class GravityBody : MonoBehaviour
     public void RemoveGravityArea(GravityArea gravityArea)
     {
         gravityAreas.Remove(gravityArea);
+    }
+
+    public void ToggleGravityActiveState()
+    {
+        if (gravityIsActive == true) {gravityIsActive = false; }
+        else {gravityIsActive = true; }
     }
 }

@@ -10,6 +10,7 @@ TagManager:
   - StoneGround
   - Ground
   - PlayerProxy
+  - AttachedObject
   layers:
   - Default
   - TransparentFX
