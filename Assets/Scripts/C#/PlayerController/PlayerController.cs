@@ -10,6 +10,8 @@ public class PlayerController : MonoBehaviour
     private GravityBody gravityBody;
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private Rigidbody rigidBody;
+    [SerializeField] private float GRAVITY_FORCE;
+    [SerializeField] private Camera cameraTransform;
 
 
     // --== Move Variables ==--
@@ -31,6 +33,7 @@ public class PlayerController : MonoBehaviour
         playerControls = new PlayerInputActions();
         gravityBody = transform.GetComponent<GravityBody>();
         numOfJumps = 2;
+        GRAVITY_FORCE = 800;
 
         // Lock Cursor
         Cursor.lockState = CursorLockMode.Locked;
@@ -86,10 +89,10 @@ public class PlayerController : MonoBehaviour
         float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
         float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSpeed, turnSmoothTime);
 
-        transform.rotation = Quaternion.Euler(-gravityBody.GravityDirection.x, angle, -gravityBody.GravityDirection.z);
+        transform.localRotation = Quaternion.Euler(-gravityBody.GravityDirection.x, angle, -gravityBody.GravityDirection.z);
 
-        transform.Translate(moveDirection * moveSpeed * Time.deltaTime);    
-        
+        transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
+
     }
 
 
