@@ -37,6 +37,8 @@ public class TempPlayerController : MonoBehaviour
         direction = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical")).normalized;
         bool isGrounded = Physics.CheckSphere(groundCheck.position, GROUND_CHECK_RADIUS, groundMask);
 
+        //TODO handle logic for on moving platform?
+
         if(Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             //-gravityBody.GravityDirection * jumpForce 
@@ -76,6 +78,15 @@ public class TempPlayerController : MonoBehaviour
                     hitCollider.gameObject.GetComponent<ProxyController>().FollowPlayer(this.gameObject, listIndex);
                 }
                 
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            if (attachedObjects.Count != 0)
+            {
+                attachedObjects[attachedObjects.Count - 1].GetComponent<ProxyController>().DetatchFromPlayer();
+                attachedObjects.RemoveAt(attachedObjects.Count - 1);
             }
         }
     }

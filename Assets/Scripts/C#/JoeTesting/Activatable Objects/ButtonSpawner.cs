@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class ButtonSpawner : MonoBehaviour, I_Activatable, I_Spawner
 {
+    // If the player interacts with the object, who should it follow
+    [SerializeField] private GameObject followReference;
     [SerializeField] private GameObject objToSpawn;
     [SerializeField] private Transform objSpawnLocation;
     //the number of objects this spawner will allow to exist at the same time, usually 1.
@@ -42,6 +44,7 @@ public class ButtonSpawner : MonoBehaviour, I_Activatable, I_Spawner
         }
 
         GameObject proxyCube = Instantiate(objToSpawn, objSpawnLocation.position, Quaternion.identity);
+        proxyCube.GetComponent<ProxyController>().UpdateFollowReference(followReference);
         spawnedObject = proxyCube;
     }
 

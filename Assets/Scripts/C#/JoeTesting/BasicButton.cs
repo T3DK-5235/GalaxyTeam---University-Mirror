@@ -42,8 +42,10 @@ public class BasicButton : MonoBehaviour
 
     void OnTriggerExit(Collider collider)
     {
+        // AttachedObject is used for when a player picks up a cube from the button
         if (collider.gameObject.tag == "Player" ||
-        collider.gameObject.tag == "PlayerProxy")
+        collider.gameObject.tag == "PlayerProxy" ||
+        collider.gameObject.tag == "AttachedObject")
         {
             // Used to keep track of entities on the button
             currentCollidingObjects.Remove(collider.gameObject);

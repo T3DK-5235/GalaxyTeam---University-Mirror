@@ -9,7 +9,7 @@ public class ProxyController : MonoBehaviour
     // private Vector3 direction;
     // private GravityBody gravityBody;
 
-    int attachedObjectID;
+    private int attachedObjectID;
     private bool isFollowingPlayer;
     private float step;
     [SerializeField] private GameObject player;
@@ -19,13 +19,14 @@ public class ProxyController : MonoBehaviour
         isFollowingPlayer = false;
         // 10f is the speed for testing
         //TODO create a const for speed?
-        step = 30.0f * Time.deltaTime;
+        step = 80.0f * Time.deltaTime;
     }
 
     void FixedUpdate()
     {
         if (isFollowingPlayer)
         {
+            Debug.Log("follower ID: " + attachedObjectID + " and the step (speed): " + step);
             transform.position = Vector3.MoveTowards(transform.position, (player.transform.position - (player.transform.forward * (attachedObjectID * 2f))), step);  
         }
         
@@ -44,11 +45,18 @@ public class ProxyController : MonoBehaviour
         // The listIndex shows how far away to position the object from the player
         attachedObjectID = listIndex;
     }
-    void DetatchFromPlayer() 
+    public void DetatchFromPlayer() 
     { 
-        // Re-enables gravity
-        this.gameObject.GetComponent<GravityBody>().ToggleGravityActiveState();
         isFollowingPlayer = false; 
         this.tag = "PlayerProxy";
+        // Re-enables gravity
+        this.gameObject.GetComponent<GravityBody>().ToggleGravityActiveState();
+        
+    }
+
+    // Used when proxy is spawned as a prefab to 
+    public void UpdateFollowReference(GameObject followReference)
+    {
+        player = followReference;
     }
 }
