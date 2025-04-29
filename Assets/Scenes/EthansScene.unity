@@ -1151,7 +1151,7 @@ Transform:
   m_GameObject: {fileID: 502835462}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0.23805618, y: 19.5, z: 1.0821242}
+  m_LocalPosition: {x: -1.18, y: 17.57, z: -16.03}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1418,6 +1418,7 @@ MonoBehaviour:
   turnSpeed: 10
   jumpForce: 25
   numOfJumps: 2
+  followObject: {fileID: 0}
 --- !u!54 &562248475
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1457,6 +1458,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5741b3e2f3b30e448a7fc268389237ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  followObject: {fileID: 502835462}
 --- !u!1 &570367660
 GameObject:
   m_ObjectHideFlags: 0
@@ -2189,7 +2191,7 @@ Transform:
   m_GameObject: {fileID: 713926179}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0.23805618, y: 19.5, z: 1.0821242}
+  m_LocalPosition: {x: -1.18, y: 17.57, z: -16.03}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4655,6 +4657,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 1061324909}
   - {fileID: 562248472}
+  - {fileID: 502835463}
   - {fileID: 1064536895}
   - {fileID: 265658716}
   - {fileID: 1733022505}
@@ -4669,4 +4672,3 @@ SceneRoots:
   - {fileID: 2025277131}
   - {fileID: 1167636837}
   - {fileID: 713926181}
-  - {fileID: 502835463}

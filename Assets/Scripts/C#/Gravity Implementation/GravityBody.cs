@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+
+
 [RequireComponent(typeof(Rigidbody))]
 
 public class GravityBody : MonoBehaviour
 {
+    [SerializeField] private GameObject followObject;
     private static float GRAVITY_FORCE = 800;
     
     public Vector3 GravityDirection
@@ -36,7 +39,8 @@ public class GravityBody : MonoBehaviour
         rigidbody.AddForce(GravityDirection * (GRAVITY_FORCE * Time.fixedDeltaTime), ForceMode.Acceleration);
 
         Quaternion upRotation = Quaternion.FromToRotation(transform.up, -GravityDirection);
-        Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * rigidbody.rotation, Time.fixedDeltaTime * 3f);;
+        Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, followObject.transform.forward); 
+        Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * cameraForward * rigidbody.rotation, Time.fixedDeltaTime * 3f);;
         rigidbody.MoveRotation(newRotation);
     }
 

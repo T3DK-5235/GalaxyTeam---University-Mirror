@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpForce;
     [SerializeField] int numOfJumps;
 
+    // --== Rotation Variables ==--
+    [SerializeField] GameObject followObject;
 
     // Required functions for new input system
     private void Awake()
@@ -86,10 +88,10 @@ public class PlayerController : MonoBehaviour
 
 
         //Rotate Player
-        float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
-        float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSpeed, turnSmoothTime);
+        //float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+        //float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSpeed, turnSmoothTime);
 
-        transform.localRotation = Quaternion.Euler(-gravityBody.GravityDirection.x, angle, -gravityBody.GravityDirection.z);
+        //transform.localRotation = Quaternion.Euler(-gravityBody.GravityDirection.x, angle, -gravityBody.GravityDirection.z);
 
         transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
 
