@@ -11,7 +11,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private Rigidbody rigidBody;
     [SerializeField] private float GRAVITY_FORCE;
-    [SerializeField] private Camera cameraTransform;
 
 
     // --== Move Variables ==--
@@ -25,9 +24,6 @@ public class PlayerController : MonoBehaviour
     private InputAction jumpAction;
     [SerializeField] float jumpForce;
     [SerializeField] int numOfJumps;
-
-    // --== Rotation Variables ==--
-    [SerializeField] GameObject followObject;
 
     // Required functions for new input system
     private void Awake()

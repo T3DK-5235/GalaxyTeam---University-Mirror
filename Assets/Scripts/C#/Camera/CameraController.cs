@@ -41,7 +41,7 @@ public class CameraController : MonoBehaviour
     {
         rotateDirection = rotateAction.ReadValue<Vector2>();
         transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
-        transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
+        transform.rotation *= Quaternion.AngleAxis(rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
 
         var angles = transform.localEulerAngles;
         angles.z = 0;

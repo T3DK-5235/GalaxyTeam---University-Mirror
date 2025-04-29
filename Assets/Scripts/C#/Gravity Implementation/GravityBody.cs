@@ -39,8 +39,8 @@ public class GravityBody : MonoBehaviour
         rigidbody.AddForce(GravityDirection * (GRAVITY_FORCE * Time.fixedDeltaTime), ForceMode.Acceleration);
 
         Quaternion upRotation = Quaternion.FromToRotation(transform.up, -GravityDirection);
-        Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, followObject.transform.forward); 
-        Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * cameraForward * rigidbody.rotation, Time.fixedDeltaTime * 3f);;
+        Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, followObject.transform.forward);
+        Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * rigidbody.rotation, Time.fixedDeltaTime * 3f);;
         rigidbody.MoveRotation(newRotation);
     }
 
