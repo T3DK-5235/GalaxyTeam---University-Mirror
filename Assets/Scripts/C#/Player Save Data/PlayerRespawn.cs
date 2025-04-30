@@ -7,7 +7,7 @@ public class PlayerRespawn : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.name == "Death") // If player collides with 'death' (if they fall off)
+        if (other.gameObject.tag == "Respawn") // If player collides with 'death' (if they fall off)
         {
            RespawnPlayer(this.transform); // Update player's position and rotation to the last save point
         }
