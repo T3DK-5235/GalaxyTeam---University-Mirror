@@ -4,10 +4,6 @@ using UnityEngine;
 public class TimeShiftController : MonoBehaviour
 {
     [Space]
-    [Header("Materials Effected")]
-    [SerializeField] Material[] materials;
-
-    [Space]
     [Header("Shader Effect Settings")]
     [SerializeField] Transform centerPoint;
     [SerializeField] float maxExpansionSize = 10000.0f;
@@ -22,19 +18,31 @@ public class TimeShiftController : MonoBehaviour
     [SerializeField] bool shiftingToPast = true;
     [HideInInspector] public float currentRadius = 0.0f;
 
+    private Transform lastCenterPoint;
+    private float lastRadius;
+
     private void Awake()
     {
         InitializeEffect();
+        lastCenterPoint = centerPoint;
     }
 
     private void Update()
     {
-        InputCheck();
+        InputCheck();      
+    }
 
-        UpdateMaterials(material => material.SetVector("_ShiftCenter", centerPoint.position));
+    private void FixedUpdate()
+    {
+        if (centerPoint == null || ShiftManager.RegisteredMaterials == null) return;
 
-        if (!active || centerPoint == null || materials == null)
-            return;
+        if (centerPoint.position != lastCenterPoint.position)
+        {
+            UpdateMaterials(material => material.SetVector("_ShiftCenter", centerPoint.position));
+            lastCenterPoint.position = centerPoint.position;
+        }
+
+        if (!active) return;
 
         UpdateRadius();
     }
@@ -47,7 +55,11 @@ public class TimeShiftController : MonoBehaviour
         else
             currentRadius -= currentRadius > 0 ? expansionSpeed * Time.deltaTime : 0;
 
-        UpdateMaterials(material => material.SetFloat("_ShiftRadius", currentRadius));
+        if (currentRadius != lastRadius)
+        { 
+            UpdateMaterials(material => material.SetFloat("_ShiftRadius", currentRadius));
+            lastRadius = currentRadius;
+        }
     }
 
     private void InputCheck()
@@ -59,13 +71,15 @@ public class TimeShiftController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.R))
         {
             shiftingToPast = !shiftingToPast;
+            if (ShiftManager.RegisteredMaterials == null) 
+                return;
             UpdateMaterials(material => material.SetInt("_ShiftingToPast", shiftingToPast ? 1 : 0));
         }
     }
 
     private void UpdateMaterials(Action<Material> updateAction)
     {
-        foreach (Material material in materials)
+        foreach (Material material in ShiftManager.RegisteredMaterials)
         {
             updateAction?.Invoke(material);
         }

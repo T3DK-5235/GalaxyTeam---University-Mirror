@@ -13,13 +13,11 @@ Shader "Custom/MajorShader"
         [HideInInspector] _ShiftEdgeWidth ("Edge Width", float) = 0
         [HideInInspector] _ShiftingToPast ("Shifting To Past", int) = 1
 
-        [HideInInspector] _ObjectVisibileInCurrent ("Object Visibile in current", int) = 1
-        [HideInInspector] _ObjectVisibileInPast ("Object Visibile in past", int) = 1
+        _ObjectVisibileInCurrent ("Object Visibile in current", int) = 1
+        _ObjectVisibileInPast ("Object Visibile in past", int) = 1
     }
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" }
-
         pass
         {
             Name "DepthOnly"
@@ -27,6 +25,7 @@ Shader "Custom/MajorShader"
             ColorMask 0
         }           
 
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" }
         CGPROGRAM
         #pragma surface surf Standard fullforwardshadows alpha:fade
         #pragma target 3.0

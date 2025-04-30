@@ -12,9 +12,14 @@ public class ShiftObjectSpawner : MonoBehaviour
     private void Awake()
     {
         // Pull objects material
-        material= GetComponent<Renderer>().material;
+        material = GetComponent<Renderer>().material;
 
+        // Register this material to the ShiftManager
+        ShiftManager.Register(material);
 
+        // Update material
+        material.SetInt("_ObjectVisibileInCurrent", visibleInPresent ? 1 : 0);
+        material.SetInt("_ObjectVisibileInPast", visibleInPast ? 1 : 0);
         material.renderQueue = 3100;
     }
 

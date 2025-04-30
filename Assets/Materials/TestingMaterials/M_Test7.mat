@@ -79,7 +79,7 @@ Material:
     - _Metallic: 0
     - _Mode: 0
     - _ObjectVisibileInCurrent: 1
-    - _ObjectVisibileInPast: 0
+    - _ObjectVisibileInPast: 1
     - _OcclusionStrength: 1
     - _Parallax: 0.02
     - _ShiftEdgeGlowIntensity: 5
@@ -87,7 +87,7 @@ Material:
     - _ShiftFalloff: 0
     - _ShiftObjectVisibility: 0
     - _ShiftRadius: 0
-    - _ShiftingToPast: 0
+    - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
