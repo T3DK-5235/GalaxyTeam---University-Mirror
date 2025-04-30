@@ -1669,6 +1669,59 @@ MonoBehaviour:
   objSpawnLocation: {fileID: 1480010967}
   buttonPrompted: 0
   respawnRate: 1
+--- !u!1 &556214084
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 556214086}
+  - component: {fileID: 556214085}
+  m_Layer: 0
+  m_Name: Sphere_Killbound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!135 &556214085
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556214084}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &556214086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556214084}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -60.91115, y: 22.180166, z: 3.4640942}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &567724639
 GameObject:
   m_ObjectHideFlags: 0
@@ -4327,7 +4380,7 @@ Transform:
   m_GameObject: {fileID: 1475008352}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -62.282578, y: 16.369865, z: 21.183277}
+  m_LocalPosition: {x: -62.282578, y: 13.04, z: 21.183277}
   m_LocalScale: {x: 7, y: 0.3, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5946,3 +5999,4 @@ SceneRoots:
   - {fileID: 1083912251}
   - {fileID: 1998006024}
   - {fileID: 328016240}
+  - {fileID: 556214086}

@@ -19,7 +19,7 @@ public class ProxyController : MonoBehaviour
         isFollowingPlayer = false;
         // 10f is the speed for testing
         //TODO create a const for speed?
-        step = 80.0f * Time.deltaTime;
+        step = 100.0f * Time.deltaTime;
     }
 
     void FixedUpdate()
@@ -27,7 +27,7 @@ public class ProxyController : MonoBehaviour
         if (isFollowingPlayer)
         {
             Debug.Log("follower ID: " + attachedObjectID + " and the step (speed): " + step);
-            transform.position = Vector3.MoveTowards(transform.position, (player.transform.position - (player.transform.forward * (attachedObjectID * 2f))), step);  
+            transform.position = Vector3.MoveTowards(transform.position, (player.transform.position - (player.transform.forward * (attachedObjectID * 1.75f))), step);  
         }
         
     }
