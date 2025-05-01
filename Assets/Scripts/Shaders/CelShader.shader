@@ -1,29 +1,30 @@
-Shader "Roystan/Toon Complete"
+Shader "Custom/CelShader"
 {
 	Properties
 	{
 		_Color("Color", Color) = (1,1,1,1)
 		_MainTex("Main Texture", 2D) = "white" {}
-		// Ambient light is applied uniformly to all surfaces on the object.
+
+		// Ambient light is uniformly applied to all surfaces on the object.
 		[HDR]
 		_AmbientColor("Ambient Color", Color) = (0.4,0.4,0.4,1)
 		[HDR]
 		_SpecularColor("Specular Color", Color) = (0.9,0.9,0.9,1)
+
 		// Controls the size of the specular reflection.
 		_Glossiness("Glossiness", Float) = 32
 		[HDR]
 		_RimColor("Rim Color", Color) = (1,1,1,1)
 		_RimAmount("Rim Amount", Range(0, 1)) = 0.716
-		// Control how smoothly the rim blends when approaching unlit
-		// parts of the surface.
+
+		// Control how smoothly the rim blends when approaching unlit parts of the surface.
 		_RimThreshold("Rim Threshold", Range(0, 1)) = 0.1		
 	}
 	SubShader
 	{
 		Pass
 		{
-			// Setup our pass to use Forward rendering, and only receive
-			// data on the main directional light and ambient light.
+			// Setup pass to use Forward rendering, and only receive data on the main directional light and ambient light.
 			Tags
 			{
 				"LightMode" = "ForwardBase"
@@ -37,8 +38,7 @@ Shader "Roystan/Toon Complete"
 			#pragma multi_compile_fwdbase
 			
 			#include "UnityCG.cginc"
-			// Files below include macros and functions to assist
-			// with lighting and shadows.
+			// Files below include macros and functions to assist with lighting and shadows.
 			#include "Lighting.cginc"
 			#include "AutoLight.cginc"
 
@@ -92,10 +92,6 @@ Shader "Roystan/Toon Complete"
 			{
 				float3 normal = normalize(i.worldNormal);
 				float3 viewDir = normalize(i.viewDir);
-
-				// Lighting below is calculated using Blinn-Phong,
-				// with values thresholded to creat the "toon" look.
-				// https://en.wikipedia.org/wiki/Blinn-Phong_shading_model
 
 				// Calculate illumination from directional light.
 				// _WorldSpaceLightPos0 is a vector pointing the OPPOSITE
