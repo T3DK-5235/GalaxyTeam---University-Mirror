@@ -11,6 +11,8 @@ public class CameraController : MonoBehaviour
     private Vector2 rotateDirection;
     [SerializeField] private float maxLookUp;
     [SerializeField] private float maxLookDown;
+    [SerializeField] private Vector3 offset;
+    [SerializeField] private Transform cameraTransform;
 
     private void Awake()
     {
@@ -34,6 +36,8 @@ public class CameraController : MonoBehaviour
         rotateCamera();
 
         transform.position = player.transform.position;
+        //cameraTransform.position = player.transform.position + offset;
+
     }
 
     // Camera Rotation based on Follow Target object
@@ -41,23 +45,6 @@ public class CameraController : MonoBehaviour
     {
         rotateDirection = rotateAction.ReadValue<Vector2>();
         transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
-        transform.rotation *= Quaternion.AngleAxis(rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
-
-        var angles = transform.localEulerAngles;
-        angles.z = 0;
-
-        var angle = transform.localEulerAngles.x;
-
-        // Clamp the Up/Down rotation
-        if (angle > 180 && angle < maxLookUp)
-        {
-            angles.x = maxLookUp;
-        }
-        else if (angle < 180 && angle > maxLookDown)
-        {
-            angles.x = maxLookDown;
-        }
-
-        transform.localEulerAngles = angles;
+        transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
     }
 }

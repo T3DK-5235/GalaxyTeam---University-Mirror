@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 public class PlayerController : MonoBehaviour
 {
@@ -10,8 +11,6 @@ public class PlayerController : MonoBehaviour
     private GravityBody gravityBody;
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private Rigidbody rigidBody;
-    [SerializeField] private float GRAVITY_FORCE;
-
 
     // --== Move Variables ==--
     private InputAction moveAction;
@@ -25,13 +24,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpForce;
     [SerializeField] int numOfJumps;
 
-    // Required functions for new input system
     private void Awake()
     {
         playerControls = new PlayerInputActions();
         gravityBody = transform.GetComponent<GravityBody>();
         numOfJumps = 2;
-        GRAVITY_FORCE = 800;
 
         // Lock Cursor
         Cursor.lockState = CursorLockMode.Locked;
@@ -93,7 +90,6 @@ public class PlayerController : MonoBehaviour
 
     }
 
-
     private void OnCollisionEnter(Collision collision)
     {  
         if (collision.gameObject.layer == 6)
@@ -103,3 +99,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 }
+
+
+
