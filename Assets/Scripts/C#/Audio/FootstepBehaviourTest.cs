@@ -16,25 +16,26 @@ public class FootstepBehaviourTest : MonoBehaviour
     [SerializeField] private AudioClip stoneClip;
     [SerializeField] private AudioClip woodClip;
 
-    private CharacterController playerController;
+    private Rigidbody rb;
     private float footstepTimer;
 
     void Start()
     {
-        playerController = GetComponent<CharacterController>();
+        rb = GetComponent<Rigidbody>();
     }
  
-    void Update()
+    private void FixedUpdate()
     {
-        float moveX = Input.GetAxis("Horizontal") * speed; 
-        float moveZ = Input.GetAxis("Vertical") * speed;  
-
-        FootStepPlayer(moveX, moveZ);
+        float moveX = Input.GetAxis("Horizontal") * speed;
+        float moveZ = Input.GetAxis("Vertical") * speed;
 
         Vector3 moveThisFrame = new Vector3(moveX, 0.0f, moveZ);
         moveThisFrame = transform.TransformDirection(moveThisFrame);
 
-        playerController.SimpleMove(moveThisFrame);
+        Vector3 newVelocity = new Vector3(moveThisFrame.x, rb.velocity.y, moveThisFrame.z); // Keep gravity
+        rb.velocity = newVelocity;
+
+        FootStepPlayer(moveX, moveZ);
     }
 
      private void FootStepPlayer(float moveX, float moveZ)

@@ -25,15 +25,22 @@ public class PlayerRespawn : MonoBehaviour
 
             Vector3 newPosition = new Vector3(saveData.posX, saveData.posY, saveData.posZ);
             Quaternion newRotation = new Quaternion(saveData.rotX, saveData.rotY, saveData.rotZ, saveData.rotW);
-        
-            characterController.enabled = false; // temporarily disabling character controller while setting new position and rotation
+
+            Rigidbody rb = playerTransform.GetComponent<Rigidbody>();
+
+            rb.isKinematic = true; 
+    
             playerTransform.position = newPosition;
-            playerTransform.rotation = newRotation;
-            characterController.enabled = true; // enabling it again after setting the new position 
+            playerTransform.rotation = newRotation; 
+
+            rb.isKinematic = false; // Re-enable physics
         }
+
         else
         {
             Debug.LogWarning("No save data found");
+        
         }
     }
 }
+

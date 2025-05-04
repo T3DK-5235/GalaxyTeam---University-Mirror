@@ -11,6 +11,7 @@ TagManager:
   - Ground
   - SavePoint
   - Flower
+  - FoliageParticles
   layers:
   - Default
   - TransparentFX

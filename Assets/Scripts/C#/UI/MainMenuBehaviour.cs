@@ -13,9 +13,12 @@ public class MainMenuBehaviour : MonoBehaviour
        Application.Quit();
     }
 
-    public void StartGame()
+    void Update()
     { 
-        
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SceneManager.LoadScene("MainScene"); 
+        }
     }
 
 }
