@@ -461,7 +461,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &110800284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1363,6 +1363,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc272faeb27d3614aa943edc33fb62a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  savingTextCanvasGroup: {fileID: 0}
+  fadeDuration: 2
 --- !u!114 &182135898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18228,7 +18230,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &787114991
 RectTransform:
   m_ObjectHideFlags: 0
@@ -27032,7 +27034,7 @@ RectTransform:
   m_Father: {fileID: 1644914098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -27382,7 +27384,7 @@ RectTransform:
   m_Father: {fileID: 1931860334}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -50563,6 +50565,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc272faeb27d3614aa943edc33fb62a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  savingTextCanvasGroup: {fileID: 787114992}
+  fadeDuration: 2
 --- !u!81 &3304634031917027916
 AudioListener:
   m_ObjectHideFlags: 0
