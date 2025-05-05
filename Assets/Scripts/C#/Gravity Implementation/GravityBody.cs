@@ -11,7 +11,8 @@ public class GravityBody : MonoBehaviour
 {
     [SerializeField] private GameObject followObject;
     private static float GRAVITY_FORCE = 800;
-    
+    [SerializeField] private bool gravityIsActive = true;
+
     public Vector3 GravityDirection
     {
         get
@@ -36,8 +37,10 @@ public class GravityBody : MonoBehaviour
     
     void FixedUpdate()
     {
-
-        rigidbody.AddForce(GravityDirection * (GRAVITY_FORCE * Time.fixedDeltaTime), ForceMode.Acceleration);
+        if (gravityIsActive)
+        {
+            rigidbody.AddForce(GravityDirection * (GRAVITY_FORCE * Time.fixedDeltaTime), ForceMode.Acceleration);
+        }
 
         Quaternion upRotation = Quaternion.FromToRotation(transform.up, -GravityDirection);
         Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, followObject.transform.forward);
@@ -53,5 +56,11 @@ public class GravityBody : MonoBehaviour
     public void RemoveGravityArea(GravityArea gravityArea)
     {
         gravityAreas.Remove(gravityArea);
+    }
+
+    public void ToggleGravityActiveState()
+    {
+        if (gravityIsActive == true) {gravityIsActive = false; }
+        else {gravityIsActive = true; }
     }
 }
