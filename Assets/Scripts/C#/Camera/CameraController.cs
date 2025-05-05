@@ -17,6 +17,7 @@ public class CameraController : MonoBehaviour
     private void Awake()
     {
         inputActions = new PlayerInputActions();
+        cameraTransform.position = transform.position + offset;
     }
 
     private void OnEnable()
