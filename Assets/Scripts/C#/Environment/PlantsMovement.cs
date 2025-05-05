@@ -8,12 +8,24 @@ public class PlantsMovement : MonoBehaviour // Script for plant/flower movement,
     [SerializeField] private float shakeDuration = 0.8f;
     [SerializeField] private float shakeSpeed = 3f;
     [SerializeField] private float returnSpeed = 2f;
+    [SerializeField] private AudioSource foliageAudio; 
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Flower"))
         {
             StartCoroutine(ShakeFlower(other.transform));
+
+            if (!foliageAudio.isPlaying)
+            {
+            foliageAudio.Play();
+            }
+        }
+
+         if (other.CompareTag("FoliageParticles"))
+        {
+            ParticleSystem ps = other.GetComponent<ParticleSystem>();
+            ps.Play();
         }
     }
 

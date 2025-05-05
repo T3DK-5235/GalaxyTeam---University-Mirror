@@ -12,7 +12,6 @@ public class GravityBody : MonoBehaviour
     [SerializeField] private GameObject followObject;
     private static float GRAVITY_FORCE = 800;
     [SerializeField] private bool gravityIsActive = true;
-    [SerializeField] private GameObject followObject;
 
     public Vector3 GravityDirection
     {

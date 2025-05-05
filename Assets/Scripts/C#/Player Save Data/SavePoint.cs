@@ -4,41 +4,47 @@ using UnityEngine.UI;
 
 public class SavePoint : MonoBehaviour
 {
-    // Saving UI text 
-    [SerializeField] private GameObject savingText;
-    [SerializeField] private float fadedAlpha;
-    [SerializeField] private float currentAlpha;
-    [SerializeField] private CanvasGroup canvasGroup;
+   [SerializeField] private CanvasGroup savingTextCanvasGroup;
+   [SerializeField] private float fadeDuration = 2f;
+    private bool isFading = false;
 
-
-    void Start()
-    {
-        CanvasGroup canvasGroup = savingText.GetComponent<CanvasGroup>();
-        fadedAlpha = 0;
-        currentAlpha = 1;
-    }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("SavePoint")) // If player collides with a save point
+        if (other.CompareTag("SavePoint")) 
         {
             SavePlayerData(transform);
-            savingText.SetActive(true);
-
-            TextFade();
+            ShowSavingText();
         }
     }
 
-    private void TextFade()
+    private void ShowSavingText()
     {
-      //  while (canvasGroup.alpha > fadedAlpha) { 
-      //  canvasGroup.alpha = Mathf.MoveTowards(currentAlpha, fadedAlpha, 10f * Time.deltaTime);
-      //  }
+        if (!isFading)
+        {
+            savingTextCanvasGroup.gameObject.SetActive(true);
+            savingTextCanvasGroup.alpha = 1f;
+            StartCoroutine(FadeOutText());
+        }
     }
 
-    void Update()
+    private System.Collections.IEnumerator FadeOutText()
     {
-       // canvasGroup.alpha = Mathf.MoveTowards(currentAlpha, fadedAlpha, 10f * Time.deltaTime);
+        isFading = true;
+        float elapsed = 0f;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float alpha = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
+            savingTextCanvasGroup.alpha = alpha;
+            yield return null;
+        }
+
+        savingTextCanvasGroup.alpha = 0f;
+        savingTextCanvasGroup.gameObject.SetActive(false);
+        isFading = false;
     }
+
     public void SavePlayerData(Transform playerTransform)
     {
         PlayerSaveData saveData = new PlayerSaveData // creating new PlayerSaveData object

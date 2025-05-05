@@ -1,44 +1,48 @@
 using UnityEngine;
-using UnityEngine.Animations;
 using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
     // --== Variables ==--
-    [SerializeField] private float turnSpeed;
-    [SerializeField] private Vector3 offset;
-    [SerializeField] private float yOffset;
-    [SerializeField] private float zOffset;
     [SerializeField] PlayerInputActions inputActions;
     [SerializeField] GameObject player;
-
-    private InputAction rotate;
-    private Vector3 rotateCamera;
+    [SerializeField] private float cameraRotationSpeed;
+    private InputAction rotateAction;
+    private Vector2 rotateDirection;
+    [SerializeField] private float maxLookUp;
+    [SerializeField] private float maxLookDown;
+    [SerializeField] private Vector3 offset;
+    [SerializeField] private Transform cameraTransform;
 
     private void Awake()
     {
         inputActions = new PlayerInputActions();
-        offset = new Vector3(player.transform.position.x, player.transform.position.y + yOffset, player.transform.position.z + zOffset);
-        Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void OnEnable()
     {
-        rotate = inputActions.Camera.Rotate;
-        rotate.Enable();
+        rotateAction = inputActions.Camera.Rotate;
+        rotateAction.Enable();
     }
 
     private void OnDisable()
     {
-        rotate.Disable();
+        rotateAction.Disable();
     }
 
-    // Update is called once per frame
-    void FixedUpdate()
+    private void Update()
     {
-        rotateCamera = rotate.ReadValue<Vector2>();
-        offset = Quaternion.AngleAxis(rotateCamera.x * turnSpeed * Time.deltaTime, Vector3.up) * offset;
-        transform.position = player.transform.position + offset;
-        transform.LookAt(player.transform.position);
+        // Camera Rotation based on Follow Target object
+        rotateCamera();
+
+        transform.position = player.transform.position;
+    }
+
+    // Camera Rotation based on Follow Target object
+    private void rotateCamera()
+    {
+        rotateDirection = rotateAction.ReadValue<Vector2>();
+        transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
+        transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
     }
 }
