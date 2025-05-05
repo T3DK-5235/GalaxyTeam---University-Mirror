@@ -26,7 +26,7 @@ public class ProxyController : MonoBehaviour
     {
         if (isFollowingPlayer)
         {
-            Debug.Log("follower ID: " + attachedObjectID + " and the step (speed): " + step);
+            // Debug.Log("follower ID: " + attachedObjectID + " and the step (speed): " + step);
             transform.position = Vector3.MoveTowards(transform.position, (player.transform.position - (player.transform.forward * (attachedObjectID * 1.75f))), step);  
         }
         

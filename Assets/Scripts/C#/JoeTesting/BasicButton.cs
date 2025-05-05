@@ -14,9 +14,6 @@ public class BasicButton : MonoBehaviour
         currentCollidingObjects = new List<GameObject>();
     }
 
-    // void OnTriggerStay()
-    // {
-    // }
 
     void OnTriggerEnter(Collider collider)
     {
