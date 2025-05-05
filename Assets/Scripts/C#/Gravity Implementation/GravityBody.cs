@@ -8,7 +8,8 @@ public class GravityBody : MonoBehaviour
 {
     private static float GRAVITY_FORCE = 800;
     [SerializeField] private bool gravityIsActive = true;
-    
+    [SerializeField] private GameObject followObject;
+
     public Vector3 GravityDirection
     {
         get
@@ -39,7 +40,8 @@ public class GravityBody : MonoBehaviour
         }
 
         Quaternion upRotation = Quaternion.FromToRotation(transform.up, -GravityDirection);
-        Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * rigidbody.rotation, Time.fixedDeltaTime * 3f);
+        Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, followObject.transform.forward);
+        Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * cameraForward * rigidbody.rotation, Time.fixedDeltaTime * 3f);
         rigidbody.MoveRotation(newRotation);
     }
 
