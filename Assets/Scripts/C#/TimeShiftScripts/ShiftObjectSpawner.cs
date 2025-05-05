@@ -8,15 +8,11 @@ public class ShiftObjectSpawner : MonoBehaviour
 
     private Material material;
     private Collider objectCollider;
-    private Transform objectTransform;
 
     private void Awake()
     {
         // Pull objects material
         material = GetComponent<Renderer>().material;
-
-        // Pulls objects transform
-        objectTransform = GetComponent<Transform>();
 
         // Grab objects collider
         objectCollider = GetComponent<Collider>();
@@ -31,7 +27,7 @@ public class ShiftObjectSpawner : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (objectCollider == null || objectTransform == null) return;
+        if (objectCollider == null) return;
 
         bool isInsideAnyController = false;
         foreach (TimeShiftController controller in ShiftManager.ShiftControllers)
