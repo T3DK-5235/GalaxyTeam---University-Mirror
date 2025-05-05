@@ -50,7 +50,6 @@ public class PlayerController : MonoBehaviour
         jumpAction.Disable();
     }
 
-    // Update is called once per frame
     void Update()
     {
         // Jump
@@ -79,13 +78,6 @@ public class PlayerController : MonoBehaviour
         moveDirection.Normalize();
         Vector3 direction = new Vector3(moveDirection.x, 0.0f, moveDirection.z).normalized;
 
-
-        //Rotate Player
-        //float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
-        //float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSpeed, turnSmoothTime);
-
-        //transform.localRotation = Quaternion.Euler(-gravityBody.GravityDirection.x, angle, -gravityBody.GravityDirection.z);
-
         transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
 
     }
@@ -94,7 +86,6 @@ public class PlayerController : MonoBehaviour
     {  
         if (collision.gameObject.layer == 6)
         {
-            Debug.Log("Collide");
             numOfJumps = 2;
         }
     }

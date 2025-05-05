@@ -7,7 +7,7 @@ using System.IO;
 
 public class SettingsPage : MonoBehaviour
 {
-    // [SerializeField] private AudioSource UIclick;
+    [SerializeField] private AudioSource UIclick;
     [SerializeField] private GameObject settingsCanvas;
     [SerializeField] private GameObject resolutionCanvas;
     [SerializeField] private Transform playerTransform;
@@ -15,14 +15,14 @@ public class SettingsPage : MonoBehaviour
 // Main settings page
     public void ResolutionOptions()
     {
-        //UIclick.Play();
+        UIclick.Play();
         settingsCanvas.SetActive(false);
         resolutionCanvas.SetActive(true);
     }
 
     public void LoadSave()
     {
-        //UIclick.Play();
+        UIclick.Play();
         string filePath = Application.persistentDataPath + "/playerSaveData.json";
 
          if (File.Exists(filePath)) 
@@ -50,13 +50,13 @@ public class SettingsPage : MonoBehaviour
 
     public void MainMenu()
     {
-        //UIclick.Play();
+        UIclick.Play();
         SceneManager.LoadScene("MainMenu"); 
     }
 
     public void BackButton()
     {
-        //UIclick.Play();
+        UIclick.Play();
         settingsCanvas.SetActive(false);
     }
 
