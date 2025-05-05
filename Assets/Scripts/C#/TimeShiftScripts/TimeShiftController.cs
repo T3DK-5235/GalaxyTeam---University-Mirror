@@ -5,17 +5,17 @@ public class TimeShiftController : MonoBehaviour
 {
     [Space]
     [Header("Shader Effect Settings")]
-    [SerializeField] Transform centerPoint;
-    [SerializeField] float maxExpansionSize = 10000.0f;
-    [SerializeField] float expansionSpeed = 1.0f;
-    [SerializeField] float glowIntensity = 0.0f;
-    [SerializeField] float startRadius = 0.0f;
-    [SerializeField] float edgeWidth = 0.0f;
+    [SerializeField] public Transform centerPoint;
+    [SerializeField] private float maxExpansionSize = 10000.0f;
+    [SerializeField] private float expansionSpeed = 1.0f;
+    [SerializeField] private float glowIntensity = 0.0f;
+    [SerializeField] private float startRadius = 0.0f;
+    [SerializeField] private float edgeWidth = 0.0f;
 
     [Space]
     [Header("Shader Effect Stats")]
-    [SerializeField] bool active = false;
-    [SerializeField] bool shiftingToPast = true;
+    [SerializeField] public bool active = false;
+    [SerializeField] private bool shiftingToPast = true;
     [HideInInspector] public float currentRadius = 0.0f;
 
     private Transform lastCenterPoint;
@@ -25,11 +25,14 @@ public class TimeShiftController : MonoBehaviour
     {
         InitializeEffect();
         lastCenterPoint = centerPoint;
+
+        // Register shift controller to manager
+        ShiftManager.Register(this);
     }
 
     private void Update()
     {
-        InputCheck();      
+        InputCheck();
     }
 
     private void FixedUpdate()
