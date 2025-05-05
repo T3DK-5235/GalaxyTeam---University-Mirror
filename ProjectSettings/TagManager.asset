@@ -12,6 +12,8 @@ TagManager:
   - SavePoint
   - Flower
   - FoliageParticles
+  - PlayerProxy
+  - AttachedObject
   layers:
   - Default
   - TransparentFX
