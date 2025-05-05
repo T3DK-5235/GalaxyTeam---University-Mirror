@@ -564,6 +564,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01a94fa6d0656eb4dab7e41a8838264b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UIclick: {fileID: 293923146}
   settingsCanvas: {fileID: 110800283}
   resolutionCanvas: {fileID: 789716599}
   playerTransform: {fileID: 3304634031917027912}
@@ -6441,6 +6442,135 @@ Transform:
   - {fileID: 1952247292}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &293923145
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 293923147}
+  - component: {fileID: 293923146}
+  m_Layer: 0
+  m_Name: UISound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &293923146
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 293923145}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: a09cf30de55e65e4796bfd24d00cd8a4, type: 3}
+  m_Resource: {fileID: 8300000, guid: a09cf30de55e65e4796bfd24d00cd8a4, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.364
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &293923147
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 293923145}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -16.366264, y: 24.27121, z: -1.9092323}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &355467434
 GameObject:
   m_ObjectHideFlags: 0
@@ -6737,7 +6867,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 21300000, guid: f14358a12a8f19045aaa3bfd4d95b0cd,
       type: 3}
-    m_PressedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 21300000, guid: f14358a12a8f19045aaa3bfd4d95b0cd, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -12530,7 +12660,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 21300000, guid: f14358a12a8f19045aaa3bfd4d95b0cd,
       type: 3}
-    m_PressedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 21300000, guid: f14358a12a8f19045aaa3bfd4d95b0cd, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -18485,6 +18615,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf063187dab928d478ffc922a763ce2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UIclick: {fileID: 293923146}
   settingsCanvas: {fileID: 110800283}
   resolutionCanvas: {fileID: 789716599}
 --- !u!1 &806799034
@@ -19345,6 +19476,7 @@ GameObject:
   - component: {fileID: 937950077}
   - component: {fileID: 937950076}
   - component: {fileID: 937950075}
+  - component: {fileID: 937950079}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -19435,6 +19567,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &937950079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937950074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd5e485be4557b445aca09c3670abeba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  optionsCanvas: {fileID: 110800283}
 --- !u!1 &942484022
 GameObject:
   m_ObjectHideFlags: 0
@@ -49249,7 +49394,7 @@ Transform:
   m_GameObject: {fileID: 2027499995}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.07, y: -3.0227087, z: -3.023555}
+  m_LocalPosition: {x: -5.07, y: -3.0227087, z: -3.18}
   m_LocalScale: {x: 0.40927696, y: 0.29289, z: 0.47433537}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50588,7 +50733,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.742
+  m_Volume: 0.487
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -50707,7 +50852,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: 0dad43b1ec5b64a1eacafd3737bed43d, type: 3}
   m_Resource: {fileID: 8300000, guid: 0dad43b1ec5b64a1eacafd3737bed43d, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.79
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -51903,7 +52048,6 @@ SceneRoots:
   - {fileID: 2115806601}
   - {fileID: 806799038}
   - {fileID: 150531012}
-  - {fileID: 937950078}
   - {fileID: 1704438280}
   - {fileID: 401932174}
   - {fileID: 1915659619}
@@ -51913,6 +52057,8 @@ SceneRoots:
   - {fileID: 7777487151091760717}
   - {fileID: 1607005370}
   - {fileID: 700401613}
+  - {fileID: 937950078}
   - {fileID: 110800287}
   - {fileID: 789716603}
   - {fileID: 3304634031917027912}
+  - {fileID: 293923147}
