@@ -36,8 +36,6 @@ public class CameraController : MonoBehaviour
         rotateCamera();
 
         transform.position = player.transform.position;
-        //cameraTransform.position = player.transform.position + offset;
-
     }
 
     // Camera Rotation based on Follow Target object
