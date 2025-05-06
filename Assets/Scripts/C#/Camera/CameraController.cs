@@ -38,6 +38,8 @@ public class CameraController : MonoBehaviour
         rotateCamera();
 
         transform.position = player.transform.position;
+        //cameraTransform.transform.rotation = Quaternion.Euler(cameraTransform.rotation.x, cameraTransform.rotation.y, player.transform.rotation.z);
+   
     }
 
     // Camera Rotation based on Follow Target object
