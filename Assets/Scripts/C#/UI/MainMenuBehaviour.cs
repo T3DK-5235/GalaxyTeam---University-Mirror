@@ -7,16 +7,19 @@ using System.IO;
 
 public class MainMenuBehaviour : MonoBehaviour
 {
+    [SerializeField] private AudioSource UIclick;
 
     public void QuitGame()
-    { 
-       Application.Quit();
+    {
+        UIclick.Play();
+        Application.Quit();
     }
 
     void Update()
     { 
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            UIclick.Play();
             SceneManager.LoadScene("MainScene"); 
         }
     }
