@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 
 
@@ -15,9 +17,20 @@ public class ExtendableObject : MonoBehaviour, I_Activatable
         EXTENDING
     }
 
+    private enum extensionDirection
+    {
+        UP,
+        DOWN,
+        LEFT,
+        RIGHT,
+        FORWARD,
+        BACKWARD
+    }
+
     [SerializeField] private float extensionLength;
     [SerializeField] private float extensionSpeed;
     [SerializeField] private GameObject extensionObj;
+    [SerializeField] private extensionDirection extensionDir;
     private Vector3 initialPos;
     private Vector3 extendedPos;
     private extensionStates currentState;
@@ -55,7 +68,32 @@ public class ExtendableObject : MonoBehaviour, I_Activatable
     void Start()
     {
         initialPos = extensionObj.transform.position;
-        extendedPos = extensionObj.transform.position + (extensionObj.transform.up * extensionLength);
+        
+        // Default to extending upwards
+        Vector3 extensionVector = extensionObj.transform.up;
+
+        switch(extensionDir)
+        {
+            case extensionDirection.RIGHT:
+                extensionVector = extensionObj.transform.right;
+                break;
+            case extensionDirection.LEFT:
+                extensionVector = -extensionObj.transform.right;
+                break;
+            case extensionDirection.FORWARD:
+                extensionVector = extensionObj.transform.forward;
+                break;
+            case extensionDirection.BACKWARD:
+                extensionVector = -extensionObj.transform.forward;
+                break;
+            case extensionDirection.DOWN:
+                extensionVector = -extensionObj.transform.up;
+                break;
+            default:
+                break;
+        }
+
+        extendedPos = extensionObj.transform.position + (extensionVector * extensionLength);
 
         // Sets the intial state
         currentState = extensionStates.RETRACTED;
