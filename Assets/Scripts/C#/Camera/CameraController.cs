@@ -18,6 +18,7 @@ public class CameraController : MonoBehaviour
     {
         inputActions = new PlayerInputActions();
         cameraTransform.position = transform.position + offset;
+        cameraTransform.rotation = player.transform.rotation;
     }
 
     private void OnEnable()
