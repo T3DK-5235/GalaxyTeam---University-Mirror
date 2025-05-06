@@ -159,12 +159,12 @@ Shader "Custom/MajorShader"
                 else if (dist < _ShiftRadius)
                 {
                     finalTexCol = pastTexCol * _Color;
-                    alpha = determineAlpha(true) ? finalTexCol.a : 0;
+                    alpha = determineAlpha(true) ? pastTexCol.a : 0;
                 }
                 else
                 {
                     finalTexCol = currTexCol * _Color;
-                    alpha = determineAlpha(false) ? finalTexCol.a : 0;
+                    alpha = determineAlpha(false) ? currTexCol.a : 0;
                 }
 
                 //Edge colour
