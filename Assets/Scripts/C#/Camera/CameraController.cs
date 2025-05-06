@@ -17,6 +17,8 @@ public class CameraController : MonoBehaviour
     private void Awake()
     {
         inputActions = new PlayerInputActions();
+        cameraTransform.position = transform.position + offset;
+        cameraTransform.rotation = player.transform.rotation;
     }
 
     private void OnEnable()
@@ -36,6 +38,8 @@ public class CameraController : MonoBehaviour
         rotateCamera();
 
         transform.position = player.transform.position;
+        //cameraTransform.transform.rotation = Quaternion.Euler(cameraTransform.rotation.x, cameraTransform.rotation.y, player.transform.rotation.z);
+   
     }
 
     // Camera Rotation based on Follow Target object
