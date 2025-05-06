@@ -140,9 +140,8 @@ Shader "Custom/MajorShader"
                 float dist = distance(i.worldPos, _ShiftCenter.xyz);
 
                 //Sampling both textures
-                float2 uv = i.worldPos.xz;
-                fixed4 currTexCol = tex2D(_CurrentTex, uv);
-                fixed4 pastTexCol = tex2D(_PastTex, uv);
+                float4 currTexCol = tex2D(_CurrentTex, i.uv);
+                float4 pastTexCol = tex2D(_PastTex, i.uv);
 
                 //Edge calculations
                 float inner = smoothstep(_ShiftRadius - _ShiftEdgeWidth, _ShiftRadius, dist);
@@ -168,18 +167,11 @@ Shader "Custom/MajorShader"
                     alpha = determineAlpha(false) ? finalTexCol.a : 0;
                 }
 
-                //Glow calculations
                 //Edge colour
-                //fixed3 shiftEdgeColour = (_ShiftingToPast == 1) ? pastTexCol.rgb : currTexCol.rgb;
-                //shiftEdgeColour = lerp(pastTexCol.rgb, currTexCol.rgb, 0.5); //more visually interesting
-                fixed3 shiftEdgeColour;
-                if (_ShiftingToPast == 1)
-                    shiftEdgeColour = _Color;
-                else
-                    shiftEdgeColour = _Color;
+                fixed3 shiftEdgeColour = (_ShiftingToPast == 1) ? pastTexCol.rgb : currTexCol.rgb;
 
-                fixed3 glow = shiftEdgeColour * ring * _ShiftEdgeGlowIntensity;
-
+                //Glow calculations
+                fixed3 glow = shiftEdgeColour * ring;
                 
                 /* --== Cel Shader ==-- */
                 float3 normal = normalize(i.worldNormal);
@@ -203,7 +195,7 @@ Shader "Custom/MajorShader"
                 float rimIntensity = rimDot > _RimAmount && intensity > 0.1 ? 1.0 : 0.0;
 
                 /* --== Output ==-- */
-                return fixed4(((_AmbientColor.rgb + light.rgb) + (specular * _SpecularColor.rgb) + (rimIntensity * _RimColor.rgb)) * finalTexCol.rgb, alpha);
+                return fixed4(((_AmbientColor.rgb + light.rgb) + (specular * _SpecularColor.rgb) + (rimIntensity * _RimColor.rgb) + glow) * finalTexCol.rgb, alpha);
             }
             ENDCG
         }
