@@ -81,9 +81,9 @@ Material:
     - _ObjectVisibileInCurrent: 1
     - _ObjectVisibileInPast: 1
     - _OcclusionStrength: 1
-    - _OutlineWidth: 0.003
+    - _OutlineWidth: 0.02
     - _Parallax: 0.02
-    - _RimAmount: 0.7
+    - _RimAmount: 0
     - _ShiftEdgeGlowIntensity: 5
     - _ShiftEdgeWidth: 0.07
     - _ShiftFalloff: 0
@@ -97,10 +97,10 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _AmbientColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 0.5377358, g: 0.44261745, b: 0.34749907, a: 1}
+    - _Color: {r: 0.5188679, g: 0.5188679, b: 0.5188679, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _RimColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _OutlineColor: {r: 0.15709524, g: 0.016064432, b: 0.1792453, a: 1}
+    - _RimColor: {r: 0.3679245, g: 0.3679245, b: 0.3679245, a: 1}
     - _ShiftCenter: {r: 0, g: 1, b: 0, a: 0}
     - _ShiftEdgeColor: {r: 0.41585082, g: 0.58103865, b: 0.990566, a: 1}
     - _SpecularLightColor: {r: 1, g: 1, b: 1, a: 1}

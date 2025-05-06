@@ -66,7 +66,7 @@ Shader "Custom/MajorShader"
                 float2 uv : TEXCOORD0;
                 float3 viewDir : TEXCOORD1;
                 float3 worldPos : TEXCOORD2;
-                SHADOW_COORDS(3)
+                //SHADOW_COORDS(2)
             };
 
 
@@ -185,7 +185,7 @@ Shader "Custom/MajorShader"
                 float3 normal = normalize(i.worldNormal);
 				float3 viewDir = normalize(i.viewDir);
 				float NdotL = dot(_WorldSpaceLightPos0, normal);
-				//float shadow = SHADOW_ATTENUATION(i);
+				float shadow = SHADOW_ATTENUATION(i);
 
 				// Cel Shading
 				float intensity = NdotL * shadow;
@@ -207,6 +207,55 @@ Shader "Custom/MajorShader"
             }
             ENDCG
         }
+        pass
+        {
+            Cull Front
+            Zwrite On
+
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+
+            #include "UnityCG.cginc"
+
+            struct appdata
+            {
+                float4 vertex : POSITION;
+                float3 normal : NORMAL;
+            };
+
+            struct v2f
+            {
+                float4 pos : SV_POSITION;
+            };
+
+            float _OutlineWidth;
+            float4 _OutlineColor;
+
+            v2f vert (appdata v)
+			{
+				v2f o;
+				float3 norm = normalize(UnityObjectToWorldNormal(v.normal));
+
+                float3 worldScale = float3(
+                length(float3(unity_ObjectToWorld[0].x, unity_ObjectToWorld[1].x, unity_ObjectToWorld[2].x)), // scale x axis
+                length(float3(unity_ObjectToWorld[0].y, unity_ObjectToWorld[1].y, unity_ObjectToWorld[2].y)), // scale y axis
+                length(float3(unity_ObjectToWorld[0].z, unity_ObjectToWorld[1].z, unity_ObjectToWorld[2].z))  // scale z axis
+                );
+
+				float3 posOffset = (norm * _OutlineWidth) / worldScale;
+				o.pos = UnityObjectToClipPos(v.vertex + float4(posOffset, 0)); 
+				return o;
+			}
+
+			float4 frag (v2f i) : SV_Target
+			{
+				return _OutlineColor;
+			}
+
+			ENDCG
+        }
+        UsePass "Legacy Shaders/VertexLit/SHADOWCASTER"
     }
     FallBack "Diffuse"
 }
