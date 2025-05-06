@@ -89,7 +89,7 @@ Material:
     - _ShiftFalloff: 0
     - _ShiftObjectVisibility: 0
     - _ShiftRadius: 0
-    - _ShiftingToPast: 0
+    - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
