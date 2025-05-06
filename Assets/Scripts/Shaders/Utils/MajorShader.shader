@@ -185,7 +185,7 @@ Shader "Custom/MajorShader"
                 float3 normal = normalize(i.worldNormal);
 				float3 viewDir = normalize(i.viewDir);
 				float NdotL = dot(_WorldSpaceLightPos0, normal);
-				float shadow = SHADOW_ATTENUATION(i);
+				//float shadow = SHADOW_ATTENUATION(i);
 
 				// Cel Shading
 				float intensity = NdotL * shadow;
@@ -203,7 +203,7 @@ Shader "Custom/MajorShader"
                 float rimIntensity = rimDot > _RimAmount && intensity > 0.1 ? 1.0 : 0.0;
 
                 /* --== Output ==-- */
-                return fixed4((_AmbientColor.rgb + light.rgb * _Color.rgb + specular * _SpecularColor.rgb + rimIntensity * _RimColor.rgb) * finalTexCol.rgb, alpha);
+                return fixed4(((_AmbientColor.rgb + light.rgb) + (specular * _SpecularColor.rgb) + (rimIntensity * _RimColor.rgb)) * finalTexCol.rgb, alpha);
             }
             ENDCG
         }
