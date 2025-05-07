@@ -8,6 +8,8 @@ public class RotatingBeam : MonoBehaviour
     [SerializeField] private GameObject objToRotate;
     [SerializeField] private Transform objRotatingPoint;
     [SerializeField] private int rotationSpeed = 5;
+
+    [SerializeField] private GameObject cameraFollowTarget;
     private List<GameObject> objectsToRotate;
     
     // If the rotation is not smooth
@@ -27,7 +29,18 @@ public class RotatingBeam : MonoBehaviour
 
         for (int i = 0; i < objectsToRotate.Count; i++)
         {
+            Vector3 objectForward = objectsToRotate[i].transform.forward;
+
+            //if (objectsToRotate[i].tag == "Player") { cameraFollowTarget.getRotateDirection() }
+
             objectsToRotate[i].transform.RotateAround(objRotatingPoint.transform.position, objRotatingPoint.up, (10 * rotationSpeed) * Time.deltaTime);
+
+            if (objectsToRotate[i].tag == "Player")
+            {
+                //objectsToRotate[i].transform.forward = objectForward;
+                //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime, Vector3.up);
+                //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(-(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime), Vector3.right);
+            }
         }
     }
 
