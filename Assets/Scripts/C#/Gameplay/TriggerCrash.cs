@@ -5,16 +5,24 @@ using UnityEngine.SceneManagement;
 
 public class TriggerCrash : MonoBehaviour // script that controls the button triggering the crash 
 {
+    [SerializeField] private GameObject TimeShifter;
+    private TimeShiftController timeShiftController;
+
+    private void Start()
+    {
+        timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
+    }
 
     public void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.tag == "Player")
         {
-            ShipCrash();
+            TimeShift();
         }
     }
-    private void ShipCrash()
+
+    private void TimeShift()
     {
-        SceneManager.LoadScene("MainScene");
+        timeShiftController.active = true;
     }
 }

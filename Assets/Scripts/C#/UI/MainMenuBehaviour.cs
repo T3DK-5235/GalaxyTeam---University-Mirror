@@ -15,15 +15,17 @@ public class MainMenuBehaviour : MonoBehaviour
     [SerializeField] private VideoPlayer introVideo;
     [SerializeField] private GameObject introVideoObj;
 
-    private PlayerController playerController; // player controller script 
+    private GameObject player;
+    private PlayerController playerController; // player controller script
+    private Transform playerTransform;
     private bool hasSpacePressed = false; // bool to check if space has pressed 
 
     void Awake()
     {
-        playerController = GetComponent<PlayerController>();
+        player = GameObject.FindWithTag("Player");
+        playerTransform = player.transform;
+        playerController = player.GetComponent<PlayerController>();
         playerController.enabled = false;
-
-        Debug.Log(introVideo.frameCount);
     }
 
     public void QuitGame()
@@ -38,17 +40,17 @@ public class MainMenuBehaviour : MonoBehaviour
         {
             hasSpacePressed = true;
             UIclick.Play();
-            SpawnPlayer(this.transform);
+            SpawnPlayer();
         }
 
-        if (introVideo.frame == (long)introVideo.frameCount || introVideo.frame == 999)
+        if (introVideo.frame == (long)introVideo.frameCount || introVideo.frame == 998)
         {
             introVideoObj.SetActive(false);
             playerController.enabled = true;
         }
     }
 
-    public void SpawnPlayer(Transform playerTransform)
+    public void SpawnPlayer()
     {
         string filePath = Application.persistentDataPath + "/playerSaveData.json";
 
@@ -63,7 +65,7 @@ public class MainMenuBehaviour : MonoBehaviour
             Vector3 newPosition = new Vector3(saveData.posX, saveData.posY, saveData.posZ);
             Quaternion newRotation = new Quaternion(saveData.rotX, saveData.rotY, saveData.rotZ, saveData.rotW);
 
-            Rigidbody rb = playerTransform.GetComponent<Rigidbody>();
+            Rigidbody rb = player.GetComponent<Rigidbody>();
 
             rb.isKinematic = true;
 

@@ -54,7 +54,7 @@ public class CameraController : MonoBehaviour
     }
 
     private void Update()
-    { 
+    {
         // Camera Rotation based on Follow Target object
         rotateDirection = rotateAction.ReadValue<Vector2>();
         panLeftValue = panLeftAction.ReadValue<float>();
