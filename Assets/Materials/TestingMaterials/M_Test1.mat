@@ -101,7 +101,7 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor: {r: 0.15709524, g: 0.016064432, b: 0.1792453, a: 1}
     - _RimColor: {r: 0.3679245, g: 0.3679245, b: 0.3679245, a: 1}
-    - _ShiftCenter: {r: 0, g: 1, b: 0, a: 0}
+    - _ShiftCenter: {r: 0, g: 0.804, b: -4.292, a: 0}
     - _ShiftEdgeColor: {r: 0.41585082, g: 0.58103865, b: 0.990566, a: 1}
     - _SpecularLightColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

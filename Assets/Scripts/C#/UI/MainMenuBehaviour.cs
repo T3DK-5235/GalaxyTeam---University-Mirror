@@ -46,7 +46,6 @@ public class MainMenuBehaviour : MonoBehaviour
             introVideoObj.SetActive(false);
             playerController.enabled = true;
         }
-        Debug.Log(introVideo.frame);
     }
 
     public void SpawnPlayer(Transform playerTransform)
