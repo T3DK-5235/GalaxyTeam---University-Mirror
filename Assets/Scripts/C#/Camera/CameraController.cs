@@ -9,8 +9,6 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float cameraRotationSpeed;
     private InputAction rotateAction;
     private Vector2 rotateDirection;
-    [SerializeField] private float maxLookUp;
-    [SerializeField] private float maxLookDown;
     [SerializeField] private Vector3 offset;
     [SerializeField] private Transform cameraTransform;
 
@@ -18,7 +16,7 @@ public class CameraController : MonoBehaviour
     {
         inputActions = new PlayerInputActions();
         cameraTransform.position = transform.position + offset;
-        cameraTransform.rotation = player.transform.rotation;
+        transform.rotation = Quaternion.Euler(Vector3.zero);
     }
 
     private void OnEnable()
@@ -35,18 +33,22 @@ public class CameraController : MonoBehaviour
     private void Update()
     {
         // Camera Rotation based on Follow Target object
-        rotateCamera();
+        rotateDirection = rotateAction.ReadValue<Vector2>();
+        if (rotateDirection != Vector2.zero)
+        {
+            rotateCamera();
+        }
 
+        Cursor.lockState = CursorLockMode.Locked;
         transform.position = player.transform.position;
-        //cameraTransform.transform.rotation = Quaternion.Euler(cameraTransform.rotation.x, cameraTransform.rotation.y, player.transform.rotation.z);
-   
     }
 
     // Camera Rotation based on Follow Target object
     private void rotateCamera()
     {
-        rotateDirection = rotateAction.ReadValue<Vector2>();
         transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
         transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
     }
+
+    public Vector2 getRotateDirection() { return rotateDirection; }
 }
