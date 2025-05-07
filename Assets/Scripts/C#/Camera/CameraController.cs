@@ -19,11 +19,14 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float panSpeed;
     [SerializeField] private Vector3 offset;
     [SerializeField] private Transform cameraTransform;
+    private bool isFollowingPlayer;
+
 
     private void Awake()
     {
         inputActions = new PlayerInputActions();
         cameraTransform.position = transform.position + offset;
+        isFollowingPlayer = true;
     }
 
     private void OnEnable()
@@ -57,8 +60,11 @@ public class CameraController : MonoBehaviour
         panLeftValue = panLeftAction.ReadValue<float>();
         panRightValue = panRightAction.ReadValue<float>();
         RotateCamera();
-      
-        transform.position = player.transform.position;
+
+        if (isFollowingPlayer)
+        {
+            transform.position = player.transform.position;
+        }
     }
 
     // Camera Rotation based on Follow Target object
