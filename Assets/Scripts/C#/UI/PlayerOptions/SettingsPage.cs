@@ -10,7 +10,6 @@ public class SettingsPage : MonoBehaviour
     [SerializeField] private AudioSource UIclick;
     [SerializeField] private GameObject settingsCanvas;
     [SerializeField] private GameObject resolutionCanvas;
-   // [SerializeField] private Transform playerTransform;
 
     private Transform playerTransform;
 
@@ -37,8 +36,6 @@ public class SettingsPage : MonoBehaviour
         {
             string json = File.ReadAllText(filePath);
             PlayerSaveData saveData = JsonUtility.FromJson<PlayerSaveData>(json);
-
-            CharacterController characterController = playerTransform.GetComponent<CharacterController>();
 
             Vector3 newPosition = new Vector3(saveData.posX, saveData.posY, saveData.posZ);
             Quaternion newRotation = new Quaternion(saveData.rotX, saveData.rotY, saveData.rotZ, saveData.rotW);
