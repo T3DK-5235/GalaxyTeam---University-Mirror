@@ -4,6 +4,9 @@ Shader "Custom/MajorShader"
     {
         _CurrentTex ("Current Texture", 2D) = "white" {}
         _PastTex ("Past Texture", 2D) = "white" {}
+        _NormalMap ("Normal Map", 2D) = "bump" {}
+        _NormalScale ("Normal Scale", Range(0, 2)) = 1
+        _TransparencyTex ("Transparency Mask", 2D) = "white" {}
         _Color ("Color", Color) = (1,1,1,1)
 
         // Time shift properties
@@ -43,6 +46,8 @@ Shader "Custom/MajorShader"
         {
             Tags { "Queue"="Transparent" "RenderType"="Transparent" "LightMode" = "ForwardBase" }
             Blend SrcAlpha OneMinusSrcAlpha
+            ZWrite Off
+            ColorMask RGBA
 
             CGPROGRAM
             #pragma vertex vert
@@ -58,15 +63,16 @@ Shader "Custom/MajorShader"
                 float4 vertex : POSITION;
                 float2 uv : TEXCOORD0;
                 float3 normal : NORMAL;
+                float4 tangent : TANGENT;
             };
             struct v2f
             {
                 float4 pos : SV_POSITION;
-                float3 worldNormal : NORMAL;
                 float2 uv : TEXCOORD0;
-                float3 viewDir : TEXCOORD1;
-                float3 worldPos : TEXCOORD2;
-                //SHADOW_COORDS(2)
+                float3 worldPos : TEXCOORD1;
+                float3 worldNormal : TEXCOORD2;
+                float3 worldTangent : TEXCOORD3;
+                UNITY_FOG_COORDS(4)
             };
 
 
@@ -76,6 +82,10 @@ Shader "Custom/MajorShader"
             float4 _CurrentTex_ST;
             sampler2D _PastTex;
             fixed4 _Color;
+            sampler2D _TransparencyTex;
+
+            sampler2D _NormalMap;
+            float _NormalScale;
 
             // Timeshift
             float4 _ShiftCenter;
@@ -103,37 +113,25 @@ Shader "Custom/MajorShader"
             /* ---=== Functions ===--- */ 
             bool determineAlpha(bool _withinRadius)
             {
-                if (_withinRadius)
-                {
-                    if(_ObjectVisibileInPast)
-                        return true;
-                    else
-                        return false;
-                }
-                else
-                {
-                    if(_ObjectVisibileInCurrent)
-                        return true;
-                    else
-                        return false;
-                }
+                return _withinRadius ? (_ObjectVisibileInPast ? true : false) : (_ObjectVisibileInCurrent ? true : false);
             }
-
         
             v2f vert (appdata v)
 		    {
 		        v2f o;
 		        o.pos = UnityObjectToClipPos(v.vertex);
-		        o.worldNormal = UnityObjectToWorldNormal(v.normal);		
 		        o.uv = TRANSFORM_TEX(v.uv, _CurrentTex);
-		        o.viewDir = WorldSpaceViewDir(v.vertex);
                 o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
-		        TRANSFER_SHADOW(o)
+		        o.worldNormal = UnityObjectToWorldNormal(v.normal);		
+                o.worldTangent = UnityObjectToWorldDir(v.tangent.xyz) * v.tangent.w;
+
+		        UNITY_TRANSFER_FOG(o, o.pos);
 		        return o;
 		    }
 
             float4 frag (v2f i) : SV_TARGET
             {
+                UNITY_SETUP_INSTANCE_ID(i);
                 /* --== Shift Calculations ==-- */
 
                 //Distance from shift center to current fragment
@@ -166,6 +164,8 @@ Shader "Custom/MajorShader"
                     finalTexCol = currTexCol * _Color;
                     alpha = determineAlpha(false) ? currTexCol.a : 0;
                 }
+                float transparency = tex2D(_TransparencyTex, i.uv).r;
+                alpha *= transparency;
 
                 //Edge colour
                 fixed3 shiftEdgeColour = (_ShiftingToPast == 1) ? pastTexCol.rgb : currTexCol.rgb;
@@ -174,28 +174,47 @@ Shader "Custom/MajorShader"
                 fixed3 glow = shiftEdgeColour * ring;
                 
                 /* --== Cel Shader ==-- */
-                float3 normal = normalize(i.worldNormal);
-				float3 viewDir = normalize(i.viewDir);
-				float NdotL = dot(_WorldSpaceLightPos0, normal);
-				float shadow = SHADOW_ATTENUATION(i);
+                // Normal
+                float3 bump = tex2D(_NormalMap, i.uv).xyz * 2 - 1; // Unpack
+                bump.xy *= _NormalScale;
 
-				// Cel Shading
-				float intensity = NdotL * shadow;
-                float lighting = intensity > 0.75 ? 1.0 : intensity > 0.4 ? 0.5 : 0.2;
-                float4 light = lighting * _LightColor0;
+                // Bitangent
+                float3 bitangent = cross(i.worldNormal, i.worldTangent);
 
-				// Hard specular
-				float3 halfVector = normalize(_WorldSpaceLightPos0 + viewDir);
-                float NdotH = dot(normal, halfVector);
-                float specIntensity = pow(NdotH * lighting, _Glossiness);
-                float specular = specIntensity > 0.5 ? 1.0 : 0.0;		
+                // TBN matrix
+                float3x3 TBN = float3x3(normalize(i.worldTangent), normalize(bitangent), normalize(i.worldNormal));
 
-				// Rim lighting
-                float rimDot = 1 - dot(viewDir, normal);
-                float rimIntensity = rimDot > _RimAmount && intensity > 0.1 ? 1.0 : 0.0;
+                // Dot Normal + Light
+                float3 N = normalize(mul(bump, TBN));
 
-                /* --== Output ==-- */
-                return fixed4(((_AmbientColor.rgb + light.rgb) + (specular * _SpecularColor.rgb) + (rimIntensity * _RimColor.rgb) + glow) * finalTexCol.rgb, alpha);
+                float3 L = normalize(_WorldSpaceLightPos0.xyz);
+                float shadow = SHADOW_ATTENUATION(i);
+
+				float NdotL = saturate(dot(N, L)) * shadow;
+
+                // Cel shade
+                float cel = (NdotL > 0.75) ? 1.0 : (NdotL > 0.4) ? 0.5 : 0.2;
+
+                float3 diff = cel * _LightColor0.rgb + _AmbientColor.rgb;
+
+                // Specular 
+                float3 V = normalize(_WorldSpaceCameraPos - i.worldPos);
+                float3 H = normalize(L + V);
+                float NdotH = dot(N, H);
+                float specPow = pow(NdotH * cel, _Glossiness);
+                float spec = (specPow > 0.5) ? 1.0 : 0.0;
+                float3 specCol = spec * _SpecularColor.rgb;
+
+                // Rim lighting
+                float rimDot = 1 - dot(V, N);
+                float rimInt = (rimDot > _RimAmount && NdotL > 0.1) ? 1.0 : 0.0;
+                float3 rimCol = rimInt * _RimColor.rgb;
+
+                // Output
+                float3 colRGB = ((diff + specCol + rimCol + glow) * finalTexCol.rgb);
+                float4 outCol = float4(colRGB, alpha);
+
+                return outCol;
             }
             ENDCG
         }
