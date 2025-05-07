@@ -374,6 +374,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4218132920348421676, guid: 1c9234b651fdc2d4c927f55a449e6fc7,
+        type: 3}
+      propertyPath: m_Constraints
+      value: 112
+      objectReference: {fileID: 0}
     - target: {fileID: 4982456592676944396, guid: 1c9234b651fdc2d4c927f55a449e6fc7,
         type: 3}
       propertyPath: m_Name
@@ -477,6 +482,16 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 499192243}
+    - target: {fileID: 5176818538104724835, guid: 0b06486f46961b5459abf7bd96475eba,
+        type: 3}
+      propertyPath: panSpeed
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 5176818538104724835, guid: 0b06486f46961b5459abf7bd96475eba,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6285667943247455912, guid: 0b06486f46961b5459abf7bd96475eba,
         type: 3}
       propertyPath: m_LocalPosition.x

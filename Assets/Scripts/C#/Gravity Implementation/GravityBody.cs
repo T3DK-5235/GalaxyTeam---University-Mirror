@@ -49,15 +49,15 @@ public class GravityBody : MonoBehaviour
 
         if (gameObject.tag == "Player")
         {
-            Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, followObject.transform.forward);
+            Vector3 newForward = new Vector3(followObject.transform.forward.x, 0, followObject.transform.forward.z);
+            Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, newForward);
             newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * cameraForward * rigidbody.rotation, Time.fixedDeltaTime * 3f);
         }
         else
         {
             newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * rigidbody.rotation, Time.fixedDeltaTime * 3f);
         }
-        //Quaternion cameraForward = Quaternion.FromToRotation(transform.forward, followObject.transform.forward);
-        //Quaternion newRotation = Quaternion.Slerp(rigidbody.rotation, upRotation * cameraForward * rigidbody.rotation, Time.fixedDeltaTime * 3f);
+        
         rigidbody.MoveRotation(newRotation);
     }
 

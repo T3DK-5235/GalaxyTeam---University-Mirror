@@ -5,13 +5,14 @@ using UnityEngine;
 public class OpenOptions : MonoBehaviour
 {
     [SerializeField] private GameObject optionsCanvas;
-    [SerializeField] private GameObject player; 
 
-    private PlayerController playerController;
+    private GameObject player;
+    private GameObject followTarget;
 
     void Start()
     {
-        playerController = player.GetComponent<PlayerController>();
+        player = GameObject.FindWithTag("Player");
+        followTarget = GameObject.Find("Follow Target");
     }
     void Update()
     { 
@@ -20,8 +21,8 @@ public class OpenOptions : MonoBehaviour
             bool isActive = optionsCanvas.activeSelf;
             optionsCanvas.SetActive(!isActive);
 
-            if (isActive) { playerController.enabled = false; }
-            if (!isActive) { playerController.enabled = true; }
+            if (isActive) { player.SetActive(true); followTarget.SetActive(true); }
+            if (!isActive) { player.SetActive(false); followTarget.SetActive(false); }
         }
     }
 }

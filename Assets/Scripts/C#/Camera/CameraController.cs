@@ -1,5 +1,8 @@
+using System.Collections;
+using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class CameraController : MonoBehaviour
 {
@@ -9,6 +12,11 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float cameraRotationSpeed;
     private InputAction rotateAction;
     private Vector2 rotateDirection;
+    private InputAction panLeftAction;
+    private InputAction panRightAction;
+    private float panLeftValue;
+    private float panRightValue;
+    [SerializeField] private float panSpeed;
     [SerializeField] private Vector3 offset;
     [SerializeField] private Transform cameraTransform;
 
@@ -16,11 +24,21 @@ public class CameraController : MonoBehaviour
     {
         inputActions = new PlayerInputActions();
         cameraTransform.position = transform.position + offset;
-        transform.rotation = Quaternion.Euler(Vector3.zero);
     }
 
     private void OnEnable()
     {
+        StartCoroutine(EnableControls());
+        panLeftAction = inputActions.Camera.PanLeft;
+        panRightAction = inputActions.Camera.PanRight;
+
+        panLeftAction.Enable();
+        panRightAction.Enable();
+    }
+
+    private IEnumerator EnableControls()
+    {
+        yield return new WaitForSeconds(0.1f);
         rotateAction = inputActions.Camera.Rotate;
         rotateAction.Enable();
     }
@@ -28,27 +46,29 @@ public class CameraController : MonoBehaviour
     private void OnDisable()
     {
         rotateAction.Disable();
+        panLeftAction.Disable();
+        panRightAction.Disable();
     }
 
     private void Update()
-    {
+    { 
         // Camera Rotation based on Follow Target object
         rotateDirection = rotateAction.ReadValue<Vector2>();
-        if (rotateDirection != Vector2.zero)
-        {
-            rotateCamera();
-        }
-
-        Cursor.lockState = CursorLockMode.Locked;
+        panLeftValue = panLeftAction.ReadValue<float>();
+        panRightValue = panRightAction.ReadValue<float>();
+        RotateCamera();
+      
         transform.position = player.transform.position;
     }
 
     // Camera Rotation based on Follow Target object
-    private void rotateCamera()
+    private void RotateCamera()
     {
         transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
         transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
+        transform.rotation *= Quaternion.AngleAxis(panLeftValue * panSpeed * Time.deltaTime, Vector3.forward);
+        transform.rotation *= Quaternion.AngleAxis(-panRightValue * panSpeed * Time.deltaTime, Vector3.forward);
     }
 
-    public Vector2 getRotateDirection() { return rotateDirection; }
+    public Vector2 GetRotateDirection() { return rotateDirection; }
 }
