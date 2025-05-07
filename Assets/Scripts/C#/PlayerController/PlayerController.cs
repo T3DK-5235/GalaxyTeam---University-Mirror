@@ -29,10 +29,6 @@ public class PlayerController : MonoBehaviour
         playerControls = new PlayerInputActions();
         gravityBody = transform.GetComponent<GravityBody>();
         numOfJumps = 2;
-
-        // Lock Cursor
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     private void OnEnable()

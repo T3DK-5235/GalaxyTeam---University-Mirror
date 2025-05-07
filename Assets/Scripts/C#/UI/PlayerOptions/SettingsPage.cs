@@ -10,9 +10,17 @@ public class SettingsPage : MonoBehaviour
     [SerializeField] private AudioSource UIclick;
     [SerializeField] private GameObject settingsCanvas;
     [SerializeField] private GameObject resolutionCanvas;
-    [SerializeField] private Transform playerTransform;
+   // [SerializeField] private Transform playerTransform;
 
-// Main settings page
+    private Transform playerTransform;
+
+    // Main settings page
+
+    private void Start()
+    {
+        GameObject player = GameObject.FindWithTag("Player");
+        playerTransform = player.transform;
+    }
     public void ResolutionOptions()
     {
         UIclick.Play();
