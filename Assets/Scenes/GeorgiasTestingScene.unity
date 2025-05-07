@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.20361403, g: 0.18753812, b: 0.5017269, a: 1}
+  m_IndirectSpecularColor: {r: 0.46169513, g: 0.5124164, b: 0.58993304, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -19450,6 +19450,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   optionsCanvas: {fileID: 110800283}
+  player: {fileID: 2780897488446720242}
 --- !u!1 &939874920
 GameObject:
   m_ObjectHideFlags: 0
@@ -55063,7 +55064,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   footstepAudioSource: {fileID: 3304634031917027917}
-  grassClip: {fileID: 8300000, guid: d9e03d28e6e57ad4aa46969337f2d2a5, type: 3}
+  grassClip: {fileID: 8300000, guid: 7df1965e7db89fd4ea5d82519cc750a1, type: 3}
   dirtClip: {fileID: 8300000, guid: d46e8b5393294564db10b2a2188c8bfb, type: 3}
   stoneClip: {fileID: 8300000, guid: da6f3f34150b01643918a457cf4017b4, type: 3}
   woodClip: {fileID: 8300000, guid: da65e79f7705d524ca05aaaec80193a1, type: 3}

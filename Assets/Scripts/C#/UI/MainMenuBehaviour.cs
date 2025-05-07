@@ -8,6 +8,15 @@ using System.IO;
 public class MainMenuBehaviour : MonoBehaviour
 {
     [SerializeField] private AudioSource UIclick;
+    [SerializeField] private GameObject MainMenuCanvas;
+
+    private PlayerController playerController; // player controller script 
+
+    void Awake()
+    {
+        playerController = GetComponent<PlayerController>();
+        playerController.enabled = false;
+    }
 
     public void QuitGame()
     {
@@ -20,8 +29,42 @@ public class MainMenuBehaviour : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             UIclick.Play();
-            SceneManager.LoadScene("MainScene"); 
+            SpawnPlayer(this.transform);
+        }
+    }
+
+    public void SpawnPlayer(Transform playerTransform)
+    {
+        string filePath = Application.persistentDataPath + "/playerSaveData.json";
+
+        if (File.Exists(filePath))
+        {
+            SceneManager.LoadScene("MainScene");
+            playerController.enabled = true;
+
+            string json = File.ReadAllText(filePath);
+            PlayerSaveData saveData = JsonUtility.FromJson<PlayerSaveData>(json);
+
+            Vector3 newPosition = new Vector3(saveData.posX, saveData.posY, saveData.posZ);
+            Quaternion newRotation = new Quaternion(saveData.rotX, saveData.rotY, saveData.rotZ, saveData.rotW);
+
+            Rigidbody rb = playerTransform.GetComponent<Rigidbody>();
+
+            rb.isKinematic = true;
+
+            playerTransform.position = newPosition;
+            playerTransform.rotation = newRotation;
+
+            rb.isKinematic = false; // Re-enable physics
+        }
+
+        else
+        {
+            MainMenuCanvas.SetActive(false);
+            playerController.enabled = true;
+
         }
     }
 
 }
+
