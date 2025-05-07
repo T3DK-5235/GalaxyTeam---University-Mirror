@@ -12,21 +12,28 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float cameraRotationSpeed;
     private InputAction rotateAction;
     private Vector2 rotateDirection;
+    private InputAction panLeftAction;
+    private InputAction panRightAction;
+    private float panLeftValue;
+    private float panRightValue;
+    [SerializeField] private float panSpeed;
     [SerializeField] private Vector3 offset;
     [SerializeField] private Transform cameraTransform;
-    public Vector3 screenPosition;
 
     private void Awake()
     {
         inputActions = new PlayerInputActions();
         cameraTransform.position = transform.position + offset;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     private void OnEnable()
     {
         StartCoroutine(EnableControls());
+        panLeftAction = inputActions.Camera.PanLeft;
+        panRightAction = inputActions.Camera.PanRight;
+
+        panLeftAction.Enable();
+        panRightAction.Enable();
     }
 
     private IEnumerator EnableControls()
@@ -39,18 +46,18 @@ public class CameraController : MonoBehaviour
     private void OnDisable()
     {
         rotateAction.Disable();
+        panLeftAction.Disable();
+        panRightAction.Disable();
     }
 
     private void Update()
-    {
-        screenPosition = Input.mousePosition;
-
+    { 
         // Camera Rotation based on Follow Target object
         rotateDirection = rotateAction.ReadValue<Vector2>();
-        if (rotateDirection != Vector2.zero)
-        {
-            RotateCamera();
-        }
+        panLeftValue = panLeftAction.ReadValue<float>();
+        panRightValue = panRightAction.ReadValue<float>();
+        RotateCamera();
+      
         transform.position = player.transform.position;
     }
 
@@ -59,6 +66,8 @@ public class CameraController : MonoBehaviour
     {
         transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
         transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
+        transform.rotation *= Quaternion.AngleAxis(panLeftValue * panSpeed * Time.deltaTime, Vector3.forward);
+        transform.rotation *= Quaternion.AngleAxis(-panRightValue * panSpeed * Time.deltaTime, Vector3.forward);
     }
 
     public Vector2 GetRotateDirection() { return rotateDirection; }
