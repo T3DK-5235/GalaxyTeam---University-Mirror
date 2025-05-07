@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -24,6 +25,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpForce;
     [SerializeField] int numOfJumps;
 
+    // --== Pickup Variables ==--
+    private InputAction pickupAction;
+    private InputAction dropoffAction;
+
+    [SerializeField] private int maxAttachedObjects = 2;
+    [SerializeField] private Transform groundCheck;
+    private const float PICKUP_RADIUS = 2f;
+    private List<GameObject> attachedObjects;
+
     private void Awake()
     {
         playerControls = new PlayerInputActions();
@@ -38,12 +48,17 @@ public class PlayerController : MonoBehaviour
 
         jumpAction = playerControls.Player.Jump;
         jumpAction.Enable();
+
+        pickupAction = playerControls.Player.PickUp;
+        dropoffAction = playerControls.Player.PutDown;
     }
 
     private void OnDisable()
     {
         moveAction.Disable();
         jumpAction.Disable();
+        pickupAction.Disable();
+        dropoffAction.Disable();
     }
 
     void Update()
@@ -54,11 +69,14 @@ public class PlayerController : MonoBehaviour
             Jump();
             numOfJumps--;
         }
+
+        if (pickupAction.WasPressedThisFrame()) { Pickup(); }
+        if (dropoffAction.WasPressedThisFrame()) { Dropoff(); }
     }
 
     private void FixedUpdate()
     {
-        move();
+        Move();
     }
 
     private void Jump()
@@ -67,7 +85,7 @@ public class PlayerController : MonoBehaviour
         rb.AddForce(-gravityBody.GravityDirection * jumpForce, ForceMode.Impulse);
     }
 
-    private void move()
+    private void Move()
     {
         // Get move input value into move direction
         moveDirection = moveAction.ReadValue<Vector3>();
@@ -83,6 +101,49 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.layer == 6)
         {
             numOfJumps = 2;
+        }
+    }
+
+    private void Pickup()
+    {
+        Debug.Log("Checking for Proxies");
+        // Check for objects (or rather, their colliders) around the player
+        Collider[] hitColliders = Physics.OverlapSphere(groundCheck.position, PICKUP_RADIUS);
+        foreach (Collider hitCollider in hitColliders)
+        {
+            // If the current number of attached objects is the max, exit the for each loop as the player cannot pick up more objects
+            if (attachedObjects.Count == maxAttachedObjects) { return; }
+
+            // If any of those colliders are a player Proxy 
+            if (hitCollider.tag == "PlayerProxy")
+            {
+                Debug.Log("Found Proxies");
+
+                // Add the gameobject to the list of attached objects
+                attachedObjects.Add(hitCollider.gameObject);
+
+                // GameObject objectToFollow;
+                // if(attachedObjects.Count == 1) { objectToFollow = this.gameObject; }
+                // else { objectToFollow = attachedObjects[attachedObjects.Count - 1]; }
+
+                //hitCollider.gameObject.GetComponent<ProxyController>().FollowPlayer(objectToFollow);
+
+                // The list will be used like a stack (FIFO) so the position of any new object will be the same as the total number of objects
+                // Even though lists start at 0, this value won't need adjustment due it being used in the position of the attached object to the player,
+                // Where multiplying by index 0 for the first object wouldn't help
+                int listIndex = attachedObjects.Count;
+                hitCollider.gameObject.GetComponent<ProxyController>().FollowPlayer(this.gameObject, listIndex);
+            }
+
+        }
+    }
+
+    private void Dropoff()
+    {
+        if (attachedObjects.Count != 0)
+        {
+            attachedObjects[attachedObjects.Count - 1].GetComponent<ProxyController>().DetatchFromPlayer();
+            attachedObjects.RemoveAt(attachedObjects.Count - 1);
         }
     }
 }

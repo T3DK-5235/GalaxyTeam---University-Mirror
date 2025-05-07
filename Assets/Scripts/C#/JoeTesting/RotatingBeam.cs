@@ -37,6 +37,7 @@ public class RotatingBeam : MonoBehaviour
 
             if (objectsToRotate[i].tag == "Player")
             {
+                objectsToRotate[i].transform.Rotate(objectsToRotate[i].transform.up, 180, Space.Self);
                 //objectsToRotate[i].transform.forward = objectForward;
                 //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime, Vector3.up);
                 //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(-(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime), Vector3.right);

@@ -252,9 +252,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 618269751}
   cameraRotationSpeed: 40
+  panSpeed: 0
   offset: {x: 0, y: 3, z: -8}
   cameraTransform: {fileID: 1107307497}
-  screenPosition: {x: 0, y: 0, z: 0}
 --- !u!4 &11341338
 Transform:
   m_ObjectHideFlags: 0
@@ -1751,6 +1751,7 @@ Transform:
   - {fileID: 332371631}
   - {fileID: 271395167}
   - {fileID: 155957682}
+  - {fileID: 340600200}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &328016239
@@ -1928,6 +1929,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 589038487}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &340600199
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 340600200}
+  - component: {fileID: 340600201}
+  m_Layer: 0
+  m_Name: LookatSpline
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &340600200
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340600199}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 310105553}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &340600201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340600199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 0
+        y: -1.0733789
+        z: 0.00000023841858
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.20331359
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.20331359
+      Rotation:
+        value:
+          x: 0.48803562
+          y: 0.5105084
+          z: 0.51173747
+          w: -0.48921075
+    - Position:
+        x: 0
+        y: 0.959751
+        z: 0.0048897266
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.20331359
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.20331359
+      Rotation:
+        value:
+          x: 0.4880354
+          y: 0.5105086
+          z: 0.51173776
+          w: -0.48921052
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
 --- !u!1 &341496401
 GameObject:
   m_ObjectHideFlags: 0
