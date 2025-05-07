@@ -4,10 +4,27 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.IO;
+using System.Runtime.CompilerServices;
+using UnityEngine.Video;
 
 public class MainMenuBehaviour : MonoBehaviour
 {
     [SerializeField] private AudioSource UIclick;
+    [SerializeField] private GameObject MainMenuCanvas;
+
+    [SerializeField] private VideoPlayer introVideo;
+    [SerializeField] private GameObject introVideoObj;
+
+    private PlayerController playerController; // player controller script 
+    private bool hasSpacePressed = false; // bool to check if space has pressed 
+
+    void Awake()
+    {
+        playerController = GetComponent<PlayerController>();
+        playerController.enabled = false;
+
+        Debug.Log(introVideo.frameCount);
+    }
 
     public void QuitGame()
     {
@@ -17,11 +34,52 @@ public class MainMenuBehaviour : MonoBehaviour
 
     void Update()
     { 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && !hasSpacePressed)
         {
+            hasSpacePressed = true;
             UIclick.Play();
-            SceneManager.LoadScene("MainScene"); 
+            SpawnPlayer(this.transform);
+        }
+
+        if (introVideo.frame == (long)introVideo.frameCount || introVideo.frame == 999)
+        {
+            introVideoObj.SetActive(false);
+            playerController.enabled = true;
+        }
+    }
+
+    public void SpawnPlayer(Transform playerTransform)
+    {
+        string filePath = Application.persistentDataPath + "/playerSaveData.json";
+
+        if (File.Exists(filePath))
+        {
+            SceneManager.LoadScene("MainScene");
+            playerController.enabled = true;
+
+            string json = File.ReadAllText(filePath);
+            PlayerSaveData saveData = JsonUtility.FromJson<PlayerSaveData>(json);
+
+            Vector3 newPosition = new Vector3(saveData.posX, saveData.posY, saveData.posZ);
+            Quaternion newRotation = new Quaternion(saveData.rotX, saveData.rotY, saveData.rotZ, saveData.rotW);
+
+            Rigidbody rb = playerTransform.GetComponent<Rigidbody>();
+
+            rb.isKinematic = true;
+
+            playerTransform.position = newPosition;
+            playerTransform.rotation = newRotation;
+
+            rb.isKinematic = false; // Re-enable physics
+        }
+
+        else
+        {
+            MainMenuCanvas.SetActive(false);
+            introVideo.Play();
+
         }
     }
 
 }
+
