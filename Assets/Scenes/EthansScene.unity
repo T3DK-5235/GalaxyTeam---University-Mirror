@@ -374,6 +374,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4218132920348421676, guid: 1c9234b651fdc2d4c927f55a449e6fc7,
+        type: 3}
+      propertyPath: m_Constraints
+      value: 112
+      objectReference: {fileID: 0}
     - target: {fileID: 4982456592676944396, guid: 1c9234b651fdc2d4c927f55a449e6fc7,
         type: 3}
       propertyPath: m_Name
