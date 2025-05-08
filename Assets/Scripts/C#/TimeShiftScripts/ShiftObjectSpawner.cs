@@ -83,13 +83,14 @@ public class ShiftObjectSpawner : MonoBehaviour
         // Mesh collider
         if (_collider is MeshCollider mc && mc.sharedMesh != null)
         {
+            bool isWithin = false;
             foreach (var vertex in mc.sharedMesh.vertices)
             {
                 Vector3 worldV = mc.transform.TransformPoint(vertex);
-                if (Vector3.Distance(worldV, _shiftCenter) > _shiftRadius)
-                    return false;
+                if (Vector3.Distance(worldV, _shiftCenter) < _shiftRadius)
+                    isWithin = true;
             }
-            return true;
+            return isWithin ? true : false;
         }
 
         // 4) Fallback: AABB
