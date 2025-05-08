@@ -221,7 +221,7 @@ Shader "Custom/MajorShader"
         pass
         {
             Cull Front
-            Zwrite On
+            ZWrite On
 
             CGPROGRAM
             #pragma vertex vert
