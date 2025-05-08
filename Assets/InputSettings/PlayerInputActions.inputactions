@@ -22,6 +22,7 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+
                 },
                 {
                     "name": "PickUp",
@@ -36,6 +37,15 @@
                     "name": "PutDown",
                     "type": "Button",
                     "id": "c129a5f0-8711-4ecb-90f0-e8bc83d68313",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleTime",
+                    "type": "Button",
+                    "id": "d7c8a35f-80e0-427f-8c79-236273eda8f5",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -108,11 +118,12 @@
                     "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
+
                 },
                 {
                     "name": "",
                     "id": "edad124f-490e-4695-85c0-f815a6cf8c39",
-                    "path": "<Keyboard>/f",
+                    "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -123,7 +134,7 @@
                 {
                     "name": "",
                     "id": "ca94a943-7340-4781-b72e-84359b020665",
-                    "path": "<Keyboard>/c",
+                    "path": "<Keyboard>/3",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
