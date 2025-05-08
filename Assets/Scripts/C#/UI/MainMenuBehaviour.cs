@@ -12,8 +12,11 @@ public class MainMenuBehaviour : MonoBehaviour
     [SerializeField] private AudioSource UIclick;
     [SerializeField] private GameObject MainMenuCanvas;
 
-    [SerializeField] private VideoPlayer introVideo;
+    private VideoPlayer introVideo;
     [SerializeField] private GameObject introVideoObj;
+
+    private VideoPlayer dialogue1Video;
+    [SerializeField] private GameObject dialogue1Obj;
 
     private GameObject player;
     private PlayerController playerController; // player controller script
@@ -26,6 +29,9 @@ public class MainMenuBehaviour : MonoBehaviour
         playerTransform = player.transform;
         playerController = player.GetComponent<PlayerController>();
         playerController.enabled = false;
+
+        introVideo = introVideoObj.GetComponent<VideoPlayer>();
+        dialogue1Video = dialogue1Obj.GetComponent<VideoPlayer>();
     }
 
     public void QuitGame()
@@ -43,9 +49,15 @@ public class MainMenuBehaviour : MonoBehaviour
             SpawnPlayer();
         }
 
-        if (introVideo.frame == (long)introVideo.frameCount || introVideo.frame == 998)
+        if (introVideo.frame == (long)introVideo.frameCount || introVideo.frame == 999)
         {
             introVideoObj.SetActive(false);
+            dialogue1Video.Play();
+        }
+
+        if (dialogue1Video.frame == (long)dialogue1Video.frameCount)
+        {
+            dialogue1Obj.SetActive(false);
             playerController.enabled = true;
         }
     }

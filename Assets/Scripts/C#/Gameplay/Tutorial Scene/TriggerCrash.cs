@@ -1,28 +1,35 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
-public class TriggerCrash : MonoBehaviour // script that controls the button triggering the crash 
+public class TriggerCrash : MonoBehaviour // script that controls the intro scene gameplay 
 {
-    [SerializeField] private GameObject TimeShifter;
-    private TimeShiftController timeShiftController;
 
-    private void Start()
+    private VideoPlayer dialogue3Video;
+    [SerializeField] private GameObject dialogue3Obj;
+
+    private void Awake()
     {
-        timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
+        dialogue3Video = dialogue3Obj.GetComponent<VideoPlayer>();
     }
 
-    public void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player")
         {
-            TimeShift();
+            dialogue3Video.Play();
         }
     }
 
-    private void TimeShift()
+    void Update()
     {
-        timeShiftController.active = true;
+        if (dialogue3Video.isPlaying && dialogue3Video.frame == (long)dialogue3Video.frameCount)
+        {
+            dialogue3Obj.SetActive(false);
+            gameObject.GetComponent<SphereCollider>().enabled = false;
+        }
     }
+
+
 }
