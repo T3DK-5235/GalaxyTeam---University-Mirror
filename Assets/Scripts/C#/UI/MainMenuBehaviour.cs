@@ -41,7 +41,7 @@ public class MainMenuBehaviour : MonoBehaviour
     }
 
     void Update()
-    { 
+    {
         if (Input.GetKeyDown(KeyCode.Space) && !hasSpacePressed)
         {
             hasSpacePressed = true;
@@ -55,7 +55,7 @@ public class MainMenuBehaviour : MonoBehaviour
             dialogue1Video.Play();
         }
 
-        if (dialogue1Video.frame == (long)dialogue1Video.frameCount)
+        if (dialogue1Video.frame == (long)dialogue1Video.frameCount || dialogue1Video.frame == 645)
         {
             dialogue1Obj.SetActive(false);
             playerController.enabled = true;

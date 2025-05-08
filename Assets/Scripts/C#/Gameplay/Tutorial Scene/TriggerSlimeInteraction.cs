@@ -20,7 +20,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private GameObject player;
     private GameObject followTarget;
     private PlayerController playerController; // player controller script
-    private CameraController cameraController; // player controller script
 
     void Awake()
     {
@@ -28,9 +27,10 @@ public class TriggerSlimeInteraction : MonoBehaviour
         followTarget = GameObject.Find("Follow Target");
 
         playerController = player.GetComponent<PlayerController>();
-        cameraController = followTarget.GetComponent<CameraController>();
 
         dialogue4Video = dialogue4Obj.GetComponent<VideoPlayer>();
+
+        timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
     }
     public void OnTriggerEnter(Collider other)
     {
@@ -49,26 +49,22 @@ public class TriggerSlimeInteraction : MonoBehaviour
             TimeShift();
         }
 
-        if (dialogue4Video.isPlaying && dialogue4Video.frame == (long)dialogue4Video.frameCount)
+        if (!dialogue4Video.isPlaying && dialogue4Video.frame > 0)
         {
-            dialogue4Obj.SetActive(false);   
-
-            OtherCamera.SetActive(false);
+            dialogue4Obj.SetActive(false);
             playerController.enabled = true;
-            followTarget.SetActive(true);
-
         }
+
     }
 
     private void TimeShift()
     {
-        gameObject.GetComponent<SphereCollider>().enabled = false;
-
         playerController.enabled = false;
         followTarget.SetActive(false);
         OtherCamera.SetActive(true);
 
         timeShiftController.active = true;
+        Debug.Log("Set timeShiftController.active to true: " + timeShiftController.active);
 
         StartCoroutine(DialogueSequence());
     }
@@ -76,6 +72,9 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private IEnumerator DialogueSequence()
     {
         yield return new WaitForSeconds(8);
+        gameObject.GetComponent<SphereCollider>().enabled = false;
+        OtherCamera.SetActive(false);
+        followTarget.SetActive(true);
         dialogue4Video.Play();
     }
 }
