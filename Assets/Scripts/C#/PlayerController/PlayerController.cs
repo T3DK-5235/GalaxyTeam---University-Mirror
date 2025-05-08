@@ -1,3 +1,8 @@
+<<<<<<< Updated upstream
+=======
+using System.Collections;
+using System.Collections.Generic;
+>>>>>>> Stashed changes
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,6 +16,7 @@ public class PlayerController : MonoBehaviour
     private GravityBody gravityBody;
     [SerializeField] private LayerMask groundMask;
     [SerializeField] private Rigidbody rigidBody;
+    Animator playerAnimtor;
 
     // --== Move Variables ==--
     private InputAction moveAction;
@@ -23,16 +29,22 @@ public class PlayerController : MonoBehaviour
     private InputAction jumpAction;
     [SerializeField] float jumpForce;
     [SerializeField] int numOfJumps;
+    private bool isJumping;
 
     private void Awake()
     {
         playerControls = new PlayerInputActions();
         gravityBody = transform.GetComponent<GravityBody>();
         numOfJumps = 2;
+<<<<<<< Updated upstream
 
         // Lock Cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+=======
+        isJumping = false;
+        playerAnimtor = GetComponent<Animator>();
+>>>>>>> Stashed changes
     }
 
     private void OnEnable()
@@ -56,8 +68,9 @@ public class PlayerController : MonoBehaviour
         // Jump
         if (jumpAction.WasPressedThisFrame() && numOfJumps > 0)
         {
+            playerAnimtor.SetBool("Jump", false);
+            playerAnimtor.SetBool("IsGrounded", false);
             Jump();
-            numOfJumps--;
         }
     }
 
@@ -68,8 +81,24 @@ public class PlayerController : MonoBehaviour
 
     private void Jump()
     {
+        
+        isJumping = true;
+        numOfJumps--;
         rb.velocity = new Vector3(-gravityBody.GravityDirection.x, 0, -gravityBody.GravityDirection.z);
         rb.AddForce(-gravityBody.GravityDirection * jumpForce, ForceMode.Impulse);
+        playerAnimtor.SetBool("Jump", true);
+
+        if (playerAnimtor.GetBool("Jump") && numOfJumps == 0)
+        {
+            StartCoroutine(DoubleJump());
+        }
+    }
+
+    private IEnumerator DoubleJump()
+    {
+        playerAnimtor.SetBool("Jump", false);
+        yield return new WaitForSeconds(0.1f);
+        playerAnimtor.SetBool("Jump", true);
     }
 
     private void move()
@@ -88,6 +117,15 @@ public class PlayerController : MonoBehaviour
 
         transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
 
+        if (moveDirection != Vector3.zero && !isJumping)
+        {
+            playerAnimtor.SetBool("Run", true);
+        }
+        else
+        {
+            playerAnimtor.SetBool("Run", false);
+        }
+
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -96,6 +134,9 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("Collide");
             numOfJumps = 2;
+            playerAnimtor.SetBool("IsGrounded", true);
+            playerAnimtor.SetBool("Jump", false);
+            isJumping = false;
         }
     }
 }
