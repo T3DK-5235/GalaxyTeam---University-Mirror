@@ -5241,7 +5241,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1134637077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9441,6 +9441,8 @@ RectTransform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 358221075}
+  - {fileID: 1896225476}
   - {fileID: 440160088}
   - {fileID: 1758178537}
   - {fileID: 1925753112}
@@ -9451,5 +9453,3 @@ SceneRoots:
   - {fileID: 260888073}
   - {fileID: 1745233867}
   - {fileID: 788237917}
-  - {fileID: 358221075}
-  - {fileID: 1896225476}

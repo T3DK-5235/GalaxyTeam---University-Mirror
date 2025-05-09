@@ -32,7 +32,7 @@ public class TimeShiftController : MonoBehaviour
 
     private void Update()
     {
-        InputCheck();
+      //  InputCheck();
     }
 
     private void FixedUpdate()
