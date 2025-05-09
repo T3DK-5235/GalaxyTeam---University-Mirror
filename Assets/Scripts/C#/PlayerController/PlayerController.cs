@@ -78,6 +78,15 @@ public class PlayerController : MonoBehaviour
             Jump();
         }
 
+        if (playerAnimtor.GetBool("IsGrounded") == true)
+        {
+            playerAnimtor.SetFloat("YVelocity", 0);
+        }
+        else
+        {
+            playerAnimtor.SetFloat("YVelocity", rb.velocity.y);
+        }
+       
         if (pickupAction.WasPressedThisFrame()) { Pickup(); }
         if (dropoffAction.WasPressedThisFrame()) { Dropoff(); }
     }
@@ -137,6 +146,7 @@ public class PlayerController : MonoBehaviour
             playerAnimtor.SetBool("IsGrounded", true);
             playerAnimtor.SetBool("Jump", false);
             isJumping = false;
+            playerAnimtor.SetFloat("YVelocity", 0);
         }
     }
 
