@@ -9,6 +9,9 @@ Shader "Custom/MajorShader"
         _TransparencyTex ("Transparency Mask", 2D) = "white" {}
         _Color ("Color", Color) = (1,1,1,1)
 
+        // Camera see through
+        [HideInInspector] _CustomAlphaValue ("Custom Alpha Value", Float) = 1
+
         // Time shift properties
         [HideInInspector] _ShiftCenter ("Timeshift Center", Vector) = (0,0,0,0)
         [HideInInspector] _ShiftRadius ("Timeshift Radius", Float) = 0
@@ -86,6 +89,9 @@ Shader "Custom/MajorShader"
 
             sampler2D _NormalMap;
             float _NormalScale;
+
+            // Custom Alpha Value
+            float _CustomAlphaValue;
 
             // Timeshift
             float4 _ShiftCenter;
@@ -166,6 +172,7 @@ Shader "Custom/MajorShader"
                 }
                 float transparency = tex2D(_TransparencyTex, i.uv).r;
                 alpha *= transparency;
+                alpha *= _CustomAlphaValue;
 
                 //Edge colour
                 fixed3 shiftEdgeColour = (_ShiftingToPast == 1) ? pastTexCol.rgb : currTexCol.rgb;
