@@ -948,6 +948,98 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1896225476}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &188231360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 188231363}
+  - component: {fileID: 188231362}
+  - component: {fileID: 188231361}
+  m_Layer: 0
+  m_Name: Door camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!81 &188231361
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188231360}
+  m_Enabled: 1
+--- !u!20 &188231362
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188231360}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 75.1
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &188231363
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188231360}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.009685674, y: 0.99008787, z: -0.11176013, w: 0.08451012}
+  m_LocalPosition: {x: 3.22, y: 3.96, z: -2.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 12.882, y: 170.244, z: 0.017}
 --- !u!1 &195502288
 GameObject:
   m_ObjectHideFlags: 0
@@ -6173,7 +6265,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1221476380}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: b286cc6bd5cb9404ba9169745fdbe87c, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 824eacea8358ac542a74ff5fe0cc094f, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 830492952}
@@ -6614,7 +6706,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1425801256}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: b76e1bd03b4bd014a936b36199379497, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 8f69760cf449e9c4d8c2c629218cb0bc, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 830492952}
@@ -6803,7 +6895,6 @@ GameObject:
   - component: {fileID: 1492300908}
   - component: {fileID: 1492300911}
   - component: {fileID: 1492300913}
-  - component: {fileID: 1492300914}
   m_Layer: 6
   m_Name: SM_Button_Press
   m_TagString: Untagged
@@ -6820,7 +6911,7 @@ Transform:
   m_GameObject: {fileID: 1492300906}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.008284196, y: 0.0077640754, z: -0.06657357}
+  m_LocalPosition: {x: 0.008284196, y: 0.008, z: -0.06657357}
   m_LocalScale: {x: 1, y: 0.5659854, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6913,28 +7004,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   doorCollider: {fileID: 1523164039}
   doorEmission: {fileID: 854887216}
---- !u!95 &1492300914
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1492300906}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 405a410d4a7576e40b291b30d6e059c7, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  doorCamera: {fileID: 188231360}
 --- !u!1 &1523164035
 GameObject:
   m_ObjectHideFlags: 0
@@ -8183,7 +8253,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1788845537}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 4a02b054f736eb3498eea92d383d58d0, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 2751469a26da1f545b1f71005836e447, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 788237916}
@@ -9985,4 +10055,5 @@ SceneRoots:
   - {fileID: 1925753112}
   - {fileID: 260888073}
   - {fileID: 788237917}
+  - {fileID: 188231363}
   - {fileID: 290778516}

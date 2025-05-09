@@ -2,14 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Georgia test script for footstep audio behaviour on different floor materials
 public class FootstepBehaviourTest : MonoBehaviour
 {
-    [SerializeField] private float speed = 6.0f;
     [SerializeField] private float footstepInterval = 0.5f;
     [SerializeField] private LayerMask groundLayer;
 
-    // Audio sources
     [SerializeField] private AudioSource footstepAudioSource;
     [SerializeField] private AudioClip grassClip;
     [SerializeField] private AudioClip dirtClip;
@@ -23,38 +20,32 @@ public class FootstepBehaviourTest : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
     }
- 
-    private void FixedUpdate()
+
+    void Update()
     {
-        float moveX = Input.GetAxis("Horizontal") * speed;
-        float moveZ = Input.GetAxis("Vertical") * speed;
+        if (!IsGrounded())
+            return;
 
-        Vector3 moveThisFrame = new Vector3(moveX, 0.0f, moveZ);
-        moveThisFrame = transform.TransformDirection(moveThisFrame);
+        Vector3 horizontalVelocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
+        float speed = horizontalVelocity.magnitude;
 
-        Vector3 newVelocity = new Vector3(moveThisFrame.x, rb.velocity.y, moveThisFrame.z); // Keep gravity
-        rb.velocity = newVelocity;
-
-        FootStepPlayer(moveX, moveZ);
-    }
-
-     private void FootStepPlayer(float moveX, float moveZ)
-    {
         footstepTimer += Time.deltaTime;
-        
-        if ((Mathf.Abs(moveX) > 0.1f || Mathf.Abs(moveZ) > 0.1f) && footstepTimer > footstepInterval)
-    {
-        PlayFootstepSound();
-        footstepTimer = 0f;
-    }
-    else if (Mathf.Abs(moveX) <= 0.1f && Mathf.Abs(moveZ) <= 0.1f) // Player stopped moving
-    {
-        if (footstepAudioSource.isPlaying)
+
+        if (speed > 0.1f && footstepTimer > footstepInterval)
         {
-            footstepAudioSource.Stop();  // Stop the footstep sound when not moving
+            PlayFootstepSound();
+            footstepTimer = 0f;
+        }
+        else if (speed <= 0.1f && footstepAudioSource.isPlaying)
+        {
+            footstepAudioSource.Stop();
         }
     }
-}
+
+    private bool IsGrounded()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayer);
+    }
 
     private void PlayFootstepSound()
     {
@@ -63,6 +54,8 @@ public class FootstepBehaviourTest : MonoBehaviour
         {
             if (hit.collider.gameObject.layer == LayerMask.NameToLayer("GroundSurface"))
             {
+                bool validSurface = true;
+
                 switch (hit.collider.tag)
                 {
                     case "GrassGround":
@@ -78,10 +71,11 @@ public class FootstepBehaviourTest : MonoBehaviour
                         footstepAudioSource.clip = woodClip;
                         break;
                     default:
-                        return; 
+                        validSurface = false;
+                        break;
                 }
-            
-                if (!footstepAudioSource.isPlaying)
+
+                if (validSurface && !footstepAudioSource.isPlaying)
                 {
                     footstepAudioSource.Play();
                 }
@@ -89,4 +83,3 @@ public class FootstepBehaviourTest : MonoBehaviour
         }
     }
 }
-

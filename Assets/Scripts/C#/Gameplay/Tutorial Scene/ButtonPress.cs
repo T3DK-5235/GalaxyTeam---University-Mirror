@@ -6,29 +6,36 @@ public class ButtonPress : MonoBehaviour
 {
     [SerializeField] private BoxCollider doorCollider;
     [SerializeField] private GameObject doorEmission;
-
+    [SerializeField] private GameObject doorCamera;
+    private GameObject followTarget; 
     private BoxCollider buttonCollider;
-    private Animator buttonAnimator;
 
     private void Awake()
     {
-        buttonAnimator.GetComponent<Animator>();
-        buttonCollider.GetComponent<BoxCollider>();
+        buttonCollider = GetComponent<BoxCollider>();
+        followTarget = GameObject.Find("Follow Target");
     }
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.tag == "Player")
         {
-            buttonAnimator.SetTrigger("Press");
-            buttonCollider.enabled = false;
             doorCollider.enabled = true;
-            doorSequence();
+            followTarget.SetActive(false);
+            doorCamera.SetActive(true);
+            StartCoroutine(doorSequence());
         }
     }
 
     private IEnumerator doorSequence()
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(1);
+
         doorEmission.SetActive(true);
+
+        yield return new WaitForSeconds(2);
+
+        followTarget.SetActive(true);
+        doorCamera.SetActive(false);
+        buttonCollider.enabled = false;
     }
 }
