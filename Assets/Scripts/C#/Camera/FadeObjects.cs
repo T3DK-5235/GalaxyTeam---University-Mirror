@@ -4,12 +4,18 @@ using System.Collections.Generic;
 public class FadeObjects : MonoBehaviour
 {
     [SerializeField] private Transform player;
+    private Camera cam;
 
     private List<Material> currentFadedMats = new List<Material>();
 
+    private void Awake()
+    {
+        cam = gameObject.GetComponent<Camera>();
+    }
+
     void FixedUpdate()
     {
-        Vector3 camPos = Camera.current.transform.position;
+        Vector3 camPos = cam.transform.position;
         Vector3 toPlayer = player.position - camPos;
         float dist = toPlayer.magnitude;
 
