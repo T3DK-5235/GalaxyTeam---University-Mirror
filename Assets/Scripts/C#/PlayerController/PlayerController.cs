@@ -46,6 +46,8 @@ public class PlayerController : MonoBehaviour
         isJumping = false;
         playerAnimtor = GetComponent<Animator>();
 
+        attachedObjects = new List<GameObject>();
+
     }
 
     private void OnEnable()

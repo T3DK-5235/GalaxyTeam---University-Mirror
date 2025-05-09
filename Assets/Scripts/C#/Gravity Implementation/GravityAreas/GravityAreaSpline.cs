@@ -12,7 +12,7 @@ public class GravityAreaSpline : GravityArea
     [SerializeField] private bool isInverse = false;
     //private SplineContainer centralSpline;
 
-    Vector3 pointAtNearest;
+    private Vector3 pointAtNearest;
 
     public override Vector3 GetGravityDirection(GravityBody gravityBody)
     {
@@ -37,7 +37,7 @@ public class GravityAreaSpline : GravityArea
         nearestPointOnSpline.position = nearest.xyz;
         //pointAtNearest = (other.transform.position - nearestPointOnSpline.position).normalized;
 
-        // If the gravity should pull inwards or outwards
+        // If the gravity should pull inwards or push outwards
         if (isInverse == false)
         {
             pointAtNearest = (other.transform.position - nearestPointOnSpline.position).normalized;
