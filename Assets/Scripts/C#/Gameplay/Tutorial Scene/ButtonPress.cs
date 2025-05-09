@@ -8,18 +8,18 @@ public class ButtonPress : MonoBehaviour
     [SerializeField] private GameObject doorEmission;
 
     private BoxCollider buttonCollider;
-    private Animation buttonAnimation;
+    private Animator buttonAnimator;
 
     private void Awake()
     {
-        buttonAnimation.GetComponent<Animation>();
+        buttonAnimator.GetComponent<Animator>();
         buttonCollider.GetComponent<BoxCollider>();
     }
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.tag == "Player")
         {
-            buttonAnimation.Play();
+            buttonAnimator.SetTrigger("Press");
             buttonCollider.enabled = false;
             doorCollider.enabled = true;
             doorSequence();
