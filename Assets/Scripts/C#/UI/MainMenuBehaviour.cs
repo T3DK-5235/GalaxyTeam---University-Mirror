@@ -49,13 +49,13 @@ public class MainMenuBehaviour : MonoBehaviour
             SpawnPlayer();
         }
 
-        if (introVideo.frame == (long)introVideo.frameCount || introVideo.frame == 999)
+        if (!introVideo.isPlaying && introVideo.frame > 0)
         {
             introVideoObj.SetActive(false);
             dialogue1Video.Play();
         }
 
-        if (dialogue1Video.frame == (long)dialogue1Video.frameCount || dialogue1Video.frame == 645)
+        if (!dialogue1Video.isPlaying && dialogue1Video.frame > 0)
         {
             dialogue1Obj.SetActive(false);
             playerController.enabled = true;
