@@ -57,7 +57,9 @@ public class PlayerController : MonoBehaviour
         jumpAction.Enable();
 
         pickupAction = playerControls.Player.PickUp;
+        pickupAction.Enable();
         dropoffAction = playerControls.Player.PutDown;
+        dropoffAction.Enable();
     }
 
     private void OnDisable()
@@ -87,7 +89,11 @@ public class PlayerController : MonoBehaviour
             playerAnimtor.SetFloat("YVelocity", rb.velocity.y);
         }
        
-        if (pickupAction.WasPressedThisFrame()) { Pickup(); }
+        if (pickupAction.WasPressedThisFrame()) 
+        {
+            playerAnimtor.SetTrigger("Interact");
+            Pickup(); 
+        }
         if (dropoffAction.WasPressedThisFrame()) { Dropoff(); }
     }
 
@@ -124,6 +130,9 @@ public class PlayerController : MonoBehaviour
         moveDirection = moveAction.ReadValue<Vector3>();
         moveDirection.Normalize();
         Vector3 direction = new Vector3(moveDirection.x, 0.0f, moveDirection.z).normalized;
+
+        // Update Z vel player anim bool
+        playerAnimtor.SetFloat("ZVelocity", moveDirection.z);
 
         transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
 
