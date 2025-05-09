@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Splines;
+using Unity.Mathematics;
 
 public class RotatingBeam : MonoBehaviour
 {
@@ -9,8 +11,13 @@ public class RotatingBeam : MonoBehaviour
     [SerializeField] private Transform objRotatingPoint;
     [SerializeField] private int rotationSpeed = 5;
 
+    // Used to auto rotate camera and player to make jumping easier
+    [SerializeField] SplineContainer cameraLockSpline;
+    [SerializeField] Transform nearestPointOnSpline;
+
     [SerializeField] private GameObject cameraFollowTarget;
     private List<GameObject> objectsToRotate;
+
     
     // If the rotation is not smooth
     // [SerializeField] private Boolean hasStutter; 
@@ -35,13 +42,28 @@ public class RotatingBeam : MonoBehaviour
 
             objectsToRotate[i].transform.RotateAround(objRotatingPoint.transform.position, objRotatingPoint.up, (10 * rotationSpeed) * Time.deltaTime);
 
-            if (objectsToRotate[i].tag == "Player")
-            {
-                objectsToRotate[i].transform.Rotate(objectsToRotate[i].transform.up, 180, Space.Self);
-                //objectsToRotate[i].transform.forward = objectForward;
-                //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime, Vector3.up);
-                //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(-(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime), Vector3.right);
-            }
+            // if (objectsToRotate[i].tag == "Player")
+            // {
+            //     float4 nearest = new float4(0, 0, 0, float.PositiveInfinity);
+
+            //     // Getting the nearest spline point to the provided collider.
+            //     using NativeSpline native = new NativeSpline(cameraLockSpline.Spline, cameraLockSpline.transform.localToWorldMatrix);
+            //     float nearestSplinePoint = SplineUtility.GetNearestPoint(native, objectsToRotate[i].transform.position, out float3 point, out float time);
+
+            //     if (nearestSplinePoint < nearest.w)
+            //     {
+            //         nearest = new float4(point, nearestSplinePoint);
+            //     }
+
+            //     nearestPointOnSpline.position = nearest.xyz;
+
+            //     //objectsToRotate[i].transform.Rotate(objectsToRotate[i].transform.up, 180, Space.Self);
+            //     //objectsToRotate[i].transform.forward = objectForward;
+            //     //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime, Vector3.up);
+            //     //cameraFollowTarget.transform.rotation *= Quaternion.AngleAxis(-(cameraFollowTarget.GetComponent<CameraController>().getRotateDirection().x * 40 * Time.deltaTime), Vector3.right);
+            //     objectsToRotate[i].transform.LookAt(nearestPointOnSpline.position);
+            //     cameraFollowTarget.transform.LookAt(nearestPointOnSpline.position);
+            // }
         }
     }
 
@@ -60,6 +82,11 @@ public class RotatingBeam : MonoBehaviour
             // collider.transform.parent = objToRotate.transform;
             //collider.transform.RotateAround(objRotatingPoint.transform.position, new Vector3(0, 1, 0), (10 * rotationSpeed) * Time.deltaTime);
             objectsToRotate.Add(collider.gameObject);
+
+            if (collider.gameObject.tag == "Player")
+            {
+
+            }
         }   
     }
 
