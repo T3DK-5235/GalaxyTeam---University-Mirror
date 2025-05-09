@@ -20,6 +20,9 @@ public class MainMenuBehaviour : MonoBehaviour
 
     private GameObject player;
     private PlayerController playerController; // player controller script
+
+    private GameObject followTarget;
+    private CameraController cameraController; 
     private Transform playerTransform;
     private bool hasSpacePressed = false; // bool to check if space has pressed 
 
@@ -29,6 +32,10 @@ public class MainMenuBehaviour : MonoBehaviour
         playerTransform = player.transform;
         playerController = player.GetComponent<PlayerController>();
         playerController.enabled = false;
+
+        followTarget = GameObject.Find("Follow Target");
+        cameraController = followTarget.GetComponent<CameraController>();
+        cameraController.enabled = false;
 
         introVideo = introVideoObj.GetComponent<VideoPlayer>();
         dialogue1Video = dialogue1Obj.GetComponent<VideoPlayer>();
@@ -59,6 +66,7 @@ public class MainMenuBehaviour : MonoBehaviour
         {
             dialogue1Obj.SetActive(false);
             playerController.enabled = true;
+            cameraController.enabled = true;
         }
     }
 
@@ -70,6 +78,7 @@ public class MainMenuBehaviour : MonoBehaviour
         {
             SceneManager.LoadScene("MainScene");
             playerController.enabled = true;
+            cameraController.enabled = true;
 
             string json = File.ReadAllText(filePath);
             PlayerSaveData saveData = JsonUtility.FromJson<PlayerSaveData>(json);

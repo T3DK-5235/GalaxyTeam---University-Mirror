@@ -25,6 +25,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
     // other gameplay stuff
     private bool PlayerNearSlime = false;
     [SerializeField] private BoxCollider buttonCollider;
+    private SphereCollider slimeCollider;
 
     void Awake()
     {
@@ -36,6 +37,8 @@ public class TriggerSlimeInteraction : MonoBehaviour
         dialogue4Video = dialogue4Obj.GetComponent<VideoPlayer>();
 
         timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
+
+        slimeCollider = gameObject.GetComponent<SphereCollider>();
     }
     public void OnTriggerEnter(Collider other)
     {
@@ -50,8 +53,11 @@ public class TriggerSlimeInteraction : MonoBehaviour
     {
         if (PlayerNearSlime && Input.GetKeyDown(KeyCode.E)) // if player is near the slime and presses e 
         {
+            slimeCollider.enabled = false;
             InteractUI.SetActive(false);
             TimeShift();
+            gameObject.GetComponent<SphereCollider>().enabled = false;
+            PlayerNearSlime = false;
         }
 
         if (!dialogue4Video.isPlaying && dialogue4Video.frame > 0)
@@ -78,8 +84,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private IEnumerator DialogueSequence()
     {
         yield return new WaitForSeconds(8);
-
-        gameObject.GetComponent<SphereCollider>().enabled = false;
         OtherCamera.SetActive(false);
         followTarget.SetActive(true);
         dialogue4Video.Play();
