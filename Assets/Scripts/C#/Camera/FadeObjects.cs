@@ -9,7 +9,7 @@ public class FadeObjects : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector3 camPos = Camera.main.transform.position;
+        Vector3 camPos = Camera.current.transform.position;
         Vector3 toPlayer = player.position - camPos;
         float dist = toPlayer.magnitude;
 
