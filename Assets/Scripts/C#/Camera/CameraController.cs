@@ -77,4 +77,10 @@ public class CameraController : MonoBehaviour
     }
 
     public Vector2 GetRotateDirection() { return rotateDirection; }
+
+    public void AdjustOffset(int additionalOffset)
+    {
+        //TODO maybe change this to a lerp? (Don't use a while loop with the lerp, it bricks Unity 90% of the time)
+        cameraTransform.Translate(new Vector3 (0, 0, additionalOffset));
+    }
 }

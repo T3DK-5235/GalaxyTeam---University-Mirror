@@ -13,14 +13,32 @@ public class CustomCamera_Rotation : MonoBehaviour
         LOCK_AXIS
     }
     [SerializeField] private LockState currentLockState;
+    [SerializeField] private int additionalCameraOffset = 8;
 
     // Used to auto rotate camera and player to make jumping easier
-    [SerializeField] SplineContainer cameraLockSpline;
-    [SerializeField] Transform nearestPointOnSpline;
+    [SerializeField] private SplineContainer cameraLockSpline;
+    [SerializeField] private Transform nearestPointOnSpline;
 
     [SerializeField] private GameObject cameraFollowTarget;
     [SerializeField] private GameObject player;
     
+    // Adjust camera so parkour is easier
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(-additionalCameraOffset);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(additionalCameraOffset);
+        }
+    }
+
     private void OnTriggerStay(Collider other)
     {
         if (other.gameObject.tag == "Player")
