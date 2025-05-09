@@ -5,21 +5,26 @@ using UnityEngine.Video;
 
 public class TriggerSlimeInteraction : MonoBehaviour
 {
+    // time shifter
     [SerializeField] private GameObject TimeShifter;
     private TimeShiftController timeShiftController;
 
+    // UI
     [SerializeField] private GameObject InteractUI;
 
+    // dialogue video
     private VideoPlayer dialogue4Video;
     [SerializeField] private GameObject dialogue4Obj;
-
-    private bool PlayerNearSlime = false;
 
     // player and follow target 
     [SerializeField] private GameObject OtherCamera; // secondary camera 
     private GameObject player;
     private GameObject followTarget;
     private PlayerController playerController; // player controller script
+
+    // other gameplay stuff
+    private bool PlayerNearSlime = false;
+    [SerializeField] private BoxCollider buttonCollider;
 
     void Awake()
     {
@@ -43,7 +48,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
 
     private void Update()
     {
-        if (PlayerNearSlime && Input.GetKeyDown(KeyCode.E))
+        if (PlayerNearSlime && Input.GetKeyDown(KeyCode.E)) // if player is near the slime and presses e 
         {
             InteractUI.SetActive(false);
             TimeShift();
@@ -53,6 +58,8 @@ public class TriggerSlimeInteraction : MonoBehaviour
         {
             dialogue4Obj.SetActive(false);
             playerController.enabled = true;
+
+            buttonCollider.enabled = true; // button collider now enabled for player to press
         }
 
     }
@@ -64,7 +71,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
         OtherCamera.SetActive(true);
 
         timeShiftController.active = true;
-        Debug.Log("Set timeShiftController.active to true: " + timeShiftController.active);
 
         StartCoroutine(DialogueSequence());
     }
@@ -72,6 +78,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private IEnumerator DialogueSequence()
     {
         yield return new WaitForSeconds(8);
+
         gameObject.GetComponent<SphereCollider>().enabled = false;
         OtherCamera.SetActive(false);
         followTarget.SetActive(true);
