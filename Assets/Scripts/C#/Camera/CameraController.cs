@@ -20,6 +20,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private Vector3 offset;
     [SerializeField] private Transform cameraTransform;
     private bool isFollowingPlayer;
+    private bool unlockedRotation;
 
 
     private void Awake()
@@ -27,6 +28,7 @@ public class CameraController : MonoBehaviour
         inputActions = new PlayerInputActions();
         cameraTransform.position = transform.position + offset;
         isFollowingPlayer = true;
+        unlockedRotation = true;
     }
 
     private void OnEnable()
@@ -70,10 +72,13 @@ public class CameraController : MonoBehaviour
     // Camera Rotation based on Follow Target object
     private void RotateCamera()
     {
-        transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
-        transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
-        transform.rotation *= Quaternion.AngleAxis(panLeftValue * panSpeed * Time.deltaTime, Vector3.forward);
-        transform.rotation *= Quaternion.AngleAxis(-panRightValue * panSpeed * Time.deltaTime, Vector3.forward);
+        if (unlockedRotation)
+        {
+            transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
+            transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
+            transform.rotation *= Quaternion.AngleAxis(panLeftValue * panSpeed * Time.deltaTime, Vector3.forward);
+            transform.rotation *= Quaternion.AngleAxis(-panRightValue * panSpeed * Time.deltaTime, Vector3.forward);
+        }
     }
 
     public Vector2 GetRotateDirection() { return rotateDirection; }
@@ -82,5 +87,17 @@ public class CameraController : MonoBehaviour
     {
         //TODO maybe change this to a lerp? (Don't use a while loop with the lerp, it bricks Unity 90% of the time)
         cameraTransform.Translate(new Vector3 (0, 0, additionalOffset));
+    }
+
+    public void ToggleUnlockRotation(bool isUnlocked)
+    {
+        if (isUnlocked) { unlockedRotation = true; }
+        else { unlockedRotation = false; }
+    }
+
+    public void ToggleIsFollowingPlayer(bool isFollowing)
+    {
+        if (isFollowing) { isFollowingPlayer = false; }
+        else { isFollowingPlayer = true; }
     }
 }

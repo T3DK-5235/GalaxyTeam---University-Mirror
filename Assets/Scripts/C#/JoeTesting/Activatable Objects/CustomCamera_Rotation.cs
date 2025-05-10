@@ -10,10 +10,10 @@ public class CustomCamera_Rotation : MonoBehaviour
     {
         NONE,
         ROTATE_AROUND,
-        LOCK_AXIS
+        SIDE_ON
     }
     [SerializeField] private LockState currentLockState;
-    [SerializeField] private int additionalCameraOffset = 8;
+    [SerializeField] private int additionalCameraOffset;
 
     // Used to auto rotate camera and player to make jumping easier
     [SerializeField] private SplineContainer cameraLockSpline;
@@ -21,13 +21,26 @@ public class CustomCamera_Rotation : MonoBehaviour
 
     [SerializeField] private GameObject cameraFollowTarget;
     [SerializeField] private GameObject player;
+    private GameObject camera;
     
+    void Start()
+    {
+        camera = cameraFollowTarget.transform.GetChild(0).gameObject;    
+    }
+
     // Adjust camera so parkour is easier
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "Player")
         {
             cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(-additionalCameraOffset);
+            //cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
+
+            if (currentLockState == LockState.SIDE_ON) 
+            { 
+                UpdateSideOn();
+            }
+
         }
     }
 
@@ -36,6 +49,7 @@ public class CustomCamera_Rotation : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(additionalCameraOffset);
+            //cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
         }
     }
 
@@ -47,6 +61,9 @@ public class CustomCamera_Rotation : MonoBehaviour
             {
                 case LockState.ROTATE_AROUND:
                     UpdateRotationAround();
+                    break;
+                case LockState.SIDE_ON:
+                    UpdateSideOn();
                     break;
             }
         }
@@ -60,14 +77,31 @@ public class CustomCamera_Rotation : MonoBehaviour
         using NativeSpline native = new NativeSpline(cameraLockSpline.Spline, cameraLockSpline.transform.localToWorldMatrix);
         float nearestSplinePoint = SplineUtility.GetNearestPoint(native, player.transform.position, out float3 point, out float time);
 
-        if (nearestSplinePoint < nearest.w)
-        {
-            nearest = new float4(point, nearestSplinePoint);
-        }
+        if (nearestSplinePoint < nearest.w) { nearest = new float4(point, nearestSplinePoint); }
 
         nearestPointOnSpline.position = nearest.xyz;
 
         player.transform.LookAt(nearestPointOnSpline.position);
         cameraFollowTarget.transform.LookAt(nearestPointOnSpline.position);
+    }
+
+    private void UpdateSideOn()
+    {
+        // float4 nearest = new float4(0, 0, 0, float.PositiveInfinity);
+        // using NativeSpline native = new NativeSpline(cameraLockSpline.Spline, cameraLockSpline.transform.localToWorldMatrix);
+        // float nearestSplinePoint = SplineUtility.GetNearestPoint(native, player.transform.position, out float3 point, out float time);
+        // if (nearestSplinePoint < nearest.w) { nearest = new float4(point, nearestSplinePoint); }
+        // nearestPointOnSpline.position = nearest.xyz;
+
+        // //cameraFollowTarget.transform.LookAt(nearestPointOnSpline.position);
+        // //cameraFollowTarget.transform.position = Vector3.RotateTowards(cameraFollowTarget.transform.forward, nearestPointOnSpline.position, 2f, 0f);
+        // //Debug.DrawLine(camera.transform.position, nearestPointOnSpline.position, Color.blue);
+        // // Vector3 cameraDirection = camera.transform.position + nearestPointOnSpline.position;
+        // // camera.transform.position = cameraDirection;
+
+        // camera.transform.forward = -player.transform.right;
+        // camera.transform.Rotate(camera.transform, 90f, 0f);
+
+
     }
 }
