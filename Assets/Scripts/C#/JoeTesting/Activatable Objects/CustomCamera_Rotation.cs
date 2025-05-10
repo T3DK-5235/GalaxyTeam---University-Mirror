@@ -34,7 +34,7 @@ public class CustomCamera_Rotation : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(-additionalCameraOffset);
-            //cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
+            cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
 
             if (currentLockState == LockState.SIDE_ON) 
             { 
@@ -49,7 +49,7 @@ public class CustomCamera_Rotation : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(additionalCameraOffset);
-            //cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
+            cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
         }
     }
 
@@ -87,6 +87,7 @@ public class CustomCamera_Rotation : MonoBehaviour
 
     private void UpdateSideOn()
     {
+        Debug.LogError("Currently not implemented.");
         // float4 nearest = new float4(0, 0, 0, float.PositiveInfinity);
         // using NativeSpline native = new NativeSpline(cameraLockSpline.Spline, cameraLockSpline.transform.localToWorldMatrix);
         // float nearestSplinePoint = SplineUtility.GetNearestPoint(native, player.transform.position, out float3 point, out float time);
