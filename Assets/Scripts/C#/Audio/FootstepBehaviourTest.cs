@@ -6,45 +6,38 @@ public class FootstepBehaviourTest : MonoBehaviour
 {
     [SerializeField] private float footstepInterval = 0.5f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private Animator playerAnimator;
 
+    // Audio sources
     [SerializeField] private AudioSource footstepAudioSource;
     [SerializeField] private AudioClip grassClip;
     [SerializeField] private AudioClip dirtClip;
     [SerializeField] private AudioClip stoneClip;
     [SerializeField] private AudioClip woodClip;
 
-    private Rigidbody rb;
     private float footstepTimer;
-
-    void Start()
+    private bool isFootstepPlaying = false; 
+    
+    private void Update()
     {
-        rb = GetComponent<Rigidbody>();
-    }
+        bool isMoving = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S);
 
-    void Update()
-    {
-        if (!IsGrounded())
-            return;
-
-        Vector3 horizontalVelocity = new Vector3(rb.velocity.x, 0, rb.velocity.z);
-        float speed = horizontalVelocity.magnitude;
+        bool isGrounded = playerAnimator != null && playerAnimator.GetBool("IsGrounded");
 
         footstepTimer += Time.deltaTime;
 
-        if (speed > 0.1f && footstepTimer > footstepInterval)
+        if (isGrounded && isMoving && footstepTimer >= footstepInterval)
         {
-            PlayFootstepSound();
-            footstepTimer = 0f;
+            if (!isFootstepPlaying) 
+            {
+                PlayFootstepSound();
+                footstepTimer = 0f;
+            }
         }
-        else if (speed <= 0.1f && footstepAudioSource.isPlaying)
+        else if (!isMoving || !isGrounded) 
         {
-            footstepAudioSource.Stop();
+            StopFootstepSound();
         }
-    }
-
-    private bool IsGrounded()
-    {
-        return Physics.Raycast(transform.position, Vector3.down, 1.1f, groundLayer);
     }
 
     private void PlayFootstepSound()
@@ -54,8 +47,6 @@ public class FootstepBehaviourTest : MonoBehaviour
         {
             if (hit.collider.gameObject.layer == LayerMask.NameToLayer("GroundSurface"))
             {
-                bool validSurface = true;
-
                 switch (hit.collider.tag)
                 {
                     case "GrassGround":
@@ -71,15 +62,24 @@ public class FootstepBehaviourTest : MonoBehaviour
                         footstepAudioSource.clip = woodClip;
                         break;
                     default:
-                        validSurface = false;
-                        break;
+                        return; 
                 }
 
-                if (validSurface && !footstepAudioSource.isPlaying)
+                if (footstepAudioSource.clip != null && !footstepAudioSource.isPlaying)
                 {
+                    isFootstepPlaying = true; 
                     footstepAudioSource.Play();
                 }
             }
+        }
+    }
+
+    private void StopFootstepSound()
+    {
+        if (footstepAudioSource.isPlaying)
+        {
+            footstepAudioSource.Stop();
+            isFootstepPlaying = false;  
         }
     }
 }

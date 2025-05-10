@@ -1722,6 +1722,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dda76aef75e3b6c478677993056d0c3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  inputCheck: 0
   centerPoint: {fileID: 303214058}
   maxExpansionSize: 15
   expansionSpeed: 1
@@ -1987,6 +1988,11 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: da6f3f34150b01643918a457cf4017b4, type: 3}
     - target: {fileID: -5883219908634773101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
+      propertyPath: playerAnimator
+      value: 
+      objectReference: {fileID: 358221079}
+    - target: {fileID: -5883219908634773101, guid: a3ae00117e931f6459347740e87c9f4f,
+        type: 3}
       propertyPath: groundLayer.m_Bits
       value: 64
       objectReference: {fileID: 0}
@@ -2124,7 +2130,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.4
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -2208,6 +2214,12 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!95 &358221079 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8898645129553049780, guid: a3ae00117e931f6459347740e87c9f4f,
+    type: 3}
+  m_PrefabInstance: {fileID: 358221075}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &358221090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9159,7 +9171,7 @@ GameObject:
   - component: {fileID: 1925753113}
   - component: {fileID: 1925753114}
   m_Layer: 0
-  m_Name: 'Canvas / UI '
+  m_Name: UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
