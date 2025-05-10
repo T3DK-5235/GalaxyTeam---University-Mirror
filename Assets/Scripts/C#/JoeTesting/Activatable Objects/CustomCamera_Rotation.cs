@@ -36,10 +36,10 @@ public class CustomCamera_Rotation : MonoBehaviour
             cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(-additionalCameraOffset);
             cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
 
-            if (currentLockState == LockState.SIDE_ON) 
-            { 
-                UpdateSideOn();
-            }
+            // if (currentLockState == LockState.SIDE_ON) 
+            // { 
+            //     UpdateSideOn();
+            // }
 
         }
     }
@@ -49,7 +49,7 @@ public class CustomCamera_Rotation : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(additionalCameraOffset);
-            cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(false);
+            cameraFollowTarget.GetComponent<CameraController>().ToggleUnlockRotation(true);
         }
     }
 
