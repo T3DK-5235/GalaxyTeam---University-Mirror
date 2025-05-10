@@ -20,7 +20,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] private Vector3 offset;
     [SerializeField] private Transform cameraTransform;
     private bool isFollowingPlayer;
-    private bool unlockedRotation;
+    //TODO remove serialization after testing
+    [SerializeField] private bool playerLockedCamera;
 
 
     private void Awake()
@@ -28,7 +29,7 @@ public class CameraController : MonoBehaviour
         inputActions = new PlayerInputActions();
         cameraTransform.position = transform.position + offset;
         isFollowingPlayer = true;
-        unlockedRotation = true;
+        playerLockedCamera = true;
     }
 
     private void OnEnable()
@@ -72,7 +73,7 @@ public class CameraController : MonoBehaviour
     // Camera Rotation based on Follow Target object
     private void RotateCamera()
     {
-        if (unlockedRotation)
+        if (playerLockedCamera)
         {
             transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
             transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
@@ -89,15 +90,9 @@ public class CameraController : MonoBehaviour
         cameraTransform.Translate(new Vector3 (0, 0, additionalOffset));
     }
 
-    public void ToggleUnlockRotation(bool isUnlocked)
+    public void TogglePlayerLockedCamera(bool playerLockedCamera)
     {
-        if (isUnlocked) { unlockedRotation = true; }
-        else { unlockedRotation = false; }
-    }
-
-    public void ToggleIsFollowingPlayer(bool isFollowing)
-    {
-        if (isFollowing) { isFollowingPlayer = false; }
-        else { isFollowingPlayer = true; }
+        if (playerLockedCamera) { playerLockedCamera = true; }
+        else { playerLockedCamera = false; }
     }
 }
