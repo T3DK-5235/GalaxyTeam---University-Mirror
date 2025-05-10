@@ -31,6 +31,7 @@ public class ExtendableObject : MonoBehaviour, I_Activatable
     [SerializeField] private float extensionSpeed;
     [SerializeField] private GameObject extensionObj;
     [SerializeField] private extensionDirection extensionDir;
+    [SerializeField] private Boolean isTemp;
     private Vector3 initialPos;
     private Vector3 extendedPos;
     private extensionStates currentState;
@@ -42,7 +43,7 @@ public class ExtendableObject : MonoBehaviour, I_Activatable
 
     public void Deactivate()
     {
-        currentState = extensionStates.RETRACTING;
+        if (isTemp) { currentState = extensionStates.RETRACTING; }
     }
 
     void FixedUpdate()
