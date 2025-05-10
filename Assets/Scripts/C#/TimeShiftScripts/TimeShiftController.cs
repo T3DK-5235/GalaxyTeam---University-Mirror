@@ -22,13 +22,13 @@ public class TimeShiftController : MonoBehaviour
     [SerializeField] private bool shiftingToPast = true;
     [HideInInspector] public float currentRadius = 0.0f;
 
-    private Transform lastCenterPoint;
+    private Vector3 lastCenterPoint;
     private float lastRadius;
 
     private void Awake()
     {
         InitializeEffect();
-        lastCenterPoint = centerPoint;
+        lastCenterPoint = centerPoint.position;
 
         // Register shift controller to manager
         ShiftManager.Register(this);
@@ -44,10 +44,10 @@ public class TimeShiftController : MonoBehaviour
     {
         if (centerPoint == null || ShiftManager.RegisteredMaterials == null) return;
 
-        if (centerPoint.position != lastCenterPoint.position)
+        if (centerPoint.position != lastCenterPoint)
         {
-            UpdateMaterials(material => material.SetVector("_ShiftCenter", centerPoint.position));
-            lastCenterPoint.position = centerPoint.position;
+            ShiftManager.updateMats = true;
+            lastCenterPoint = centerPoint.position;
         }
 
         if (!active) return;
@@ -65,7 +65,7 @@ public class TimeShiftController : MonoBehaviour
 
         if (currentRadius != lastRadius)
         { 
-            UpdateMaterials(material => material.SetFloat("_ShiftRadius", currentRadius));
+            ShiftManager.updateMats = true;
             lastRadius = currentRadius;
         }
     }
@@ -98,9 +98,7 @@ public class TimeShiftController : MonoBehaviour
         currentRadius = startRadius;
         UpdateMaterials(material =>
         {
-            material.SetFloat("_ShiftRadius", currentRadius);
             material.SetFloat("_ShiftEdgeGlowIntensity", glowIntensity);
-            material.SetVector("_ShiftCenter", centerPoint.position);
             material.SetInt("_ShiftingToPast", shiftingToPast ? 1 : 0);
             material.SetFloat("_ShiftEdgeWidth", edgeWidth);
         });
@@ -109,7 +107,7 @@ public class TimeShiftController : MonoBehaviour
     public void ResetEffect()
     {
         currentRadius = startRadius;
-        UpdateMaterials(material => material.SetFloat("_ShiftRadius", currentRadius));
+        ShiftManager.ForceUpdateMaterials();
     }
     void OnDisable() { ResetEffect(); }
 }
