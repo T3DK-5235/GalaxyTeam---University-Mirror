@@ -1,5 +1,6 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class FadeObjects : MonoBehaviour
 {
@@ -7,6 +8,10 @@ public class FadeObjects : MonoBehaviour
     private Camera cam;
 
     private List<Material> currentFadedMats = new List<Material>();
+    static public List<Renderer> fadedRenderers = new List<Renderer>();
+
+    private const int OPAQUE_QUEUE = 3000;
+    private const int TRANSPARENT_BASE_QUEUE = 3100;
 
     private void Awake()
     {
@@ -19,39 +24,63 @@ public class FadeObjects : MonoBehaviour
         Vector3 toPlayer = player.position - camPos;
         float dist = toPlayer.magnitude;
 
-        RaycastHit[] hits = Physics.RaycastAll(camPos, toPlayer.normalized, dist);
+        var hitEntries = Physics.RaycastAll(camPos, toPlayer.normalized, dist)
+            .Select(h => {
+                Renderer r = h.collider.GetComponent<Renderer>();
+                return new { rend = r, dist = h.distance };
+            })
+            .Where(x => x.rend != null)
+            .ToList();
 
-        List<Material> blockedMats = new List<Material>();
-        foreach (var hit in hits)
+        foreach (Renderer extraR in fadedRenderers)
         {
-            var rend = hit.collider.GetComponent<Renderer>();
-            if (rend != null)
+            if (!hitEntries.Any(e => e.rend == extraR))
             {
-                Material material = rend.material;
-                blockedMats.Add(material);
-                if (!currentFadedMats.Contains(material))
-                    currentFadedMats.Add(material);
+                float d = Vector3.Distance(camPos, extraR.transform.position);
+                hitEntries.Add(new { rend = extraR, dist = d });
             }
         }
 
-        foreach (Material mat in blockedMats)
+        var sorted = hitEntries
+            .OrderByDescending(x => x.dist)
+            .ToList();
+
+        for (int i = 0; i < sorted.Count; i++)
         {
+            Renderer rend = sorted[i].rend;
+            Material mat = rend.material;
+            if (!currentFadedMats.Contains(mat))
+                currentFadedMats.Add(mat);
+
             mat.SetFloat("_CustomAlphaValue", 0.7f);
-            mat.renderQueue = 3100;
+            mat.renderQueue = TRANSPARENT_BASE_QUEUE + i;
         }
-        List<Material> removedMats = new List<Material>();
-        foreach (Material mat in currentFadedMats)
+
+        var toRestore = currentFadedMats
+            .Where(mat => !sorted.Any(e => e.rend.material == mat))
+            .ToList();
+
+        foreach (Material mat in toRestore)
         {
-            if (blockedMats.Contains(mat))
-                continue;
-           
             mat.SetFloat("_CustomAlphaValue", 1.0f);
-            mat.renderQueue =  3000;
-            removedMats.Add(mat);
-        }
-        foreach (Material mat in removedMats)
-        {
+            mat.renderQueue = OPAQUE_QUEUE;
             currentFadedMats.Remove(mat);
         }
+    }
+
+    public static void AddTransarentMaterial(Renderer renderer)
+    {
+        if (renderer != null && !fadedRenderers.Contains(renderer))
+            fadedRenderers.Add(renderer);
+    }
+
+    public static void RemoveTransarentMaterial(Renderer renderer)
+    {
+        if (renderer != null && fadedRenderers.Contains(renderer))
+        {
+            renderer.material.renderQueue = OPAQUE_QUEUE;
+            fadedRenderers.Remove(renderer);
+        }
+
     }
 }

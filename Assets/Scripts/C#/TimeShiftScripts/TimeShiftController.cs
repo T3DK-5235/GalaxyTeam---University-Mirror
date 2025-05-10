@@ -4,6 +4,10 @@ using UnityEngine;
 public class TimeShiftController : MonoBehaviour
 {
     [Space]
+    [Header("--== TURN ON INPUT CHECK FOR TESTING ==--")]
+    [SerializeField] private bool inputCheck = false;
+
+    [Space]
     [Header("Shader Effect Settings")]
     [SerializeField] public Transform centerPoint;
     [SerializeField] private float maxExpansionSize = 10000.0f;
@@ -32,7 +36,8 @@ public class TimeShiftController : MonoBehaviour
 
     private void Update()
     {
-      //  InputCheck();
+        if (inputCheck)
+            InputCheck();
     }
 
     private void FixedUpdate()

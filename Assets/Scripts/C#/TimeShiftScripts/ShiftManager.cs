@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ShiftManager : MonoBehaviour
@@ -10,10 +11,9 @@ public class ShiftManager : MonoBehaviour
     public static List<Material> RegisteredMaterials {  get; private set; } = new List<Material>();
     public static List<TimeShiftController> ShiftControllers { get; private set; } = new List<TimeShiftController>();
 
-    // Add all materials to the list from inspector
     private void Awake()
     {
-        foreach (var mat in materials)
+        foreach (Material mat in materials)
         {
             Register(mat);
         }

@@ -6,23 +6,23 @@ public class ShiftObjectSpawner : MonoBehaviour
     [SerializeField] private bool visibleInPresent = true;
     [SerializeField] private bool visibleInPast = true;
 
-    private Material material;
+    private Renderer renderer;
     private Collider objectCollider;
 
     private void Awake()
     {
         // Pull objects material
-        material = GetComponent<Renderer>().material;
+        renderer = GetComponent<Renderer>();
 
         // Grab objects collider
         objectCollider = GetComponent<Collider>();
 
         // Register this material to the ShiftManager
-        ShiftManager.Register(material);
+        ShiftManager.Register(renderer.material);
 
         // Update material
-        material.SetInt("_ObjectVisibileInCurrent", visibleInPresent ? 1 : 0);
-        material.SetInt("_ObjectVisibileInPast", visibleInPast ? 1 : 0);
+        renderer.material.SetInt("_ObjectVisibileInCurrent", visibleInPresent ? 1 : 0);
+        renderer.material.SetInt("_ObjectVisibileInPast", visibleInPast ? 1 : 0);
     }
 
     private void FixedUpdate()
@@ -42,7 +42,20 @@ public class ShiftObjectSpawner : MonoBehaviour
         }
 
         objectCollider.enabled = isInsideAnyController ? visibleInPast : visibleInPresent;
-        material.renderQueue = isInsideAnyController ? (visibleInPast ? 3000 : 3100) : (visibleInPresent ? 3000 : 3100);
+        if (isInsideAnyController)
+        {
+            if (visibleInPast)
+                FadeObjects.RemoveTransarentMaterial(renderer);
+            else
+                FadeObjects.AddTransarentMaterial(renderer);
+        }
+        else
+        {
+            if (visibleInPresent)
+                FadeObjects.RemoveTransarentMaterial(renderer);
+            else
+                FadeObjects.AddTransarentMaterial(renderer);
+        }
     }
 
     bool IsColliderFullyInsideSphere(Collider _collider, Vector3 _shiftCenter, float _shiftRadius)
