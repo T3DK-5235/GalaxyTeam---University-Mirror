@@ -25,9 +25,11 @@ public class ProxyController : MonoBehaviour
     void FixedUpdate()
     {
         if (isFollowingPlayer)
-        {
+        {   
+            Debug.Log("Now Following Player : " + gameObject.name);
             // Debug.Log("follower ID: " + attachedObjectID + " and the step (speed): " + step);
-            transform.position = Vector3.MoveTowards(transform.position, (player.transform.position - (player.transform.forward * (attachedObjectID * 1.25f))), step);  
+            transform.position = Vector3.MoveTowards(transform.position, (player.transform.position - (player.transform.forward * (attachedObjectID * 1.05f))), step);
+            transform.up = player.transform.up;
         }
         
     }
@@ -38,6 +40,7 @@ public class ProxyController : MonoBehaviour
         // - (target.transform.forward * 1f)
         this.tag = "AttachedObject";
         this.gameObject.transform.Translate(target.transform.position.normalized);
+        //gameObject.GetComponent<Collider>().enabled = false;
 
         // Disables gravity when following the player
         this.gameObject.GetComponent<GravityBody>().ToggleGravityActiveState();

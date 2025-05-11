@@ -32,7 +32,7 @@ public class AutoSpawner : MonoBehaviour, I_Spawner, I_Activatable
     {
         // If an object doesn't already exist, create one
         if (spawnedObject == null)
-        {
+        {        
             GameObject proxyCube = Instantiate(objToSpawn, objSpawnLocation.position, Quaternion.identity);
             proxyCube.GetComponent<ProxyController>().UpdateFollowReference(followReference);
             spawnedObject = proxyCube;
@@ -46,6 +46,7 @@ public class AutoSpawner : MonoBehaviour, I_Spawner, I_Activatable
 
     public void DestroySpawnedObject()
     {
+        Debug.Log("test");
         Destroy(spawnedObject);
         spawnedObject = null;
     }
