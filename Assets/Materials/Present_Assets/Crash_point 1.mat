@@ -88,13 +88,14 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _HideOutline: 0
     - _Metallic: 0
     - _Mode: 0
     - _NormalScale: 1
     - _ObjectVisibileInCurrent: 1
     - _ObjectVisibileInPast: 1
     - _OcclusionStrength: 1
-    - _OutlineWidth: 0.05
+    - _OutlineWidth: 0.03
     - _Parallax: 0.02
     - _RimAmount: 0
     - _ShiftEdgeGlowIntensity: 5
