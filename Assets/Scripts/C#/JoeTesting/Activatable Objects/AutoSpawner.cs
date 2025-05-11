@@ -47,8 +47,10 @@ public class AutoSpawner : MonoBehaviour, I_Spawner, I_Activatable
     public void DestroySpawnedObject()
     {
         Debug.Log("test");
-        Destroy(spawnedObject);
+        followReference.GetComponent<PlayerController>().DestroyListItem(spawnedObject);
+        //Destroy(spawnedObject);
         spawnedObject = null;
+
     }
 
     public void Activate()

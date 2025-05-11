@@ -205,6 +205,18 @@ public class PlayerController : MonoBehaviour
             attachedObjects.RemoveAt(attachedObjects.Count - 1);
         }
     }
+
+    public void DestroyListItem(GameObject listItem)
+    {
+        for (int i = 0; i < attachedObjects.Count; i++)
+        {
+            if (attachedObjects[i] == listItem)
+            {
+                attachedObjects.Remove(listItem);
+                Destroy(listItem);
+            }
+        }
+    }
 }
 
 

@@ -21,8 +21,27 @@ public class GravityBody : MonoBehaviour
             {
                 return Vector3.zero;
             }
-            gravityAreas.Sort((area1, area2) => area1.Priority.CompareTo(area2.Priority));
+            //gravityAreas.Sort((area1, area2) => area1.Priority.CompareTo(area2.Priority));
+            gravityAreas.Sort((area1, area2) => area2.GetPriority().CompareTo(area1.GetPriority()));
+
+            Debug.Log("current gravity areas: " + gravityAreas.Count);
+            for (int i = 0; i < gravityAreas.Count; i++)
+            {
+                Debug.Log("Got here with collider that is : " + gravityAreas[i].gameObject.active.ToString());
+                Debug.DrawLine(gravityAreas[i].transform.position, followObject.transform.position, Color.blue);
+
+
+                if (gravityAreas[i].gameObject.active == true)
+                {
+                    Debug.Log("Got here too");
+                    return gravityAreas[i].GetGravityDirection(this).normalized;
+                }
+
+            }
+            
+            Debug.Log("Gravity Area is inactive");
             return gravityAreas.Last().GetGravityDirection(this).normalized;
+            
         }
     }
 
@@ -63,7 +82,13 @@ public class GravityBody : MonoBehaviour
 
     public void AddGravityArea(GravityArea gravityArea)
     {
-        gravityAreas.Add(gravityArea);
+        bool alreadyExists = false;
+        foreach(GravityArea area in gravityAreas)
+        {
+            if (area == gravityArea) { alreadyExists = true; }
+        }
+
+        if (alreadyExists == false) { gravityAreas.Add(gravityArea); }
     }
 
     public void RemoveGravityArea(GravityArea gravityArea)

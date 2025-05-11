@@ -6,7 +6,7 @@ using UnityEngine;
 public abstract class GravityArea : MonoBehaviour
 {
     [SerializeField] private int priority;
-    public int Priority => priority;
+    //public int Priority => priority;
     
     void Start()
     {
@@ -30,4 +30,7 @@ public abstract class GravityArea : MonoBehaviour
             gravityBody.RemoveGravityArea(this);
         }
     }
+
+    public void SetPriority(int newPriority) { priority = newPriority; }
+    public int GetPriority() { return priority; }
 }

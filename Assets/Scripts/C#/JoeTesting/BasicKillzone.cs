@@ -6,6 +6,7 @@ public class BasicKillzone : MonoBehaviour
 {
     //Typically killzones will be used to destroy objects from specific spawners
     [SerializeField] List<GameObject> relevantSpawners;
+
     void OnTriggerEnter(Collider collider)
     {
         Debug.Log("Found thing");
