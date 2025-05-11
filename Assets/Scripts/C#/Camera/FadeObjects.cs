@@ -52,7 +52,7 @@ public class FadeObjects : MonoBehaviour
             if (!currentFadedMats.Contains(mat))
                 currentFadedMats.Add(mat);
 
-            mat.SetFloat("_CustomAlphaValue", 0.7f);
+            mat.SetFloat("_CustomAlphaValue", 0.4f);
             mat.SetInt("_HideOutline", 1);
             mat.renderQueue = TRANSPARENT_BASE_QUEUE + i;
         }
