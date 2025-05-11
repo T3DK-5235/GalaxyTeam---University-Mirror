@@ -89,6 +89,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
+    - _HideOutline: 0
     - _Metallic: 0
     - _Mode: 3
     - _NormalScale: 1
