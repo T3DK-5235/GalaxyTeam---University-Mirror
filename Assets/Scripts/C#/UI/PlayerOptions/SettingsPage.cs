@@ -11,14 +11,24 @@ public class SettingsPage : MonoBehaviour
     [SerializeField] private GameObject settingsCanvas;
     [SerializeField] private GameObject resolutionCanvas;
 
+// player and follow target
     private Transform playerTransform;
+    private GameObject player;
+    private Rigidbody rb;
+    private GameObject followTarget;
+    private CameraController cameraController; 
+    private PlayerController playerController;
 
     // Main settings page
 
     private void Start()
     {
-        GameObject player = GameObject.FindWithTag("Player");
+        player = GameObject.FindWithTag("Player");
+        playerController = player.GetComponent<PlayerController>();
         playerTransform = player.transform;
+
+        followTarget = GameObject.Find("Follow Target");
+        cameraController = followTarget.GetComponent<CameraController>();
     }
     public void ResolutionOptions()
     {
@@ -40,7 +50,7 @@ public class SettingsPage : MonoBehaviour
             Vector3 newPosition = new Vector3(saveData.posX, saveData.posY, saveData.posZ);
             Quaternion newRotation = new Quaternion(saveData.rotX, saveData.rotY, saveData.rotZ, saveData.rotW);
 
-            Rigidbody rb = playerTransform.GetComponent<Rigidbody>();
+            rb = player.GetComponent<Rigidbody>();
 
             rb.isKinematic = true; 
     
@@ -48,6 +58,8 @@ public class SettingsPage : MonoBehaviour
             playerTransform.rotation = newRotation; 
 
             rb.isKinematic = false; // Re-enable physics
+            cameraController.enabled = true;
+            playerController.enabled = true; 
         }
 
         settingsCanvas.SetActive(false);
@@ -56,7 +68,7 @@ public class SettingsPage : MonoBehaviour
     public void MainMenu()
     {
         UIclick.Play();
-        SceneManager.LoadScene("MainMenu"); 
+        SceneManager.LoadScene("MainMenu_InsideShip"); 
     }
 
     public void BackButton()

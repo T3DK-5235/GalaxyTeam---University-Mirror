@@ -18,6 +18,9 @@ public class MainMenuBehaviour : MonoBehaviour
     private VideoPlayer dialogue1Video;
     [SerializeField] private GameObject dialogue1Obj;
 
+    [SerializeField] private AudioSource backgroundMusic; 
+    [SerializeField] private AudioSource mainMenuMusic; 
+
     private GameObject player;
     private PlayerController playerController; // player controller script
 
@@ -51,6 +54,7 @@ public class MainMenuBehaviour : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space) && !hasSpacePressed)
         {
+            mainMenuMusic.Stop();
             hasSpacePressed = true;
             UIclick.Play();
             SpawnPlayer();
@@ -60,6 +64,7 @@ public class MainMenuBehaviour : MonoBehaviour
         {
             introVideoObj.SetActive(false);
             dialogue1Video.Play();
+            backgroundMusic.Play();
         }
 
         if (!dialogue1Video.isPlaying && dialogue1Video.frame > 0)

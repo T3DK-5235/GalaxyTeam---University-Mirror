@@ -9,6 +9,8 @@ public class OpenOptions : MonoBehaviour
     private GameObject player;
     private GameObject followTarget;
     private CameraController cameraController;
+    private PlayerController playerController;
+    
 
     void Start()
     {
@@ -16,6 +18,7 @@ public class OpenOptions : MonoBehaviour
         followTarget = GameObject.Find("Follow Target");
 
         cameraController = followTarget.GetComponent<CameraController>();
+        playerController = player.GetComponent<PlayerController>();
     }
     void Update()
     { 
@@ -24,8 +27,8 @@ public class OpenOptions : MonoBehaviour
             bool isActive = optionsCanvas.activeSelf;
             optionsCanvas.SetActive(!isActive);
 
-            if (isActive) { player.SetActive(true); cameraController.enabled = true; }
-            if (!isActive) { player.SetActive(false); cameraController.enabled = false; }
+            if (isActive) { playerController.enabled = true; cameraController.enabled = true; }
+            if (!isActive) { playerController.enabled = false; cameraController.enabled = false; }
         }
     }
 }
