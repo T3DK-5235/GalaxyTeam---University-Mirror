@@ -21,13 +21,13 @@ public class FadeObjects : MonoBehaviour
     void FixedUpdate()
     {
         Vector3 camPos = cam.transform.position;
-        Vector3 toPlayer = player.position - camPos;
+        Vector3 toPlayer = camPos - player.position;
         float dist = toPlayer.magnitude;
 
-        var hitEntries = Physics.RaycastAll(camPos, toPlayer.normalized, dist)
+        var hitEntries = Physics.RaycastAll(player.position, toPlayer.normalized, dist)
             .Select(h => {
                 Renderer r = h.collider.GetComponent<Renderer>();
-                return new { rend = r, dist = h.distance };
+                return new { rend = r, dist = dist - h.distance };
             })
             .Where(x => x.rend != null)
             .ToList();
@@ -53,6 +53,7 @@ public class FadeObjects : MonoBehaviour
                 currentFadedMats.Add(mat);
 
             mat.SetFloat("_CustomAlphaValue", 0.7f);
+            mat.SetInt("_HideOutline", 1);
             mat.renderQueue = TRANSPARENT_BASE_QUEUE + i;
         }
 
@@ -63,6 +64,7 @@ public class FadeObjects : MonoBehaviour
         foreach (Material mat in toRestore)
         {
             mat.SetFloat("_CustomAlphaValue", 1.0f);
+            mat.SetInt("_HideOutline", 0);
             mat.renderQueue = OPAQUE_QUEUE;
             currentFadedMats.Remove(mat);
         }
@@ -78,7 +80,9 @@ public class FadeObjects : MonoBehaviour
     {
         if (renderer != null && fadedRenderers.Contains(renderer))
         {
+            renderer.material.SetFloat("_CustomAlphaValue", 1.0f);
             renderer.material.renderQueue = OPAQUE_QUEUE;
+            renderer.material.SetInt("_HideOutline", 0);
             fadedRenderers.Remove(renderer);
         }
 

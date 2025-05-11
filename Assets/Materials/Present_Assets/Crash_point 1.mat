@@ -18,7 +18,7 @@ Material:
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
@@ -83,6 +83,7 @@ Material:
     - _CustomAlphaValue: 1
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
+    - _DiscardOutline: 0
     - _DstBlend: 0
     - _GlossMapScale: 1
     - _Glossiness: 0.5
@@ -98,7 +99,7 @@ Material:
     - _RimAmount: 0
     - _ShiftEdgeGlowIntensity: 5
     - _ShiftEdgeWidth: 0.07
-    - _ShiftPointCount: 2
+    - _ShiftPointCount: 3
     - _ShiftRadius: 0
     - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0
