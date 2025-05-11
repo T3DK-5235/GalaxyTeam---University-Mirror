@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpForce;
     [SerializeField] int numOfJumps;
     private bool isJumping;
+    [SerializeField] private AudioSource jumpSound;
 
     // --== Pickup Variables ==--
     private InputAction pickupAction;
@@ -112,6 +113,7 @@ public class PlayerController : MonoBehaviour
         rb.velocity = new Vector3(-gravityBody.GravityDirection.x, 0, -gravityBody.GravityDirection.z);
         rb.AddForce(-gravityBody.GravityDirection * jumpForce, ForceMode.Impulse);
         playerAnimtor.SetBool("Jump", true);
+        jumpSound.Play();
 
         if (playerAnimtor.GetBool("Jump") && numOfJumps == 0)
         {
