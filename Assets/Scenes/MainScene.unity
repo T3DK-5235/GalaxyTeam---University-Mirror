@@ -10593,130 +10593,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CameraTransform: {fileID: 2731198304186432671}
---- !u!1 &297888680
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 297888681}
-  - component: {fileID: 297888683}
-  - component: {fileID: 297888682}
-  - component: {fileID: 297888685}
-  - component: {fileID: 297888684}
-  m_Layer: 0
-  m_Name: SpikePlatform_HAZARD26
-  m_TagString: Respawn
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &297888681
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 297888680}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.088229015, y: 0.012410581, z: -0.041907266}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 527618014}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &297888682
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 297888680}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 0b733b02a2e069e4abc7f8a1de837a36, type: 2}
-  - {fileID: -8668040885160614049, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &297888683
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 297888680}
-  m_Mesh: {fileID: 1614163671894343513, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
---- !u!114 &297888684
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 297888680}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 0
---- !u!64 &297888685
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 297888680}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 1614163671894343513, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
 --- !u!1 &310696862
 GameObject:
   m_ObjectHideFlags: 0
@@ -10729,7 +10605,7 @@ GameObject:
   - component: {fileID: 310696866}
   - component: {fileID: 310696865}
   - component: {fileID: 310696864}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Outer_Spike_Planet
   m_TagString: WoodGround
   m_Icon: {fileID: 0}
@@ -24246,7 +24122,6 @@ Transform:
   - {fileID: 1520314329}
   - {fileID: 694570556}
   - {fileID: 1944997913}
-  - {fileID: 297888681}
   - {fileID: 1648144872}
   - {fileID: 1223669738}
   - {fileID: 1025495345}
@@ -26199,7 +26074,7 @@ GameObject:
   - component: {fileID: 660697192}
   - component: {fileID: 660697191}
   - component: {fileID: 660697190}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Outer_Spikes
   m_TagString: WoodGround
   m_Icon: {fileID: 0}
@@ -26237,7 +26112,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -26306,13 +26181,13 @@ GameObject:
   m_Component:
   - component: {fileID: 668709146}
   - component: {fileID: 668709147}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gurdurs1
-  m_TagString: Untagged
+  m_TagString: WoodGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &668709146
 Transform:
   m_ObjectHideFlags: 0
@@ -26321,21 +26196,19 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 668709145}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.033022232, y: -0.1346298, z: 0.00364254}
+  m_LocalRotation: {x: -0, y: -0.9998963, z: -0, w: 0.014406433}
+  m_LocalPosition: {x: -0.0431, y: -0.13462983, z: -0.0214}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 936845437}
   - {fileID: 891546910}
+  - {fileID: 1378993794}
+  - {fileID: 1725804403}
   - {fileID: 1055466738}
-  - {fileID: 902085381}
   - {fileID: 1771928953}
   - {fileID: 1815932847}
-  - {fileID: 1725804403}
-  - {fileID: 1378993794}
   m_Father: {fileID: 2061396813}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -178.349, z: 0}
 --- !u!64 &668709147
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -32298,9 +32171,6 @@ GameObject:
   - component: {fileID: 730380097}
   - component: {fileID: 730380096}
   - component: {fileID: 730380095}
-  - component: {fileID: 730380094}
-  - component: {fileID: 730380093}
-  - component: {fileID: 730380099}
   m_Layer: 0
   m_Name: SpikePlatform_RETRACTED21
   m_TagString: Untagged
@@ -32323,37 +32193,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1140974010}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &730380093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 730380091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e9285fe8edfcc64eb8b91aa05f5f13f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  extensionLength: 1
-  extensionSpeed: 5
-  extensionObj: {fileID: 1794516725}
-  extensionDir: 0
-  isTemp: 0
---- !u!114 &730380094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 730380091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09e3554b05baf244890f5f274f663d52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  linkedObj: {fileID: 730380091}
-  buttonObj: {fileID: 730380091}
 --- !u!64 &730380095
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -32444,19 +32283,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 730380091}
   m_Mesh: {fileID: 3408756928922198787, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
---- !u!114 &730380099
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 730380091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29b38235b63dba04b8a6118fec45c4db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  spikeSound: {fileID: 1568444014}
 --- !u!1 &733339084
 GameObject:
   m_ObjectHideFlags: 0
@@ -50205,9 +50031,9 @@ GameObject:
   - component: {fileID: 891546912}
   - component: {fileID: 891546911}
   - component: {fileID: 891546913}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gurdur2
-  m_TagString: Untagged
+  m_TagString: WoodGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -50408,114 +50234,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 901142571}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &902085380
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 902085381}
-  - component: {fileID: 902085383}
-  - component: {fileID: 902085382}
-  - component: {fileID: 902085384}
-  m_Layer: 0
-  m_Name: Gurdur4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &902085381
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 902085380}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0029811955, y: -0.096440196, z: 0.09673191}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 668709146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &902085382
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 902085380}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: f7158d8e741f19944b0ee7aab17823ac, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &902085383
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 902085380}
-  m_Mesh: {fileID: -988402902198291211, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
---- !u!64 &902085384
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 902085380}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 1
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -988402902198291211, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
 --- !u!1 &914929244
 GameObject:
   m_ObjectHideFlags: 0
@@ -55845,114 +55563,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spikeSound: {fileID: 1568444014}
---- !u!1 &936845436
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 936845437}
-  - component: {fileID: 936845439}
-  - component: {fileID: 936845438}
-  - component: {fileID: 936845440}
-  m_Layer: 0
-  m_Name: Gurdur1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &936845437
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 936845436}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.1903184, y: -0.07092895, z: 0.0069778156}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 668709146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &936845438
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 936845436}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: f7158d8e741f19944b0ee7aab17823ac, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &936845439
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 936845436}
-  m_Mesh: {fileID: -1883766964371899947, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
---- !u!64 &936845440
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 936845436}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 1
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1883766964371899947, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
 --- !u!4 &955486310 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6054190804731836466, guid: f300fb7bb45a8004d88dc2be9fe6189b,
@@ -57412,9 +57022,9 @@ GameObject:
   - component: {fileID: 1055466740}
   - component: {fileID: 1055466739}
   - component: {fileID: 1055466741}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gurdur3
-  m_TagString: Untagged
+  m_TagString: WoodGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57804,7 +57414,7 @@ GameObject:
   - component: {fileID: 1071032228}
   - component: {fileID: 1071032227}
   - component: {fileID: 1071032226}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Inner_Spike_Planet_Blocker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63947,7 +63557,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1140974010
 Transform:
   m_ObjectHideFlags: 0
@@ -63971,6 +63581,7 @@ Transform:
   - {fileID: 716479350}
   - {fileID: 2037476737}
   - {fileID: 699802210}
+  - {fileID: 730380092}
   - {fileID: 354759730}
   - {fileID: 135157156}
   - {fileID: 217816479}
@@ -64002,7 +63613,6 @@ Transform:
   - {fileID: 2075017933}
   - {fileID: 2080008414}
   - {fileID: 214625251}
-  - {fileID: 730380092}
   - {fileID: 642257476}
   - {fileID: 211943548}
   - {fileID: 2124724746}
@@ -77027,9 +76637,9 @@ GameObject:
   - component: {fileID: 1378993796}
   - component: {fileID: 1378993795}
   - component: {fileID: 1378993797}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gurdur8
-  m_TagString: Untagged
+  m_TagString: WoodGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -95333,9 +94943,9 @@ GameObject:
   - component: {fileID: 1725804405}
   - component: {fileID: 1725804404}
   - component: {fileID: 1725804406}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gurdur7
-  m_TagString: Untagged
+  m_TagString: WoodGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -96436,9 +96046,9 @@ GameObject:
   - component: {fileID: 1771928955}
   - component: {fileID: 1771928954}
   - component: {fileID: 1771928956}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gurdur5
-  m_TagString: Untagged
+  m_TagString: WoodGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -96451,13 +96061,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1771928952}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0065614316, y: -0.03134819, z: 0.097440146}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0.054349877, y: -0.01008404, z: 0.05007413, w: 0.9972147}
+  m_LocalPosition: {x: 0.0318, y: -0.0132, z: 0.1056}
+  m_LocalScale: {x: 1.0007659, y: 0.806744, z: 0.806744}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 668709146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 6.281, y: -0.846, z: 5.703}
 --- !u!23 &1771928954
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -107547,9 +107157,9 @@ GameObject:
   - component: {fileID: 1815932849}
   - component: {fileID: 1815932848}
   - component: {fileID: 1815932850}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Gurdur6
-  m_TagString: Untagged
+  m_TagString: WoodGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107563,7 +107173,7 @@ Transform:
   m_GameObject: {fileID: 1815932846}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.15661737, y: 0.07931959, z: -0.041618213}
+  m_LocalPosition: {x: 0.1388, y: 0.07931959, z: -0.0416}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -129930,7 +129540,7 @@ Transform:
   m_GameObject: {fileID: 2061396812}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.6, y: 0, z: 144.9}
+  m_LocalPosition: {x: 37.47, y: 0, z: 38}
   m_LocalScale: {x: 43, y: 43, z: 43}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -131481,9 +131091,9 @@ GameObject:
   - component: {fileID: 2130668398}
   - component: {fileID: 2130668397}
   - component: {fileID: 2130668396}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Inner_Spike_Planet
-  m_TagString: Untagged
+  m_TagString: StoneGround
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
