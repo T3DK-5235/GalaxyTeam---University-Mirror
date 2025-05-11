@@ -13,7 +13,7 @@
 
         // Camera see through
         [HideInInspector] _CustomAlphaValue ("Custom Alpha Value", Float) = 1
-        [HideInInspector] _DiscardOutline("Discard Outline", int) = 0
+        [HideInInspector] _HideOutline ("Hide Outline", int) = 0
 
         // Time shift properties
         [HideInInspector] _ShiftPointCount ("Shift Point Count", Int) = 0
@@ -262,27 +262,12 @@
             struct v2f
             {
                 float4 pos : SV_POSITION;
-                float3 worldPos : TEXCOORD1;
             };
 
             float _OutlineWidth;
             float4 _OutlineColor;
 
-            // Shift variables
-            int _ShiftPointCount;
-            float4 _ShiftPoints[MAX_SHIFT_POINTS];
-            float _ShiftEdgeWidth;
-
-            // Object state / spawning
-            float _ObjectVisibileInCurrent;
-            float _ObjectVisibileInPast;
-
-            int _DiscardOutline;
-
-            bool determineAlpha(bool _withinRadius)
-            {
-                return _withinRadius ? (_ObjectVisibileInPast ? true : false) : (_ObjectVisibileInCurrent ? true : false);
-            }
+            int _HideOutline;
 
             v2f vert (appdata v)
 			{
@@ -296,40 +281,16 @@
                 );
 
 				float3 posOffset = (norm * _OutlineWidth) / worldScale;
-				o.pos = UnityObjectToClipPos(v.vertex + float4(posOffset, 0)); 
+                if (_HideOutline == 1)
+                    o.pos = float4(0,0,0,0);
+                else
+				    o.pos = UnityObjectToClipPos(v.vertex + float4(posOffset, 0));
 
-                o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
 				return o;
 			}
 
 			float4 frag (v2f i) : SV_Target
 			{
-                if(_DiscardOutline == 1)
-                    discard;
-
-                 /* --- MULTI-SHIFT CALCULATIONS --- */
-                float sdf = 1e6;                                
-                for (int j = 0; j < _ShiftPointCount; j++)
-                {
-                    float3 center = _ShiftPoints[j].xyz;
-                    float rad = _ShiftPoints[j].w;
-                    float d = distance(i.worldPos, center) - rad;
-                    sdf = min(sdf, d);                          
-                }
-                bool withinAny = sdf < 0;                       
-
-                float ring =                                       
-                    smoothstep(-_ShiftEdgeWidth, 0, sdf) -        
-                    smoothstep(0, _ShiftEdgeWidth, sdf);          
-                ring = saturate(ring);
-
-                bool visible = determineAlpha(withinAny);
-
-                if (!visible)
-                    discard;
-                if (ring > 0.1)
-                    return _OutlineColor;
-
                 return _OutlineColor;
 			}
 

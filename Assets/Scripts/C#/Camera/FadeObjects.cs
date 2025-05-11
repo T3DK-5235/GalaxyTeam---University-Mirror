@@ -53,7 +53,7 @@ public class FadeObjects : MonoBehaviour
                 currentFadedMats.Add(mat);
 
             mat.SetFloat("_CustomAlphaValue", 0.7f);
-            mat.SetInt("_DiscardOutline", 1);
+            mat.SetInt("_HideOutline", 1);
             mat.renderQueue = TRANSPARENT_BASE_QUEUE + i;
         }
 
@@ -64,7 +64,7 @@ public class FadeObjects : MonoBehaviour
         foreach (Material mat in toRestore)
         {
             mat.SetFloat("_CustomAlphaValue", 1.0f);
-            mat.SetInt("_DiscardOutline", 0);
+            mat.SetInt("_HideOutline", 0);
             mat.renderQueue = OPAQUE_QUEUE;
             currentFadedMats.Remove(mat);
         }
@@ -80,8 +80,9 @@ public class FadeObjects : MonoBehaviour
     {
         if (renderer != null && fadedRenderers.Contains(renderer))
         {
+            renderer.material.SetFloat("_CustomAlphaValue", 1.0f);
             renderer.material.renderQueue = OPAQUE_QUEUE;
-            renderer.material.SetInt("_DiscardOutline", 0);
+            renderer.material.SetInt("_HideOutline", 0);
             fadedRenderers.Remove(renderer);
         }
 
