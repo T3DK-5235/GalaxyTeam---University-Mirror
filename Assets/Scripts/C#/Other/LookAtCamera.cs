@@ -3,16 +3,15 @@ using UnityEngine;
 public class LookAtCamera : MonoBehaviour
 {
     private Transform transform;
-    private Transform cameraTransform;
+    [SerializeField] private Transform CameraTransform;
 
     private void Awake()
     {
         transform = GetComponent<Transform>();
-        cameraTransform = Camera.main.transform;
     }
 
     private void Update()
     {
-        transform.LookAt(cameraTransform.position);
+        transform.LookAt(CameraTransform.position);
     }
 }

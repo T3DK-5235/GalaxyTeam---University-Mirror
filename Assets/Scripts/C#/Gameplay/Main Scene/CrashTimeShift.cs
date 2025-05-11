@@ -11,7 +11,7 @@ public class CrashTimeShift : MonoBehaviour
 
     void Start()
     {
-        timeShiftController.active = true;
+        TimeShifter.GetComponent<TimeShiftController>().active = true;
     }
     
 }
