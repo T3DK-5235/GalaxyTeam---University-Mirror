@@ -13,6 +13,7 @@
 
         // Camera see through
         [HideInInspector] _CustomAlphaValue ("Custom Alpha Value", Float) = 1
+        [HideInInspector] _DiscardOutline("Discard Outline", int) = 0
 
         // Time shift properties
         [HideInInspector] _ShiftPointCount ("Shift Point Count", Int) = 0
@@ -276,6 +277,8 @@
             float _ObjectVisibileInCurrent;
             float _ObjectVisibileInPast;
 
+            int _DiscardOutline;
+
             bool determineAlpha(bool _withinRadius)
             {
                 return _withinRadius ? (_ObjectVisibileInPast ? true : false) : (_ObjectVisibileInCurrent ? true : false);
@@ -301,6 +304,9 @@
 
 			float4 frag (v2f i) : SV_Target
 			{
+                if(_DiscardOutline == 1)
+                    discard;
+
                  /* --- MULTI-SHIFT CALCULATIONS --- */
                 float sdf = 1e6;                                
                 for (int j = 0; j < _ShiftPointCount; j++)
