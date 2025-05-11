@@ -59,6 +59,7 @@ public class AutoSpawner : MonoBehaviour, I_Spawner, I_Activatable
         // If the spawner needs activation, and the activated method is called, then start the spawning.
         if (buttonPrompted == true) 
         { 
+            Debug.Log("Start Spawning");
             InvokeRepeating("RespawnUpdate", 0.0f, respawnRate); 
             // This is used to prevent multiple activations of the spawner
             buttonPrompted = false; 
