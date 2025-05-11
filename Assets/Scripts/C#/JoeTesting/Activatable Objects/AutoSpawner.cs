@@ -24,6 +24,7 @@ public class AutoSpawner : MonoBehaviour, I_Spawner, I_Activatable
 
     public void Awake()
     {
+        followReference = GameObject.FindGameObjectsWithTag("Player")[0];
         // If a button activation is not needed then immediately start
         if (buttonPrompted == false) { InvokeRepeating("RespawnUpdate", 0.0f, respawnRate); }
     }

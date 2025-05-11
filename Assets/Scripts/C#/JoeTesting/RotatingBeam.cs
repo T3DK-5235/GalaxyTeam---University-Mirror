@@ -26,6 +26,9 @@ public class RotatingBeam : MonoBehaviour
 
     public void Awake()
     {
+        GameObject camera = GameObject.FindGameObjectsWithTag("MainCamera")[0];
+        cameraFollowTarget = camera.transform.parent.gameObject;
+
         objectsToRotate = new List<GameObject>();
         //if (hasStutter) { InvokeRepeating("StutterRotate", 0.0f, stutterInterval); }
     }

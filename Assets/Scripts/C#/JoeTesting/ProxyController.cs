@@ -17,6 +17,7 @@ public class ProxyController : MonoBehaviour
     void Start()
     {
         isFollowingPlayer = false;
+        player = GameObject.FindGameObjectsWithTag("Player")[0];
         // 10f is the speed for testing
         //TODO create a const for speed?
         step = 100.0f * Time.deltaTime;

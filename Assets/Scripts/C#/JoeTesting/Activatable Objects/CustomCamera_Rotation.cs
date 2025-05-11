@@ -21,27 +21,31 @@ public class CustomCamera_Rotation : MonoBehaviour
 
     [SerializeField] private GameObject cameraFollowTarget;
     [SerializeField] private GameObject player;
+    private bool extendedCamera;
     private GameObject camera;
     
     void Start()
     {
-        camera = cameraFollowTarget.transform.GetChild(0).gameObject;    
+        player = GameObject.FindGameObjectsWithTag("Player")[0];
+        camera = GameObject.FindGameObjectsWithTag("MainCamera")[0];
+        cameraFollowTarget = camera.transform.parent.gameObject;
+        extendedCamera = false;
     }
 
     // Adjust camera so parkour is easier
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player")
-        {
-            cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(-additionalCameraOffset);
-            cameraFollowTarget.GetComponent<CameraController>().TogglePlayerLockedCamera(false);
+        // if (other.gameObject.tag == "Player")
+        // {
+        //     cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(-additionalCameraOffset);
+        //     cameraFollowTarget.GetComponent<CameraController>().TogglePlayerLockedCamera(false);
 
-            // if (currentLockState == LockState.SIDE_ON) 
-            // { 
-            //     UpdateSideOn();
-            // }
+        //     // if (currentLockState == LockState.SIDE_ON) 
+        //     // { 
+        //     //     UpdateSideOn();
+        //     // }
 
-        }
+        // }
     }
 
     private void OnTriggerExit(Collider other)
@@ -50,7 +54,9 @@ public class CustomCamera_Rotation : MonoBehaviour
         {
             cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(additionalCameraOffset);
             cameraFollowTarget.GetComponent<CameraController>().TogglePlayerLockedCamera(true);
+            extendedCamera = false;
         }
+        
     }
 
     private void OnTriggerStay(Collider other)
@@ -66,6 +72,18 @@ public class CustomCamera_Rotation : MonoBehaviour
                     UpdateSideOn();
                     break;
             }
+        }
+
+        if (other.gameObject.tag == "Player" && extendedCamera == false)
+        {
+            cameraFollowTarget.GetComponent<CameraController>().AdjustOffset(-additionalCameraOffset);
+            cameraFollowTarget.GetComponent<CameraController>().TogglePlayerLockedCamera(false);
+            extendedCamera = true;
+            // if (currentLockState == LockState.SIDE_ON) 
+            // { 
+            //     UpdateSideOn();
+            // }
+
         }
     }
 
