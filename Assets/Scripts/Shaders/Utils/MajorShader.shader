@@ -1,4 +1,4 @@
-Shader "Custom/MajorShader"
+﻿Shader "Custom/MajorShader"
 {
     Properties
     {
@@ -7,6 +7,8 @@ Shader "Custom/MajorShader"
         _NormalMap ("Normal Map", 2D) = "bump" {}
         _NormalScale ("Normal Scale", Range(0, 2)) = 1
         _TransparencyTex ("Transparency Mask", 2D) = "white" {}
+        _UseOcclusion ("Use AO", Float) = 0
+        _OcclusionMap ("Ambient Occlusion Map", 2D) = "white" {}
         _Color ("Color", Color) = (1,1,1,1)
 
         // Camera see through
@@ -46,7 +48,7 @@ Shader "Custom/MajorShader"
 
         pass
         {
-            Tags { "Queue"="Transparent" "RenderType"="Transparent" "LightMode" = "ForwardBase" }
+            Tags { "Queue"="Transparent" "RenderType"="Transparent" "LightMode"="ForwardBase" }
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
             ColorMask RGBA
@@ -54,6 +56,9 @@ Shader "Custom/MajorShader"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_fwdbase
+            #pragma multi_compile_fwdadd_fullshadows
+            #pragma multi_compile_shadowcaster
             #pragma target 3.0
 
             #include "UnityCG.cginc"
@@ -77,6 +82,7 @@ Shader "Custom/MajorShader"
                 float3 worldNormal : TEXCOORD2;
                 float3 worldTangent : TEXCOORD3;
                 UNITY_FOG_COORDS(4)
+                UNITY_SHADOW_COORDS(5)
             };
 
 
@@ -87,6 +93,8 @@ Shader "Custom/MajorShader"
             sampler2D _PastTex;
             fixed4 _Color;
             sampler2D _TransparencyTex;
+            float _UseOcclusion;
+            sampler2D _OcclusionMap;
 
             sampler2D _NormalMap;
             float _NormalScale;
@@ -126,6 +134,8 @@ Shader "Custom/MajorShader"
             v2f vert (appdata v)
 		    {
 		        v2f o;
+                UNITY_INITIALIZE_OUTPUT(v2f, o);
+
 		        o.pos = UnityObjectToClipPos(v.vertex);
 		        o.uv = TRANSFORM_TEX(v.uv, _CurrentTex);
                 o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
@@ -133,6 +143,7 @@ Shader "Custom/MajorShader"
                 o.worldTangent = UnityObjectToWorldDir(v.tangent.xyz) * v.tangent.w;
 
 		        UNITY_TRANSFER_FOG(o, o.pos);
+                UNITY_TRANSFER_SHADOW(o, o.pos);
 		        return o;
 		    }
 
@@ -217,6 +228,11 @@ Shader "Custom/MajorShader"
                 float rim = (rimDot > _RimAmount && NdotL > 0.1) ? 1 : 0;
                 float3 rimCol = rim * _RimColor.rgb;
 
+                // AO 
+                float aoRaw = tex2D(_OcclusionMap, i.uv).r;
+                float ao = lerp(1.0, aoRaw, _UseOcclusion);
+                diff *= ao;
+
                 // Final output
                 float3 colRGB = (diff + specCol + rimCol + glow) * finalTexCol.rgb;
                 return float4(colRGB, alpha);
@@ -234,6 +250,8 @@ Shader "Custom/MajorShader"
 
             #include "UnityCG.cginc"
 
+            #define MAX_SHIFT_POINTS 8 
+
             struct appdata
             {
                 float4 vertex : POSITION;
@@ -243,10 +261,25 @@ Shader "Custom/MajorShader"
             struct v2f
             {
                 float4 pos : SV_POSITION;
+                float3 worldPos : TEXCOORD1;
             };
 
             float _OutlineWidth;
             float4 _OutlineColor;
+
+            // Shift variables
+            int _ShiftPointCount;
+            float4 _ShiftPoints[MAX_SHIFT_POINTS];
+            float _ShiftEdgeWidth;
+
+            // Object state / spawning
+            float _ObjectVisibileInCurrent;
+            float _ObjectVisibileInPast;
+
+            bool determineAlpha(bool _withinRadius)
+            {
+                return _withinRadius ? (_ObjectVisibileInPast ? true : false) : (_ObjectVisibileInCurrent ? true : false);
+            }
 
             v2f vert (appdata v)
 			{
@@ -261,12 +294,37 @@ Shader "Custom/MajorShader"
 
 				float3 posOffset = (norm * _OutlineWidth) / worldScale;
 				o.pos = UnityObjectToClipPos(v.vertex + float4(posOffset, 0)); 
+
+                o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
 				return o;
 			}
 
 			float4 frag (v2f i) : SV_Target
 			{
-				return _OutlineColor;
+                 /* --- MULTI-SHIFT CALCULATIONS --- */
+                float sdf = 1e6;                                
+                for (int j = 0; j < _ShiftPointCount; j++)
+                {
+                    float3 center = _ShiftPoints[j].xyz;
+                    float rad = _ShiftPoints[j].w;
+                    float d = distance(i.worldPos, center) - rad;
+                    sdf = min(sdf, d);                          
+                }
+                bool withinAny = sdf < 0;                       
+
+                float ring =                                       
+                    smoothstep(-_ShiftEdgeWidth, 0, sdf) -        
+                    smoothstep(0, _ShiftEdgeWidth, sdf);          
+                ring = saturate(ring);
+
+                bool visible = determineAlpha(withinAny);
+
+                if (!visible)
+                    discard;
+                if (ring > 0.1)
+                    return _OutlineColor;
+
+                return _OutlineColor;
 			}
 
 			ENDCG

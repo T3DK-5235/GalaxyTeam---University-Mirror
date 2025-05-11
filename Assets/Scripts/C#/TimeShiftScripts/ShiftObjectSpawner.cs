@@ -29,6 +29,17 @@ public class ShiftObjectSpawner : MonoBehaviour
     {
         if (objectCollider == null) return;
 
+        if (visibleInPast && visibleInPresent)
+        {
+            FadeObjects.RemoveTransarentMaterial(renderer);
+            return;
+        }
+        if (!visibleInPast && !visibleInPresent)
+        {
+            FadeObjects.AddTransarentMaterial(renderer);
+            return;
+        }
+
         bool isInsideAnyController = false;
         foreach (TimeShiftController controller in ShiftManager.ShiftControllers)
         {
@@ -41,21 +52,47 @@ public class ShiftObjectSpawner : MonoBehaviour
             }
         }
 
+        bool isTouchingAnyController = false;
+        foreach (TimeShiftController controller in ShiftManager.ShiftControllers)
+        {
+            if (controller == null) continue;
+
+            if (IsColliderTouchingSphere(objectCollider, controller.centerPoint.position, controller.currentRadius))
+            {
+                isTouchingAnyController = true;
+                break;
+            }
+        }
+
         objectCollider.enabled = isInsideAnyController ? visibleInPast : visibleInPresent;
-        if (isInsideAnyController)
+        if (visibleInPresent && !visibleInPast)
         {
-            if (visibleInPast)
-                FadeObjects.RemoveTransarentMaterial(renderer);
-            else
+            if (isTouchingAnyController)
+            {
                 FadeObjects.AddTransarentMaterial(renderer);
+            }
+            else
+            {
+                FadeObjects.RemoveTransarentMaterial(renderer);
+            }
         }
-        else
+        else if (visibleInPast && !visibleInPresent)
         {
-            if (visibleInPresent)
+            if (isInsideAnyController)
+            {
                 FadeObjects.RemoveTransarentMaterial(renderer);
+            }
             else
+            {
                 FadeObjects.AddTransarentMaterial(renderer);
+            }
         }
+    }
+
+    private bool IsColliderTouchingSphere(Collider col, Vector3 center, float radius)
+    {
+        Vector3 closest = col.ClosestPoint(center);
+        return Vector3.Distance(closest, center) <= radius;
     }
 
     bool IsColliderFullyInsideSphere(Collider _collider, Vector3 _shiftCenter, float _shiftRadius)
