@@ -27,6 +27,9 @@ public class TriggerSlimeInteraction : MonoBehaviour
     [SerializeField] private BoxCollider buttonCollider;
     private SphereCollider slimeCollider;
 
+    // glob
+    [SerializeField] private AudioSource globSound;
+
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
@@ -53,6 +56,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
     {
         if (PlayerNearSlime && Input.GetKeyDown(KeyCode.E)) // if player is near the slime and presses e 
         {
+            globSound.Play();
             slimeCollider.enabled = false;
             InteractUI.SetActive(false);
             TimeShift();

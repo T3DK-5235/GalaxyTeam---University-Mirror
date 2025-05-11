@@ -7,6 +7,8 @@ public class ButtonPress : MonoBehaviour
     [SerializeField] private BoxCollider doorCollider;
     [SerializeField] private GameObject doorEmission;
     [SerializeField] private GameObject doorCamera;
+    [SerializeField] private AudioSource buttonPress;
+    [SerializeField] private AudioSource exitDing;
     private GameObject followTarget; 
     private BoxCollider buttonCollider;
 
@@ -19,6 +21,7 @@ public class ButtonPress : MonoBehaviour
     {
         if (collision.gameObject.tag == "Player")
         {
+            buttonPress.Play();
             doorCollider.enabled = true;
             followTarget.SetActive(false);
             doorCamera.SetActive(true);
@@ -31,6 +34,7 @@ public class ButtonPress : MonoBehaviour
         yield return new WaitForSeconds(1);
 
         doorEmission.SetActive(true);
+        exitDing.Play();
 
         yield return new WaitForSeconds(2);
 

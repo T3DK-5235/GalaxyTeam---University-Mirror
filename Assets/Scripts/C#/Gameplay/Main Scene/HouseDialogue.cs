@@ -18,6 +18,7 @@ public class HouseDialogue : MonoBehaviour
     // game objects 
     [SerializeField] private GameObject collider1;
     [SerializeField] private GameObject collider2; 
+    [SerializeField] private AudioSource glob;
 
     void Awake()
     {
@@ -32,6 +33,7 @@ public class HouseDialogue : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
+            glob.Play();
            DialogueSequence();
         }
     }
