@@ -27,19 +27,19 @@ public class GravityBody : MonoBehaviour
             Debug.Log("current gravity areas: " + gravityAreas.Count);
             for (int i = 0; i < gravityAreas.Count; i++)
             {
-                Debug.Log("Got here with collider that is : " + gravityAreas[i].gameObject.active.ToString());
+                //Debug.Log("Got here with collider that is : " + gravityAreas[i].gameObject.active.ToString());
                 Debug.DrawLine(gravityAreas[i].transform.position, followObject.transform.position, Color.blue);
 
 
                 if (gravityAreas[i].gameObject.active == true)
                 {
-                    Debug.Log("Got here too");
+                    //Debug.Log("Got here too");
                     return gravityAreas[i].GetGravityDirection(this).normalized;
                 }
 
             }
             
-            Debug.Log("Gravity Area is inactive");
+            //Debug.Log("Gravity Area is inactive");
             return gravityAreas.Last().GetGravityDirection(this).normalized;
             
         }
@@ -85,7 +85,7 @@ public class GravityBody : MonoBehaviour
         bool alreadyExists = false;
         foreach(GravityArea area in gravityAreas)
         {
-            if (area == gravityArea) { alreadyExists = true; }
+            if (area.gameObject == gravityArea.gameObject) { alreadyExists = true; }
         }
 
         if (alreadyExists == false) { gravityAreas.Add(gravityArea); }
