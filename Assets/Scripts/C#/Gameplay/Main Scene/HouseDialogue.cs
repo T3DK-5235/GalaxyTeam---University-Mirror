@@ -20,6 +20,10 @@ public class HouseDialogue : MonoBehaviour
     [SerializeField] private GameObject collider2; 
     [SerializeField] private AudioSource glob;
 
+    // time shifter
+    [SerializeField] private GameObject TimeShifter;
+    private TimeShiftController timeShiftController;
+
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
@@ -27,6 +31,7 @@ public class HouseDialogue : MonoBehaviour
 
         playerController = player.GetComponent<PlayerController>();
         dialogue4Video = dialogue4Obj.GetComponent<VideoPlayer>();
+        timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
     }
 
     public void OnTriggerEnter(Collider other)
@@ -57,6 +62,8 @@ public class HouseDialogue : MonoBehaviour
 
             collider1.SetActive(false);
             collider2.SetActive(false);
+
+            timeShiftController.active = true;
         }
     }
 

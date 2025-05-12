@@ -217,6 +217,18 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
+    public bool HasChargedBattery()
+    {
+        foreach (GameObject obj in attachedObjects)
+        {
+            if (obj.name == "charged battery")
+            {
+            return true;
+            }
+        }
+    return false;
+}
 }
 
 

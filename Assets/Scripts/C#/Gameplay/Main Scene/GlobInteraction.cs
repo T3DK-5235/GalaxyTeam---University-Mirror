@@ -6,6 +6,8 @@ public class GlobInteraction : MonoBehaviour
 {
     // UI
     [SerializeField] private GameObject interactUI;
+    [SerializeField] private GameObject pickupUI;
+    bool pickupActive = false;
 
     // time shifter
     [SerializeField] private GameObject TimeShifter;
@@ -15,6 +17,9 @@ public class GlobInteraction : MonoBehaviour
     private SphereCollider sphereCollider;
     [SerializeField] private AudioSource globSound;
     private bool PlayerNearSlime = false;
+
+    // audio
+    [SerializeField] private AudioSource alarmSound;
 
     void Awake()
     {
@@ -42,11 +47,20 @@ public class GlobInteraction : MonoBehaviour
             gameObject.GetComponent<SphereCollider>().enabled = false;
             PlayerNearSlime = false;
         }
+
+        if (pickupActive && Input.GetKeyDown(KeyCode.Keypad2))
+        {
+            pickupUI.SetActive(false);
+            pickupActive = false;
+        }
     }
 
     private void TimeShift()
     {
         timeShiftController.active = true;
+        alarmSound.Play();
+        pickupUI.SetActive(true);
+        pickupActive = true;
     }
 
 }
