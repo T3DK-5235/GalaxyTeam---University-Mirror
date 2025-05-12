@@ -21,6 +21,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private GameObject player;
     private GameObject followTarget;
     private PlayerController playerController; // player controller script
+    private CameraController cameraController;
 
     // other gameplay stuff
     private bool PlayerNearSlime = false;
@@ -68,6 +69,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
         {
             dialogue4Obj.SetActive(false);
             playerController.enabled = true;
+            cameraController.enabled = true;
 
             buttonCollider.enabled = true; // button collider now enabled for player to press
         }
@@ -77,6 +79,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private void TimeShift()
     {
         playerController.enabled = false;
+        cameraController.enabled = false;
         followTarget.SetActive(false);
         OtherCamera.SetActive(true);
 
