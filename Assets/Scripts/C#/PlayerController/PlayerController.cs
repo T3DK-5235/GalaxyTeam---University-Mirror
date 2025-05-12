@@ -19,7 +19,7 @@ public class PlayerController : MonoBehaviour
     // --== Move Variables ==--
     private InputAction moveAction;
     [SerializeField] private float moveSpeed;
-    private Vector3 moveDirection;
+    public Vector3 moveDirection;
     [SerializeField] private float turnSmoothTime;
     [SerializeField] private float turnSpeed;
 
