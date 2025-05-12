@@ -73,7 +73,10 @@ public class FadeObjects : MonoBehaviour
     public static void AddTransarentMaterial(Renderer renderer)
     {
         if (renderer != null && !fadedRenderers.Contains(renderer))
+        {
+            renderer.material.SetInt("_HideOutline", 1);
             fadedRenderers.Add(renderer);
+        }
     }
 
     public static void RemoveTransarentMaterial(Renderer renderer)
