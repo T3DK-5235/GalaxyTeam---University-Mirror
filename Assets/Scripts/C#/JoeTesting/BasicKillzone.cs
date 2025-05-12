@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(Collider))]
 public class BasicKillzone : MonoBehaviour
 {
     //Typically killzones will be used to destroy objects from specific spawners

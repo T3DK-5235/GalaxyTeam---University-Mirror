@@ -73,15 +73,25 @@ public class FadeObjects : MonoBehaviour
     public static void AddTransarentMaterial(Renderer renderer)
     {
         if (renderer != null && !fadedRenderers.Contains(renderer))
+        {
+            renderer.material.SetInt("_HideOutline", 1);
             fadedRenderers.Add(renderer);
+        }
     }
 
     public static void RemoveTransarentMaterial(Renderer renderer)
     {
         if (renderer != null && fadedRenderers.Contains(renderer))
         {
+            if (renderer.gameObject.CompareTag("Glass"))
+            {
+                renderer.material.renderQueue = 3100;
+            }
+            else
+            {
+                renderer.material.renderQueue = OPAQUE_QUEUE;
+            }
             renderer.material.SetFloat("_CustomAlphaValue", 1.0f);
-            renderer.material.renderQueue = OPAQUE_QUEUE;
             renderer.material.SetInt("_HideOutline", 0);
             fadedRenderers.Remove(renderer);
         }

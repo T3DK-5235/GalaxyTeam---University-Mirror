@@ -17,12 +17,15 @@ public class EndCredits : MonoBehaviour
     // player and follow target 
     [SerializeField] private GameObject OtherCamera; // secondary camera 
     private GameObject player;
+    private PlayerController playerController;
+    private bool hasBattery;
     private GameObject followTarget;
 
      void Awake()
     {
         player = GameObject.FindWithTag("Player");
         followTarget = GameObject.Find("Follow Target");
+        playerController = player.GetComponent<PlayerController>();
 
         endVideo = endVideoObj.GetComponent<VideoPlayer>();
     }
@@ -30,10 +33,15 @@ public class EndCredits : MonoBehaviour
     
     public void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.CompareTag("Player"))
+    {
+        hasBattery = playerController.HasChargedBattery();
+
+        if (hasBattery)
         {
-           DialogueSequence();
+            DialogueSequence();
         }
+    }
     }
 
     private void DialogueSequence()
