@@ -222,7 +222,7 @@ public class PlayerController : MonoBehaviour
     {
         foreach (GameObject obj in attachedObjects)
         {
-            if (obj.name == "charged battery(Clone)")
+            if (obj.name == "battery charged(Clone)")
             {
                 return true;
             }

@@ -34,14 +34,14 @@ public class EndCredits : MonoBehaviour
     public void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-    {
-        hasBattery = playerController.HasChargedBattery();
-
-        if (hasBattery)
         {
-            DialogueSequence();
+            hasBattery = playerController.HasChargedBattery();
+
+            if (hasBattery)
+            {
+                DialogueSequence();
+            }
         }
-    }
     }
 
     private void DialogueSequence()
