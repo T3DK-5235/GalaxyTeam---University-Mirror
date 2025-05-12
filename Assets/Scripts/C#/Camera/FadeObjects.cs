@@ -10,7 +10,7 @@ public class FadeObjects : MonoBehaviour
     private List<Material> currentFadedMats = new List<Material>();
     static public List<Renderer> fadedRenderers = new List<Renderer>();
 
-    private const int OPAQUE_QUEUE = 3000;
+    private const int OPAQUE_QUEUE = 2000;
     private const int TRANSPARENT_BASE_QUEUE = 3100;
 
     private void Awake()
