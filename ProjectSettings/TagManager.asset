@@ -14,6 +14,7 @@ TagManager:
   - FoliageParticles
   - PlayerProxy
   - AttachedObject
+  - Glass
   layers:
   - Default
   - TransparentFX

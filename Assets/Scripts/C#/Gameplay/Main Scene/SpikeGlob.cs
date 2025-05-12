@@ -15,8 +15,13 @@ public class SpikeGlob : MonoBehaviour
     // save point
     [SerializeField] private GameObject savePoint;
 
+    // time shifter
+    [SerializeField] private GameObject TimeShifter;
+    private TimeShiftController timeShiftController;
+
     void Awake()
     {
+        timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
         sphereCollider = gameObject.GetComponent<SphereCollider>();
     }
 
@@ -34,6 +39,7 @@ public class SpikeGlob : MonoBehaviour
         if (PlayerNearSlime && Input.GetKeyDown(KeyCode.E)) // if player is near the slime and presses e 
         {
             globSound.Play();
+            timeShiftController.active = true;
             savePoint.SetActive(true);
             sphereCollider.enabled = false;
             spikeUI.SetActive(false);

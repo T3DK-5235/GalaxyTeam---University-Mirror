@@ -1313,7 +1313,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 46118731}
-  - component: {fileID: 46118732}
   m_Layer: 0
   m_Name: flower 2
   m_TagString: Untagged
@@ -1340,20 +1339,6 @@ Transform:
   - {fileID: 1995375893}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 5.009, y: 190.058, z: 45.859}
---- !u!114 &46118732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 46118730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &46257077
 GameObject:
   m_ObjectHideFlags: 0
@@ -1922,7 +1907,7 @@ VideoPlayer:
   m_AspectRatio: 5
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 10
+  m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}
@@ -7762,7 +7747,7 @@ VideoPlayer:
   m_AspectRatio: 5
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 10
+  m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
   m_TargetAudioSources:
   - {fileID: 0}
@@ -9192,7 +9177,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 143968867}
-  - component: {fileID: 143968868}
   m_Layer: 0
   m_Name: flower 2 (4)
   m_TagString: Untagged
@@ -9219,20 +9203,6 @@ Transform:
   - {fileID: 1975597731}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -5.505, y: 167.257, z: 60.184}
---- !u!114 &143968868
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 143968866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &151390188
 GameObject:
   m_ObjectHideFlags: 0
@@ -9483,74 +9453,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 161916034}
   m_Mesh: {fileID: 1267266269340343104, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
---- !u!1 &167970971
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 167970972}
-  - component: {fileID: 167970973}
-  - component: {fileID: 167970974}
-  m_Layer: 0
-  m_Name: TimeShifter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &167970972
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 167970971}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.97751135, z: -0, w: -0.21088302}
-  m_LocalPosition: {x: 1.750186, y: -0.545177, z: -10.783772}
-  m_LocalScale: {x: 1.0619004, y: 1.0619, z: 1.0619004}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &167970973
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 167970971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dda76aef75e3b6c478677993056d0c3d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  inputCheck: 1
-  centerPoint: {fileID: 167970972}
-  maxExpansionSize: 20
-  expansionSpeed: 1
-  glowIntensity: 5
-  startRadius: 0
-  edgeWidth: 0.07
-  active: 0
-  shiftingToPast: 1
-  currentRadius: 0
---- !u!114 &167970974
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 167970971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4b2be8dbb4f7194d8dd398edc273403, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  TimeShifter: {fileID: 167970971}
 --- !u!1 &170681145
 GameObject:
   m_ObjectHideFlags: 0
@@ -9732,7 +9634,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 172892070}
-  - component: {fileID: 172892071}
   m_Layer: 0
   m_Name: bush ver3 (3)
   m_TagString: Untagged
@@ -9758,20 +9659,6 @@ Transform:
   - {fileID: 880206765}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 16.364, y: 159.328, z: 17.292}
---- !u!114 &172892071
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 172892069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &174357601
 GameObject:
   m_ObjectHideFlags: 0
@@ -16197,7 +16084,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 457022817}
-  - component: {fileID: 457022818}
   m_Layer: 0
   m_Name: flower 2 (6)
   m_TagString: Untagged
@@ -16224,20 +16110,6 @@ Transform:
   - {fileID: 1775030850}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 10.34, y: 194.973, z: 36.032}
---- !u!114 &457022818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 457022816}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &469529814
 GameObject:
   m_ObjectHideFlags: 0
@@ -27747,6 +27619,7 @@ MonoBehaviour:
   spikeUI: {fileID: 361728804}
   globSound: {fileID: 716330836}
   savePoint: {fileID: 1984383365}
+  TimeShifter: {fileID: 1395892117}
 --- !u!1 &561843565
 GameObject:
   m_ObjectHideFlags: 0
@@ -28467,7 +28340,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 591223358}
-  - component: {fileID: 591223359}
   m_Layer: 0
   m_Name: bush ver3 (2)
   m_TagString: Untagged
@@ -28494,20 +28366,6 @@ Transform:
   - {fileID: 1778570733}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -2.542, y: 214.068, z: -9.406}
---- !u!114 &591223359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 591223357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &600203050
 GameObject:
   m_ObjectHideFlags: 0
@@ -30710,7 +30568,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 700801365}
-  - component: {fileID: 700801366}
   m_Layer: 0
   m_Name: bush ver3 (4)
   m_TagString: Untagged
@@ -30737,20 +30594,6 @@ Transform:
   - {fileID: 493954835}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -8.214, y: 171.819, z: -15.024}
---- !u!114 &700801366
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700801364}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &716330835
 GameObject:
   m_ObjectHideFlags: 0
@@ -30879,8 +30722,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1254342402}
-  - {fileID: 1769520448}
   - {fileID: 549575956}
+  - {fileID: 1395892118}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -142.574, z: 0}
 --- !u!1 &716479349
@@ -37032,7 +36875,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 758253467}
-  - component: {fileID: 758253468}
   m_Layer: 0
   m_Name: bush ver1 (2)
   m_TagString: Untagged
@@ -37060,20 +36902,6 @@ Transform:
   - {fileID: 786098708}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -11.722, y: 188.048, z: 41.093}
---- !u!114 &758253468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 758253466}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &761742093
 GameObject:
   m_ObjectHideFlags: 0
@@ -42953,7 +42781,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 784610463}
-  - component: {fileID: 784610464}
   m_Layer: 0
   m_Name: bush ver3
   m_TagString: Untagged
@@ -42980,20 +42807,6 @@ Transform:
   - {fileID: 1889275989}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -7.714, y: 176.958, z: 22.387}
---- !u!114 &784610464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 784610462}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &786098707
 GameObject:
   m_ObjectHideFlags: 0
@@ -59956,7 +59769,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 933322809}
-  - component: {fileID: 933322810}
   m_Layer: 0
   m_Name: flower 2 (5)
   m_TagString: Untagged
@@ -59983,20 +59795,6 @@ Transform:
   - {fileID: 722950398}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -50.034, y: 211.2, z: 38.286}
---- !u!114 &933322810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 933322808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &933913730
 GameObject:
   m_ObjectHideFlags: 0
@@ -60006,7 +59804,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 933913731}
-  - component: {fileID: 933913732}
   m_Layer: 0
   m_Name: bush ver3 (1)
   m_TagString: Untagged
@@ -60033,20 +59830,6 @@ Transform:
   - {fileID: 1396443045}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -9.426, y: 153.781, z: -2.465}
---- !u!114 &933913732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 933913730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &935779059
 GameObject:
   m_ObjectHideFlags: 0
@@ -61363,7 +61146,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1023761172}
-  - component: {fileID: 1023761173}
   m_Layer: 0
   m_Name: bush ver2  (3)
   m_TagString: Untagged
@@ -61390,20 +61172,6 @@ Transform:
   - {fileID: 775226184}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 0, y: 199.737, z: 0}
---- !u!114 &1023761173
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023761171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &1025022034
 GameObject:
   m_ObjectHideFlags: 0
@@ -80666,7 +80434,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1263668095}
-  - component: {fileID: 1263668096}
   m_Layer: 0
   m_Name: bush ver1 (1)
   m_TagString: Untagged
@@ -80694,20 +80461,6 @@ Transform:
   - {fileID: 469592302}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -12.035, y: 188.096, z: -7.747}
---- !u!114 &1263668096
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1263668094}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &1271113843
 GameObject:
   m_ObjectHideFlags: 0
@@ -81636,7 +81389,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1311211235}
-  - component: {fileID: 1311211236}
   m_Layer: 0
   m_Name: flower 2 (3)
   m_TagString: Untagged
@@ -81663,20 +81415,6 @@ Transform:
   - {fileID: 1095013650}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 0, y: 220.081, z: 0}
---- !u!114 &1311211236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1311211234}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &1312705562
 GameObject:
   m_ObjectHideFlags: 0
@@ -88030,6 +87768,60 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &1395892117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1395892118}
+  - component: {fileID: 1395892119}
+  m_Layer: 0
+  m_Name: TimeShifter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1395892118
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395892117}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.049984932, y: 1.4663, z: 0.10034248}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 716330837}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1395892119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395892117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dda76aef75e3b6c478677993056d0c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inputCheck: 0
+  centerPoint: {fileID: 1395892118}
+  maxExpansionSize: 5
+  expansionSpeed: 10
+  glowIntensity: 5
+  startRadius: 0
+  edgeWidth: 0.07
+  active: 0
+  shiftingToPast: 1
+  currentRadius: 0
 --- !u!1 &1396443044
 GameObject:
   m_ObjectHideFlags: 0
@@ -93249,7 +93041,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1424758808}
-  - component: {fileID: 1424758809}
   m_Layer: 0
   m_Name: 'bush ver2 '
   m_TagString: Untagged
@@ -93276,20 +93067,6 @@ Transform:
   - {fileID: 1230373440}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 0, y: 176.76, z: 0}
---- !u!114 &1424758809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1424758807}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &1432066635
 GameObject:
   m_ObjectHideFlags: 0
@@ -94286,7 +94063,7 @@ GameObject:
   - component: {fileID: 1496196316}
   m_Layer: 6
   m_Name: Capsule_Outer
-  m_TagString: Untagged
+  m_TagString: Glass
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -101416,7 +101193,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1605557977}
-  - component: {fileID: 1605557978}
   m_Layer: 0
   m_Name: bush ver2  (1)
   m_TagString: Untagged
@@ -101444,20 +101220,6 @@ Transform:
   - {fileID: 1209293409}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 0, y: 176.76, z: 0}
---- !u!114 &1605557978
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1605557976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &1612290411
 GameObject:
   m_ObjectHideFlags: 0
@@ -101979,7 +101741,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1651517403}
-  - component: {fileID: 1651517404}
   m_Layer: 0
   m_Name: bush ver2  (2)
   m_TagString: Untagged
@@ -102006,20 +101767,6 @@ Transform:
   - {fileID: 1390824666}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 0, y: 149.158, z: 0}
---- !u!114 &1651517404
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1651517402}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &1662052887
 GameObject:
   m_ObjectHideFlags: 0
@@ -104539,37 +104286,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1765377080}
   m_Mesh: {fileID: 4319155356273474062, guid: b4a57438382d0db4ebd2923bced3c11e, type: 3}
---- !u!1 &1769520446
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1769520448}
-  m_Layer: 0
-  m_Name: TimeShifter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1769520448
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1769520446}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.049984932, y: 1.4663, z: 0.10034248}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 716330837}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1770436444
 GameObject:
   m_ObjectHideFlags: 0
@@ -115905,7 +115621,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1814581346}
-  - component: {fileID: 1814581347}
   m_Layer: 0
   m_Name: bush ver1
   m_TagString: Untagged
@@ -115933,20 +115648,6 @@ Transform:
   - {fileID: 1880012101}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: -12.035, y: 188.096, z: 20.47}
---- !u!114 &1814581347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814581345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &1815932846
 GameObject:
   m_ObjectHideFlags: 0
@@ -137834,7 +137535,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1998462326}
-  - component: {fileID: 1998462327}
   m_Layer: 0
   m_Name: flower 2 (1)
   m_TagString: Untagged
@@ -137861,20 +137561,6 @@ Transform:
   - {fileID: 82052388}
   m_Father: {fileID: 733339085}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1998462327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1998462325}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45d771491b26f3142a73394f30e1223d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  visibleInPresent: 1
-  visibleInPast: 1
 --- !u!1 &2001759903
 GameObject:
   m_ObjectHideFlags: 0
@@ -141345,6 +141031,7 @@ GameObject:
   - component: {fileID: 1778646705643506163}
   - component: {fileID: 5398947541557241770}
   - component: {fileID: 3312000231412249817}
+  - component: {fileID: 8163210297458021889}
   m_Layer: 6
   m_Name: SM_SpaceCrash_Planet
   m_TagString: Untagged
@@ -141389,6 +141076,19 @@ Transform:
   - {fileID: 3863930627329627081}
   m_Father: {fileID: 8788816287739815617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8163210297458021889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5977794043764821207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4b2be8dbb4f7194d8dd398edc273403, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TimeShifter: {fileID: 117275947}
 --- !u!1 &8265219626704993403
 GameObject:
   m_ObjectHideFlags: 0
@@ -141439,7 +141139,6 @@ SceneRoots:
   - {fileID: 1718801694}
   - {fileID: 413300740}
   - {fileID: 8788816287739815617}
-  - {fileID: 167970972}
   - {fileID: 5010239}
   - {fileID: 386147766}
   - {fileID: 716330837}

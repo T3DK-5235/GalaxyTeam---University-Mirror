@@ -96,9 +96,9 @@ Material:
     - _OutlineWidth: 0.05
     - _Parallax: 0.02
     - _RimAmount: 0.59
-    - _ShiftEdgeGlowIntensity: 0
-    - _ShiftEdgeWidth: 0
-    - _ShiftPointCount: 0
+    - _ShiftEdgeGlowIntensity: 5
+    - _ShiftEdgeWidth: 0.07
+    - _ShiftPointCount: 4
     - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
