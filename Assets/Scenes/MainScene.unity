@@ -13121,8 +13121,8 @@ Transform:
   m_GameObject: {fileID: 316776502}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.6982605, z: -0, w: 0.71584386}
-  m_LocalPosition: {x: 4, y: -0.9244445, z: 2.8044455}
-  m_LocalScale: {x: 0.44444433, y: 0.14853334, z: 0.44444433}
+  m_LocalPosition: {x: 4.456, y: 0.775, z: 1.336}
+  m_LocalScale: {x: 0.44444433, y: 0.538775, z: 0.44444433}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8788816287739815617}
@@ -29465,17 +29465,17 @@ PrefabInstance:
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.727
+      value: 3.5199993
       objectReference: {fileID: 0}
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.27
+      value: 3.8599997
       objectReference: {fileID: 0}
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9
+      value: -9.040001
       objectReference: {fileID: 0}
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
@@ -30367,11 +30367,11 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 1.55
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &694581576
 GameObject:
@@ -30894,7 +30894,6 @@ GameObject:
   - component: {fileID: 707334149}
   - component: {fileID: 707334152}
   - component: {fileID: 707334151}
-  - component: {fileID: 707334150}
   m_Layer: 0
   m_Name: BlackHole_Emissive
   m_TagString: Untagged
@@ -30917,27 +30916,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 691265349}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &707334150
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 707334148}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &707334151
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -55095,7 +55073,7 @@ GameObject:
   - component: {fileID: 917107115}
   m_Layer: 0
   m_Name: BlackHole (2)
-  m_TagString: Untagged
+  m_TagString: Respawn
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -55132,7 +55110,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -75336,7 +75314,6 @@ GameObject:
   - component: {fileID: 1222202949}
   - component: {fileID: 1222202952}
   - component: {fileID: 1222202951}
-  - component: {fileID: 1222202950}
   m_Layer: 0
   m_Name: BlackHole_Emissive
   m_TagString: Untagged
@@ -75359,27 +75336,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 917107114}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &1222202950
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1222202948}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1222202951
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -81703,7 +81659,6 @@ GameObject:
   - component: {fileID: 1316333259}
   - component: {fileID: 1316333262}
   - component: {fileID: 1316333261}
-  - component: {fileID: 1316333260}
   m_Layer: 0
   m_Name: BlackHole_Emissive
   m_TagString: Untagged
@@ -81726,27 +81681,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1408534379}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &1316333260
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1316333258}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1316333261
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -93122,7 +93056,7 @@ GameObject:
   - component: {fileID: 1408534380}
   m_Layer: 0
   m_Name: BlackHole (1)
-  m_TagString: Untagged
+  m_TagString: Respawn
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -93159,7 +93093,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -115415,17 +115349,17 @@ PrefabInstance:
     - target: {fileID: 6285667943247455912, guid: 0b06486f46961b5459abf7bd96475eba,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.0970007
+      value: 3.89
       objectReference: {fileID: 0}
     - target: {fileID: 6285667943247455912, guid: 0b06486f46961b5459abf7bd96475eba,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.69
+      value: 2.28
       objectReference: {fileID: 0}
     - target: {fileID: 6285667943247455912, guid: 0b06486f46961b5459abf7bd96475eba,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.419999
+      value: -9.46
       objectReference: {fileID: 0}
     - target: {fileID: 6285667943247455912, guid: 0b06486f46961b5459abf7bd96475eba,
         type: 3}
