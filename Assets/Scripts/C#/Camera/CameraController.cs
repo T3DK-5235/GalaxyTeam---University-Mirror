@@ -103,7 +103,7 @@ public class CameraController : MonoBehaviour
             }
             else
             {
-                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, player.transform.eulerAngles.z);
+                //transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, player.transform.eulerAngles.z);
             }
         }
     }
