@@ -48,6 +48,7 @@ public class CameraController : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         rotateAction = inputActions.Camera.Rotate;
         rotateAction.Enable();
+        Cursor.lockState = CursorLockMode.Locked;
         cameraInputEnabled = true;
     }
 
