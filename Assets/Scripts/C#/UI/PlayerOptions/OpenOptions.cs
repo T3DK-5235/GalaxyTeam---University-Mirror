@@ -10,6 +10,7 @@ public class OpenOptions : MonoBehaviour
     private GameObject followTarget;
     private CameraController cameraController;
     private PlayerController playerController;
+    private bool optionsOpen = false;
     
 
     void Start()
@@ -19,16 +20,28 @@ public class OpenOptions : MonoBehaviour
 
         cameraController = followTarget.GetComponent<CameraController>();
         playerController = player.GetComponent<PlayerController>();
+
+        Cursor.lockState = CursorLockMode.Locked;
     }
     void Update()
-    { 
+    {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            bool isActive = optionsCanvas.activeSelf;
-            optionsCanvas.SetActive(!isActive);
+            optionsOpen = !optionsOpen;
 
-            if (isActive) { playerController.enabled = true; cameraController.enabled = true; }
-            if (!isActive) { playerController.enabled = false; cameraController.enabled = false; }
+            optionsCanvas.SetActive(optionsOpen);
+
+            playerController.enabled = !optionsOpen;
+            cameraController.enabled = !optionsOpen;
+
+            if (optionsOpen)
+            {
+                Cursor.lockState = CursorLockMode.None;
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+            }
         }
     }
 }

@@ -73,6 +73,10 @@ public class SettingsPage : MonoBehaviour
 
     public void BackButton()
     {
+        playerController.enabled = true;
+        cameraController.enabled = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = true;
         UIclick.Play();
         settingsCanvas.SetActive(false);
     }
