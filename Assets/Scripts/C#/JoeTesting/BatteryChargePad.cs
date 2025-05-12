@@ -7,8 +7,9 @@ public class BatteryChargePad : MonoBehaviour
     [SerializeField] GameObject PoweredBatterySpawner;
     private Transform storedPosition;
 
-    void OnTriggerEnter(Collider collider)
+    void OnTriggerStay(Collider collider)
     {
+        Debug.Log("Collider Collided : " + collider.gameObject.name);
         // Checks if the object is an unpowered battery not currently attached to the player.
         if (collider.gameObject.name == "battery" && collider.gameObject.tag != "AttachedObject")
         {

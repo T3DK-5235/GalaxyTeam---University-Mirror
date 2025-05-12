@@ -165,7 +165,7 @@ public class PlayerController : MonoBehaviour
 
     private void Pickup()
     {
-        Debug.Log("Checking for Proxies");
+        //Debug.Log("Checking for Proxies");
         // Check for objects (or rather, their colliders) around the player
         Collider[] hitColliders = Physics.OverlapSphere(groundCheck.position, PICKUP_RADIUS);
         foreach (Collider hitCollider in hitColliders)
