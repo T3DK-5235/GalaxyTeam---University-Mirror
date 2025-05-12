@@ -7,7 +7,7 @@ public class GlobInteraction : MonoBehaviour
     // UI
     [SerializeField] private GameObject interactUI;
     [SerializeField] private GameObject pickupUI;
-    bool pickupActive = false;
+
 
     // time shifter
     [SerializeField] private GameObject TimeShifter;
@@ -48,11 +48,6 @@ public class GlobInteraction : MonoBehaviour
             PlayerNearSlime = false;
         }
 
-        if (pickupActive && Input.GetKeyDown(KeyCode.Keypad2))
-        {
-            pickupUI.SetActive(false);
-            pickupActive = false;
-        }
     }
 
     private void TimeShift()
@@ -60,7 +55,13 @@ public class GlobInteraction : MonoBehaviour
         timeShiftController.active = true;
         alarmSound.Play();
         pickupUI.SetActive(true);
-        pickupActive = true;
+        StartCoroutine(UIgone());
+    }
+
+    private IEnumerator UIgone()
+    {
+        yield return new WaitForSeconds(4);
+        pickupUI.SetActive(false);
     }
 
 }

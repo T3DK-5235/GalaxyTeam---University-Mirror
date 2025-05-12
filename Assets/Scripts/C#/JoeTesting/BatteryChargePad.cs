@@ -11,7 +11,7 @@ public class BatteryChargePad : MonoBehaviour
     {
         Debug.Log("Collider Collided : " + collider.gameObject.name);
         // Checks if the object is an unpowered battery not currently attached to the player.
-        if (collider.gameObject.name == "battery" && collider.gameObject.tag != "AttachedObject")
+        if (collider.gameObject.name == "battery(Clone)" && collider.gameObject.tag != "AttachedObject")
         {
             Debug.Log(collider.gameObject.name);
             // The position of where the empty battery is
