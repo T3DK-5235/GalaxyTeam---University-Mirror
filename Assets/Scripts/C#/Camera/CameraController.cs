@@ -20,8 +20,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] private Vector3 offset;
     [SerializeField] private Transform cameraTransform;
     private bool isFollowingPlayer;
-    //TODO remove serialization after testing
     [SerializeField] private bool playerLockedCamera;
+    private bool cameraInputEnabled;
 
 
     private void Awake()
@@ -30,6 +30,7 @@ public class CameraController : MonoBehaviour
         cameraTransform.position = transform.position + offset;
         isFollowingPlayer = true;
         playerLockedCamera = true;
+        cameraInputEnabled = false;
     }
 
     private void OnEnable()
@@ -47,6 +48,7 @@ public class CameraController : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         rotateAction = inputActions.Camera.Rotate;
         rotateAction.Enable();
+        cameraInputEnabled = true;
     }
 
     private void OnDisable()
@@ -59,7 +61,7 @@ public class CameraController : MonoBehaviour
     private void Update()
     {
         // Camera Rotation based on Follow Target object
-        rotateDirection = rotateAction.ReadValue<Vector2>();
+        if (cameraInputEnabled == true) { rotateDirection = rotateAction.ReadValue<Vector2>(); }
         panLeftValue = panLeftAction.ReadValue<float>();
         panRightValue = panRightAction.ReadValue<float>();
         RotateCamera();
