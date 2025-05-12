@@ -69107,7 +69107,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1541758492}
-  - {fileID: 1303403132}
   m_Father: {fileID: 668709146}
   m_LocalEulerAnglesHint: {x: -19.83, y: 75.455, z: -38.339}
 --- !u!64 &1170357019
@@ -80742,73 +80741,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.21603681, y: 0.10492306, z: 0.068537675}
   m_Center: {x: -0.001523241, y: -0.060525578, z: -0.2660734}
---- !u!1 &1303403131
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1303403132}
-  - component: {fileID: 1303403134}
-  - component: {fileID: 1303403133}
-  m_Layer: 6
-  m_Name: Gurdur6_Gravity (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1303403132
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303403131}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.45203397, y: 0.30636314, z: 0.7670212, w: 0.33687592}
-  m_LocalPosition: {x: 0.0487, y: -0.0062, z: 0.1257}
-  m_LocalScale: {x: 0.9900337, y: 0.8147688, z: 0.8094547}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1170357018}
-  m_LocalEulerAnglesHint: {x: -50.763, y: -50.35, z: 157.721}
---- !u!114 &1303403133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303403131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bf3d2d1ec499fd4f96403874799b1fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  priority: 4
---- !u!65 &1303403134
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303403131}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.23606867, y: 0.017904168, z: 0.046269946}
-  m_Center: {x: 0.13675518, y: 0.033613883, z: 0.028569493}
 --- !u!1 &1311211234
 GameObject:
   m_ObjectHideFlags: 0
