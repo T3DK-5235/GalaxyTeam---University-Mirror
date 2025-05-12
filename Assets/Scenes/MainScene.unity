@@ -29368,7 +29368,7 @@ PrefabInstance:
     - target: {fileID: 2023360372501383353, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: moveSpeed
-      value: 8
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2023360372501383353, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
@@ -137553,7 +137553,7 @@ Transform:
   m_GameObject: {fileID: 2061396812}
   serializedVersion: 2
   m_LocalRotation: {x: -0.03730009, y: -0.682554, z: -0.034921378, w: 0.72904694}
-  m_LocalPosition: {x: 46.3, y: -0.4, z: 106.5}
+  m_LocalPosition: {x: 26.6, y: -45.6, z: 107.8}
   m_LocalScale: {x: 43, y: 43, z: 43}
   m_ConstrainProportionsScale: 0
   m_Children:
