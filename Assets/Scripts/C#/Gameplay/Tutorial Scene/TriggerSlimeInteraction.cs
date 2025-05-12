@@ -79,7 +79,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private void TimeShift()
     {
         playerController.enabled = false;
-        cameraController.enabled = false;
         followTarget.SetActive(false);
         OtherCamera.SetActive(true);
 
@@ -94,5 +93,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
         OtherCamera.SetActive(false);
         followTarget.SetActive(true);
         dialogue4Video.Play();
+        cameraController.enabled = false;
     }
 }
