@@ -21,7 +21,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private GameObject player;
     private GameObject followTarget;
     private PlayerController playerController; // player controller script
-    private CameraController cameraController;
 
     // other gameplay stuff
     private bool PlayerNearSlime = false;
@@ -69,7 +68,8 @@ public class TriggerSlimeInteraction : MonoBehaviour
         {
             dialogue4Obj.SetActive(false);
             playerController.enabled = true;
-            cameraController.enabled = true;
+            OtherCamera.SetActive(false);
+            followTarget.SetActive(true);
 
             buttonCollider.enabled = true; // button collider now enabled for player to press
         }
@@ -90,9 +90,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
     private IEnumerator DialogueSequence()
     {
         yield return new WaitForSeconds(8);
-        OtherCamera.SetActive(false);
-        followTarget.SetActive(true);
         dialogue4Video.Play();
-        cameraController.enabled = false;
     }
 }
