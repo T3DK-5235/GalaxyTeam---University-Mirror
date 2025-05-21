@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GlobInteraction : MonoBehaviour
 {
@@ -21,6 +22,10 @@ public class GlobInteraction : MonoBehaviour
     // audio
     [SerializeField] private AudioSource alarmSound;
 
+    // input
+    private PlayerInputActions playerInputActions;
+    private InputAction interactAction;
+
     void Awake()
     {
         timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
@@ -34,6 +39,17 @@ public class GlobInteraction : MonoBehaviour
             interactUI.SetActive(true);
             PlayerNearSlime = true;
         }
+    }
+
+    private void OnEnable()
+    {
+        interactAction = playerInputActions.Player.ToggleTime;
+        interactAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        interactAction.Disable();
     }
 
     private void Update()

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TimeShiftController : MonoBehaviour
 {
@@ -22,6 +23,11 @@ public class TimeShiftController : MonoBehaviour
     [SerializeField] private bool shiftingToPast = true;
      public float currentRadius = 0.0f;
 
+    [Space]
+    [Header("Input System")]
+    [SerializeField] private PlayerInputActions playerInputActions;
+    private InputAction toggleAction;
+
     private Vector3 lastCenterPoint;
     private float lastRadius;
 
@@ -32,6 +38,12 @@ public class TimeShiftController : MonoBehaviour
 
         // Register shift controller to manager
         ShiftManager.Register(this);
+    }
+
+    private void OnEnable()
+    {
+        toggleAction = playerInputActions.Player.ToggleTime;
+        toggleAction.Enable();
     }
 
     private void Update()
@@ -72,7 +84,7 @@ public class TimeShiftController : MonoBehaviour
 
     private void InputCheck()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (toggleAction.WasPressedThisFrame())
         {
             active = !active;
         }
@@ -109,5 +121,9 @@ public class TimeShiftController : MonoBehaviour
         currentRadius = startRadius;
         ShiftManager.ForceUpdateMaterials();
     }
-    void OnDisable() { ResetEffect(); }
+    void OnDisable() 
+    { 
+        ResetEffect();
+        toggleAction.Disable();
+    }
 }

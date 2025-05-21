@@ -98,7 +98,7 @@ Material:
     - _RimAmount: 0.59
     - _ShiftEdgeGlowIntensity: 5
     - _ShiftEdgeWidth: 0.07
-    - _ShiftPointCount: 3
+    - _ShiftPointCount: 4
     - _ShiftingToPast: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

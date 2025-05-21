@@ -79,6 +79,8 @@ public class CameraController : MonoBehaviour
             // Uncomment the 2 lines below to return to old setup!
             transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
             transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
+            
+            
             //transform.rotation *= Quaternion.AngleAxis(panLeftValue * panSpeed * Time.deltaTime, Vector3.forward);
             //transform.rotation *= Quaternion.AngleAxis(-panRightValue * panSpeed * Time.deltaTime, Vector3.forward);
 
@@ -98,10 +100,6 @@ public class CameraController : MonoBehaviour
             if (player.GetComponent<PlayerController>().moveDirection != Vector3.zero)
             {
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, player.transform.rotation, cameraRotationSpeed * Time.deltaTime);
-            }
-            else
-            {
-                //transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, player.transform.eulerAngles.z);
             }
         }
     }
