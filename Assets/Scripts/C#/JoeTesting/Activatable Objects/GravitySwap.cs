@@ -6,6 +6,7 @@ using UnityEngine;
 public class GravitySwap : MonoBehaviour, I_Activatable
 {
     [SerializeField] private Boolean isTemporary = false;
+    [SerializeField] private Boolean deactivateObject = false;
     [SerializeField] private Boolean swapPriority = false;
     [SerializeField] private List<GameObject> initialState;
     [SerializeField] private List<GameObject> changedState; 
@@ -15,7 +16,7 @@ public class GravitySwap : MonoBehaviour, I_Activatable
         //Debug.Log("Activated");
         SwapActiveGroup();
         // Prevent self from being reactivated
-        if (isTemporary == false) { gameObject.SetActive(false); }
+        if (deactivateObject == true) { gameObject.SetActive(false); }
     }
 
     public void Deactivate()
