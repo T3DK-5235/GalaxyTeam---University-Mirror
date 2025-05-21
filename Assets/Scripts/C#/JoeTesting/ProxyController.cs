@@ -10,7 +10,7 @@ public class ProxyController : MonoBehaviour
     // private GravityBody gravityBody;
 
     private int attachedObjectID;
-    private bool isFollowingPlayer;
+    [SerializeField] private bool isFollowingPlayer;
     private float step;
     [SerializeField] private GameObject player;
 
@@ -36,7 +36,8 @@ public class ProxyController : MonoBehaviour
     }
 
     public void FollowPlayer(GameObject target, int listIndex) 
-    { 
+    {
+        Debug.Log("Got here");
         //Immediately move the object this script is attached to behind the player
         // - (target.transform.forward * 1f)
         this.tag = "AttachedObject";

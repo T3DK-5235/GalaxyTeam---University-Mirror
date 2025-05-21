@@ -201,8 +201,8 @@ public class PlayerController : MonoBehaviour
     {
         if (attachedObjects.Count != 0)
         {
-            attachedObjects[attachedObjects.Count - 1].GetComponent<ProxyController>().DetatchFromPlayer();
-            attachedObjects.RemoveAt(attachedObjects.Count - 1);
+            //attachedObjects[attachedObjects.Count - 1].GetComponent<ProxyController>().DetatchFromPlayer();
+            //attachedObjects.RemoveAt(attachedObjects.Count - 1);
         }
     }
 
