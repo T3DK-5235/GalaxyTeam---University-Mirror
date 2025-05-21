@@ -25,7 +25,7 @@ public class TimeShiftController : MonoBehaviour
 
     [Space]
     [Header("Input System")]
-    [SerializeField] private PlayerInputActions playerInputActions;
+    PlayerInputActions playerControls;
     private InputAction toggleAction;
 
     private Vector3 lastCenterPoint;
@@ -38,11 +38,13 @@ public class TimeShiftController : MonoBehaviour
 
         // Register shift controller to manager
         ShiftManager.Register(this);
+
+        playerControls = new PlayerInputActions();
     }
 
     private void OnEnable()
     {
-        toggleAction = playerInputActions.Player.ToggleTime;
+        toggleAction = playerControls.Player.ToggleTime;
         toggleAction.Enable();
     }
 
@@ -124,6 +126,5 @@ public class TimeShiftController : MonoBehaviour
     void OnDisable() 
     { 
         ResetEffect();
-        toggleAction.Disable();
     }
 }
