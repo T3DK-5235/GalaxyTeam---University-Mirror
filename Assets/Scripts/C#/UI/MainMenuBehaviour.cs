@@ -122,7 +122,6 @@ public class MainMenuBehaviour : MonoBehaviour
         {
             MainMenuCanvas.SetActive(false);
             introVideo.Play();
-
         }
     }
 
