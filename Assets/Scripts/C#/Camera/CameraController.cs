@@ -79,29 +79,10 @@ public class CameraController : MonoBehaviour
             // Uncomment the 2 lines below to return to old setup!
             transform.rotation *= Quaternion.AngleAxis(rotateDirection.x * cameraRotationSpeed * Time.deltaTime, Vector3.up);
             transform.rotation *= Quaternion.AngleAxis(-rotateDirection.y * cameraRotationSpeed * Time.deltaTime, Vector3.right);
-            //transform.rotation *= Quaternion.AngleAxis(panLeftValue * panSpeed * Time.deltaTime, Vector3.forward);
-            //transform.rotation *= Quaternion.AngleAxis(-panRightValue * panSpeed * Time.deltaTime, Vector3.forward);
-
-            // ATTEMPT 1 AT CORRECT Z ROTATION
-            //Vector3 playerRotation = new Vector3(0, 0, player.transform.rotation.z);
-
-            //if (transform.rotation.z < player.transform.rotation.z)
-            //{
-            //    transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 1);
-            //}
-            //else if (transform.rotation.z > player.transform.rotation.z)
-            //{
-            //    transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, -1);
-            //}
-
-            // ATTEMPT 2, somewhat free look around, auto follow on player forward with movement input
+            
             if (player.GetComponent<PlayerController>().moveDirection != Vector3.zero)
             {
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, player.transform.rotation, cameraRotationSpeed * Time.deltaTime);
-            }
-            else
-            {
-                //transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, player.transform.eulerAngles.z);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, player.transform.rotation, cameraRotationSpeed / 2 * Time.deltaTime);
             }
         }
     }

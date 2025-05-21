@@ -11687,7 +11687,7 @@ GameObject:
   - component: {fileID: 248779163}
   - component: {fileID: 248779162}
   m_Layer: 5
-  m_Name: Press 3 to drop
+  m_Name: Press B to drop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11744,7 +11744,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Press [3] to drop '
+  m_text: 'Press [B] to drop '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 285a012840804a7478836b5f61ecc1ff, type: 2}
   m_sharedMaterial: {fileID: -3754946646163672103, guid: 285a012840804a7478836b5f61ecc1ff,
@@ -29847,17 +29847,17 @@ PrefabInstance:
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.5199993
+      value: -0.31
       objectReference: {fileID: 0}
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.8599997
+      value: 20.43
       objectReference: {fileID: 0}
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -9.040001
+      value: 86.32
       objectReference: {fileID: 0}
     - target: {fileID: 867068682149842101, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
@@ -29909,6 +29909,16 @@ PrefabInstance:
       propertyPath: groundCheck
       value: 
       objectReference: {fileID: 1894727775}
+    - target: {fileID: 3115416569393975308, guid: a3ae00117e931f6459347740e87c9f4f,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 3115416569393975308, guid: a3ae00117e931f6459347740e87c9f4f,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8.47
+      objectReference: {fileID: 0}
     - target: {fileID: 6725386969792905050, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: m_CollisionDetection
@@ -94855,7 +94865,7 @@ GameObject:
   - component: {fileID: 1432066638}
   - component: {fileID: 1432066637}
   m_Layer: 5
-  m_Name: Press 2 to pickup
+  m_Name: Press A to pickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -94912,7 +94922,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press [2] to pick up
+  m_text: Press [A] to pick up
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 285a012840804a7478836b5f61ecc1ff, type: 2}
   m_sharedMaterial: {fileID: -3754946646163672103, guid: 285a012840804a7478836b5f61ecc1ff,
@@ -117055,6 +117065,11 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5176818538104724835, guid: 0b06486f46961b5459abf7bd96475eba,
+        type: 3}
+      propertyPath: cameraRotationSpeed
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 6285667943247455912, guid: 0b06486f46961b5459abf7bd96475eba,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -117605,7 +117620,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press [E] to interact
+  m_text: Press [X] to interact
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 285a012840804a7478836b5f61ecc1ff, type: 2}
   m_sharedMaterial: {fileID: -3754946646163672103, guid: 285a012840804a7478836b5f61ecc1ff,

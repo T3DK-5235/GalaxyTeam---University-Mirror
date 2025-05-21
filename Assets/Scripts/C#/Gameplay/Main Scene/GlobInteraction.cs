@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GlobInteraction : MonoBehaviour
 {
@@ -21,10 +22,27 @@ public class GlobInteraction : MonoBehaviour
     // audio
     [SerializeField] private AudioSource alarmSound;
 
+    // input
+    PlayerInputActions playerControls;
+    private InputAction interactAction;
+
+    private void OnEnable()
+    {
+        interactAction = playerControls.Player.ToggleTime;
+        interactAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        interactAction.Disable();
+    }
+
     void Awake()
     {
         timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
         sphereCollider = gameObject.GetComponent<SphereCollider>();
+
+        playerControls = new PlayerInputActions();
     }
 
     public void OnTriggerEnter(Collider other)
@@ -36,9 +54,11 @@ public class GlobInteraction : MonoBehaviour
         }
     }
 
+   
+
     private void Update()
     {
-        if (PlayerNearSlime && Input.GetKeyDown(KeyCode.E)) // if player is near the slime and presses e 
+        if (PlayerNearSlime && (Input.GetKeyDown(KeyCode.E) || interactAction.WasPressedThisFrame())) // if player is near the slime and presses e 
         {
             globSound.Play();
             sphereCollider.enabled = false;

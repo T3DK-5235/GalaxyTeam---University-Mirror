@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using System.IO;
 using System.Runtime.CompilerServices;
 using UnityEngine.Video;
+using UnityEngine.InputSystem;
 
 public class MainMenuBehaviour : MonoBehaviour
 {
@@ -29,6 +30,11 @@ public class MainMenuBehaviour : MonoBehaviour
     private Transform playerTransform;
     private bool hasSpacePressed = false; // bool to check if space has pressed 
 
+    // input
+    private PlayerInputActions playerInputActions;
+    private InputAction action;
+
+
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
@@ -44,6 +50,17 @@ public class MainMenuBehaviour : MonoBehaviour
         dialogue1Video = dialogue1Obj.GetComponent<VideoPlayer>();
     }
 
+    private void OnEnable()
+    {
+        action = playerInputActions.Player.PickUp;
+        action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        action.Disable();   
+    }
+
     public void QuitGame()
     {
         UIclick.Play();
@@ -52,7 +69,7 @@ public class MainMenuBehaviour : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !hasSpacePressed)
+        if ((Input.GetKeyDown(KeyCode.Space) || action.WasPressedThisFrame()) && !hasSpacePressed)
         {
             mainMenuMusic.Stop();
             hasSpacePressed = true;

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Video;
 
 public class TriggerSlimeInteraction : MonoBehaviour
@@ -30,6 +31,10 @@ public class TriggerSlimeInteraction : MonoBehaviour
     // glob
     [SerializeField] private AudioSource globSound;
 
+    // input
+    private PlayerInputActions playerInputActions;
+    private InputAction interactAction;
+
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
@@ -43,6 +48,18 @@ public class TriggerSlimeInteraction : MonoBehaviour
 
         slimeCollider = gameObject.GetComponent<SphereCollider>();
     }
+
+    private void OnEnable()
+    {
+        interactAction = playerInputActions.Player.ToggleTime;
+        interactAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        interactAction.Disable();
+    }
+
     public void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "Player")
@@ -54,7 +71,7 @@ public class TriggerSlimeInteraction : MonoBehaviour
 
     private void Update()
     {
-        if (PlayerNearSlime && Input.GetKeyDown(KeyCode.E)) // if player is near the slime and presses e 
+        if (PlayerNearSlime && interactAction.WasPressedThisFrame()) // if player is near the slime and presses e 
         {
             globSound.Play();
             slimeCollider.enabled = false;
