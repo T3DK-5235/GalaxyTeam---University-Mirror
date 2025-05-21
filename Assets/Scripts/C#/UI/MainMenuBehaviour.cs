@@ -48,6 +48,8 @@ public class MainMenuBehaviour : MonoBehaviour
 
         introVideo = introVideoObj.GetComponent<VideoPlayer>();
         dialogue1Video = dialogue1Obj.GetComponent<VideoPlayer>();
+
+        playerInputActions = new PlayerInputActions();  
     }
 
     private void OnEnable()
