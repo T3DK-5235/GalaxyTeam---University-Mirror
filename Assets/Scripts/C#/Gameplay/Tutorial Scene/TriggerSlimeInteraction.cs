@@ -47,8 +47,6 @@ public class TriggerSlimeInteraction : MonoBehaviour
         timeShiftController = TimeShifter.GetComponent<TimeShiftController>();
 
         slimeCollider = gameObject.GetComponent<SphereCollider>();
-
-        playerInputActions = new PlayerInputActions();
     }
 
     private void OnEnable()

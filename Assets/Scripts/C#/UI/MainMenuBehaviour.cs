@@ -40,16 +40,14 @@ public class MainMenuBehaviour : MonoBehaviour
         player = GameObject.FindWithTag("Player");
         playerTransform = player.transform;
         playerController = player.GetComponent<PlayerController>();
-        //playerController.enabled = false;
+        playerController.enabled = false;
 
         followTarget = GameObject.Find("Follow Target");
         cameraController = followTarget.GetComponent<CameraController>();
-        //cameraController.enabled = false;
+        cameraController.enabled = false;
 
         introVideo = introVideoObj.GetComponent<VideoPlayer>();
         dialogue1Video = dialogue1Obj.GetComponent<VideoPlayer>();
-
-        playerInputActions = new PlayerInputActions();
     }
 
     private void OnEnable()
@@ -123,7 +121,7 @@ public class MainMenuBehaviour : MonoBehaviour
         else
         {
             MainMenuCanvas.SetActive(false);
-            //introVideo.Play();
+            introVideo.Play();
 
         }
     }
