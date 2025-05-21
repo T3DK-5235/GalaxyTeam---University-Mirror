@@ -49514,12 +49514,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 18c8c74649f985f479341afbbd8e996f,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.65
+      value: 0.69
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 18c8c74649f985f479341afbbd8e996f,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.65
+      value: 0.69
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 18c8c74649f985f479341afbbd8e996f,
         type: 3}
