@@ -29902,7 +29902,7 @@ PrefabInstance:
     - target: {fileID: 2023360372501383353, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
       propertyPath: moveSpeed
-      value: 8
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2023360372501383353, guid: a3ae00117e931f6459347740e87c9f4f,
         type: 3}
